@@ -1,0 +1,10 @@
+{
+ "product": "PROVEN Portable",
+ "version": "1.8.0",
+ "url": "PROVEN-Portable.html",
+ "sha256": "87114c955c6498db407d29e311922f61fdf5c3f76033eec73f8f7c28c26b535f",
+ "signature": "PK+PQ+kpMUFyP5KdPPm15yrQ6f0ZiQO+ha0l74aK/xdjk1HCRUfcrsStx/Ce70AsQWx3NSOGUEV7egw5LoBVGA==",
+ "size": 1335172,
+ "released": "2026-12-26T10:53:56+00:00",
+ "notes": "PROVEN 1.8.0: Operations (monitoring, alerts, logs, stealer logs, investigations, workspaces, national view) and signed automatic updates."
+}
