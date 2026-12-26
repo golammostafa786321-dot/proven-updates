@@ -1,10 +1,10 @@
 {
  "product": "PROVEN Portable",
- "version": "1.8.0",
+ "version": "1.9.0",
  "url": "PROVEN-Portable.html",
- "sha256": "87114c955c6498db407d29e311922f61fdf5c3f76033eec73f8f7c28c26b535f",
- "signature": "PK+PQ+kpMUFyP5KdPPm15yrQ6f0ZiQO+ha0l74aK/xdjk1HCRUfcrsStx/Ce70AsQWx3NSOGUEV7egw5LoBVGA==",
- "size": 1335172,
- "released": "2026-12-26T10:53:56+00:00",
- "notes": "PROVEN 1.8.0: Operations (monitoring, alerts, logs, stealer logs, investigations, workspaces, national view) and signed automatic updates."
+ "sha256": "7bd3ba6bd33588ba2def0cb190411466443675c36aa724c35bf109c8801c0ebf",
+ "signature": "VtMT0jK4wY6H5xebi/CRGP2I4zHTGQEca7DJG8HzMrhRSL8NdHttGra1kAwjKaW1ZPbGPQ9ZN1o5ZkVRghKk2Q==",
+ "size": 1636109,
+ "released": "2026-12-26T13:35:20+00:00",
+ "notes": "PROVEN 1.9.0: command dashboard with alert lifecycle and CTEM cycle, attack surface with asset panel, infostealer intelligence (free and free-key sources), Telegram/WhatsApp/Facebook group monitoring, professional report with logo, dark green theme."
 }
