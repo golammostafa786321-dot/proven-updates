@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="proven-version" content="2.0.7">
+<meta name="proven-version" content="2.0.8">
 <script>/* PROVEN Portable bootstrap: runs first, before anything else on the page.
    1. If this device already holds a newer verified build, it runs that build instead of the embedded one.
    2. It asks the update address(es) whether a newer build exists (a few seconds at most). A new build is accepted only if
@@ -11,7 +11,7 @@
    3. Then the app starts. Offline, or if anything fails verification, the last verified build (or the embedded one) runs. */
 (function () {
   'use strict';
-  var EMBED = {"version": "2.0.7", "built": "2026-12-30T10:25:03+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
+  var EMBED = {"version": "2.0.8", "built": "2026-12-30T10:33:47+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
   var BOOT = window.PROVEN_BOOT = { apply: function (x) { var b = x || BOOT.pending; if (!b) return false; try { sessionStorage.setItem('proven-boot-why', 'update applied'); } catch (e) {} run(b); return true; }, version: EMBED.version, built: EMBED.built, source: 'built-in', status: 'starting', log: [], urls: EMBED.urls, key: !!EMBED.key };
   var log = function (m) { BOOT.log.push(new Date().toISOString().slice(11, 19) + ' ' + m); };
   var cmp = function (a, b) { var x = String(a).split(/[.-]/).map(Number), y = String(b).split(/[.-]/).map(Number); for (var i = 0; i < 4; i++) { var d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0 ? 1 : -1; } return 0; };
@@ -11106,7 +11106,10 @@ function renderSummary() {
 }
 
 /* ------------------------------------------------------------------ views */
-function renderAll() { renderSummary(); renderOverview(); renderPaths(); renderList(); renderDetail(); renderAI(); renderDW(); renderDDoS(); renderPQC(); renderInt(); renderComp(); renderEvidence(); renderX(); renderPosture(); renderY(); }
+function renderAll() {
+  const steps = [['summary', renderSummary], ['overview', renderOverview], ['paths', renderPaths], ['list', renderList], ['detail', renderDetail], ['ai', renderAI], ['dw', renderDW], ['ddos', renderDDoS], ['pqc', renderPQC], ['int', renderInt], ['comp', renderComp], ['evidence', renderEvidence], ['x', renderX], ['posture', renderPosture], ['y', renderY]];
+  for (const [name, fn] of steps) { try { fn(); } catch (e) { try { console.error('[PROVEN] render ' + name + ' failed:', e); } catch (_) { } } }
+}
 function findingTitle(id) { const f = RUN.findings.find(x => x.id === id); return f ? f.title : id; }
 function renderOverview() {
   if (!RUN) return;
@@ -11903,6 +11906,15 @@ function route() {
   if (v === 'dash' && window.renderDashSafe) window.renderDashSafe();
   if (v === 'surface' && window.renderAsm) window.renderAsm();
   if (v === 'overview' && RUN) renderPosture();
+  scrollViewTop();
+}
+function scrollViewTop() {
+  try {
+    window.scrollTo(0, 0);
+    if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
+    const mc = document.querySelector('.content') || document.querySelector('main') || document.querySelector('.main');
+    if (mc) mc.scrollTop = 0;
+  } catch (e) { }
 }
 addEventListener('hashchange', route);
 $('af').addEventListener('submit', start);
