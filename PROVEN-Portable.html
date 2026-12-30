@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="proven-version" content="2.0.9">
+<meta name="proven-version" content="2.1.0">
 <script>/* PROVEN Portable bootstrap: runs first, before anything else on the page.
    1. If this device already holds a newer verified build, it runs that build instead of the embedded one.
    2. It asks the update address(es) whether a newer build exists (a few seconds at most). A new build is accepted only if
@@ -11,7 +11,7 @@
    3. Then the app starts. Offline, or if anything fails verification, the last verified build (or the embedded one) runs. */
 (function () {
   'use strict';
-  var EMBED = {"version": "2.0.9", "built": "2026-12-30T10:38:07+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
+  var EMBED = {"version": "2.1.0", "built": "2026-12-30T12:21:08+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
   var BOOT = window.PROVEN_BOOT = { apply: function (x) { var b = x || BOOT.pending; if (!b) return false; try { sessionStorage.setItem('proven-boot-why', 'update applied'); } catch (e) {} run(b); return true; }, version: EMBED.version, built: EMBED.built, source: 'built-in', status: 'starting', log: [], urls: EMBED.urls, key: !!EMBED.key };
   var log = function (m) { BOOT.log.push(new Date().toISOString().slice(11, 19) + ' ' + m); };
   var cmp = function (a, b) { var x = String(a).split(/[.-]/).map(Number), y = String(b).split(/[.-]/).map(Number); for (var i = 0; i < 4; i++) { var d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0 ? 1 : -1; } return 0; };
@@ -5165,6 +5165,8 @@ Object.assign(Z.en, {"cr_reveal": "Show full credentials (for validation)", "cr_
 Object.assign(Z.bn, {"cr_reveal": "পুরো credential দেখান (যাচাইয়ের জন্য)", "cr_csv": "CSV ডাউনলোড", "cr_snap": "ছবি সেভ করুন", "cr_host": "সেবা / host", "cr_user": "ইউজারনেম", "cr_pass": "পাসওয়ার্ড", "cr_src": "উৎস", "cr_more": "{n}টির মধ্যে প্রথম ৫০০টি দেখানো হচ্ছে; CSV-তে সবগুলো আছে।", "cr_note": "এগুলো আপনার নিজের domain-এর আগেই ফাঁস হওয়া login। প্রতিটি পাসওয়ার্ড reset করুন আর session বাতিল করুন; আবার ব্যবহার করবেন না। শুধু যাচাই করে ব্যবস্থা নিতে পারেন বলেই এখানে দেখানো হচ্ছে।", "cr_none": "রপ্তানি করার মতো কোনো ফাঁস credential এখনও নেই।", "cr_dl": "{n}টি credential ডাউনলোড হয়েছে।", "cr_total": "আপনার domain-এর জন্য ফাঁস হওয়া credential পাওয়া গেছে", "cr_csv_all": "সব CSV হিসেবে ডাউনলোড", "cr_download_png": "PNG ডাউনলোড", "cr_nosnap": "snapshot করার কিছু নেই।", "cr_count": "Credential", "cr_full": "পুরো credential", "cr_masked": "Credential (masked)", "cr_snapwarn": "এতে সরাসরি পাসওয়ার্ড আছে — গোপন হিসেবে রাখুন।", "z_actions": "করণীয়"});
 Object.assign(Z.en, {"as_t_new": "New assessment", "as_t_last": "Last assessment", "as_t_auto": "Automatic scans", "as_days": "{n} days", "as_hours": "{n} h", "as_now": "just now", "as_min": "{n} min ago", "as_hr": "{n} h ago", "as_day": "{n} days ago", "as_lastline": "Last assessment: {t}, {a}, {n} exposures.", "as_open_last": "Open it", "as_none": "No assessment yet.", "as_when": "Assessed {d} ({a})", "as_auto_on_short": "scans automatically every {e}", "as_again": "Run again now", "as_hist": "Previous assessments on this device", "as_th_org": "Organisation", "as_th_when": "When", "as_th_exp": "Exposures", "as_open": "Open", "as_hist_n": "Each run is saved on this device. Locked ones (🔒) are encrypted: open them in Operations → Workspaces with their passphrase.", "as_auto_h": "Automatic scans", "as_auto_p": "PROVEN assesses the organisation again on the interval you choose, compares the result with the previous run and raises alerts for anything new.", "as_auto_on": "Scan automatically", "as_auto_tg": "Organisation domain", "as_auto_every": "Every", "as_custom": "Custom (hours)…", "as_custom_ph": "Number of hours, for example 8", "as_custom_bad": "Enter a number of hours between 1 and 8760.", "as_off": "Off", "as_k_every": "Interval", "as_k_last": "Last scan", "as_k_next": "Next scan", "as_due": "Due now", "as_asave": "Save schedule", "as_now_btn": "Scan now", "as_auto_note": "PROVEN Portable scans while this page is open in a browser tab (it may be in the background), and when you open it if a scan is overdue. For scans that run day and night with the computer closed, use PROVEN Enterprise: it runs the same schedule on the server.", "as_saved_on": "Saved. {t} will be scanned every {e}.", "as_saved_off": "Automatic scans are off.", "as_busy": "An assessment is already running.", "as_auto_run": "Automatic scan of {t} started."});
 Object.assign(Z.bn, {"as_t_new": "নতুন assessment", "as_t_last": "সর্বশেষ assessment", "as_t_auto": "স্বয়ংক্রিয় scan", "as_days": "{n} দিন", "as_hours": "{n} ঘণ্টা", "as_now": "এইমাত্র", "as_min": "{n} মিনিট আগে", "as_hr": "{n} ঘণ্টা আগে", "as_day": "{n} দিন আগে", "as_lastline": "সর্বশেষ assessment: {t}, {a}, {n}টি exposure।", "as_open_last": "খুলুন", "as_none": "এখনও কোনো assessment হয়নি।", "as_when": "Assessment হয়েছে {d} ({a})", "as_auto_on_short": "প্রতি {e} পরপর নিজে থেকে scan হয়", "as_again": "এখনই আবার চালান", "as_hist": "এই device-এ আগের assessment-গুলো", "as_th_org": "প্রতিষ্ঠান", "as_th_when": "কখন", "as_th_exp": "Exposure", "as_open": "খুলুন", "as_hist_n": "প্রতিটি run এই device-এ সেভ হয়। তালাবদ্ধগুলো (🔒) encrypted: Operations → Workspaces-এ passphrase দিয়ে খুলুন।", "as_auto_h": "স্বয়ংক্রিয় scan", "as_auto_p": "আপনার বেছে নেওয়া সময় পরপর PROVEN প্রতিষ্ঠানটির assessment আবার চালায়, আগের ফলের সাথে মিলিয়ে দেখে, আর নতুন কিছু পেলে alert দেয়।", "as_auto_on": "নিজে থেকে scan করুন", "as_auto_tg": "প্রতিষ্ঠানের domain", "as_auto_every": "প্রতি", "as_custom": "নিজে ঠিক করুন (ঘণ্টা)…", "as_custom_ph": "কত ঘণ্টা, যেমন 8", "as_custom_bad": "১ থেকে ৮৭৬০-এর মধ্যে ঘণ্টার সংখ্যা দিন।", "as_off": "বন্ধ", "as_k_every": "বিরতি", "as_k_last": "শেষ scan", "as_k_next": "পরের scan", "as_due": "এখনই বাকি", "as_asave": "Schedule সেভ করুন", "as_now_btn": "এখনই scan করুন", "as_auto_note": "PROVEN Portable তখনই scan করে যখন এই page কোনো browser tab-এ খোলা থাকে (পেছনে থাকলেও চলবে), আর খোলার সময় কোনো scan বাকি থাকলে তখনও। কম্পিউটার বন্ধ থাকলেও দিনরাত scan চালাতে PROVEN Enterprise ব্যবহার করুন: একই schedule সেখানে server-এ চলে।", "as_saved_on": "সেভ হয়েছে। {t} প্রতি {e} পরপর scan হবে।", "as_saved_off": "স্বয়ংক্রিয় scan বন্ধ।", "as_busy": "একটা assessment এখন চলছে।", "as_auto_run": "{t}-এর স্বয়ংক্রিয় scan শুরু হয়েছে।"});
+Object.assign(Z.en, { x_dl_cdx: "Download CycloneDX", x_dl_spdx: "Download SPDX", x_dl_csv: "Download CSV", x_sbom_h: "Software bill of materials (SBOM)", x_sbom_gen: "generated", x_sbom_binnote: "Generated from the app binary: components come from embedded frameworks and SDKs, so versions are best-effort. For exact versions, upload a build lockfile (gradle.lockfile, Podfile.lock, Package.resolved) in the SBOM tab.", x_no_purl: "No components found. Upload a CycloneDX or SPDX SBOM, a dependency lockfile (package-lock.json, requirements.txt, pom.xml, gradle.lockfile, go.sum, Gemfile.lock, Cargo.lock, composer.lock, Podfile.lock, Package.resolved), or a text file with one package URL (purl) per line.", x_drop_sbom: "Drop an SBOM, a lockfile, or a package list", x_sbom_note: "CycloneDX/SPDX JSON, a dependency lockfile (npm, pip, Maven, Gradle, Go, Ruby, Cargo, Composer, CocoaPods, SwiftPM), or one package URL per line. Read in this browser only; PROVEN generates the SBOM and checks components against OSV." });
+Object.assign(Z.bn, { x_dl_cdx: "CycloneDX ডাউনলোড", x_dl_spdx: "SPDX ডাউনলোড", x_dl_csv: "CSV ডাউনলোড", x_sbom_h: "Software bill of materials (SBOM)", x_sbom_gen: "generated", x_sbom_binnote: "App binary থেকে তৈরি: component আসে embedded framework আর SDK থেকে, তাই version best-effort। সঠিক version-এর জন্য SBOM tab-এ একটি build lockfile (gradle.lockfile, Podfile.lock, Package.resolved) upload করুন।", x_no_purl: "কোনো component পাওয়া যায়নি। একটি CycloneDX/SPDX SBOM, একটি dependency lockfile (package-lock.json, requirements.txt, pom.xml, gradle.lockfile, go.sum, Gemfile.lock, Cargo.lock, composer.lock, Podfile.lock, Package.resolved), অথবা প্রতি লাইনে একটি package URL (purl) দিন।", x_drop_sbom: "SBOM, lockfile বা package তালিকা এখানে দিন", x_sbom_note: "CycloneDX/SPDX JSON, একটি dependency lockfile (npm, pip, Maven, Gradle, Go, Ruby, Cargo, Composer, CocoaPods, SwiftPM), অথবা প্রতি লাইনে একটি package URL। শুধু এই browser-এ পড়া হয়; PROVEN SBOM তৈরি করে আর component গুলো OSV-তে মিলিয়ে দেখে।" });
 for (const [l, o] of Object.entries(Z)) if (I18N[l]) Object.assign(I18N[l], o);
 })();
 </script>
@@ -9311,7 +9313,86 @@ const APPSEC = (() => {
       <div class="mute" style="font-size:12px">${esc(p.maker)} · ${esc(p.licence)} · ${esc(p.cost)}</div><p>${esc(p.what)}</p>${p.ai ? `<p class="ai">✦ ${esc(p.ai)}</p>` : ''}
       <p class="how"><span class="tag mode-${esc(p.mode)}">${esc(L('pm_' + p.mode, modes[p.mode]))}</span> ${esc(p.how)}</p>${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url.replace(/^https?:\/\//, '').slice(0, 48))} ↗</a>` : ''}</div>`).join('')}</div>`).join('') + `<p class="mute" style="font-size:12px">${esc(doc.note)}</p>`;
   }
-  return { supplierCheck, supplierReport, vendorWatch, classifyPost, unzip, axml, plist, analyseApp, apiReview, mediaCheck, ela, parseSbom, osvCheck, viewMobile, viewApi, viewMedia, viewSbom, viewSuppliers, viewPlatforms, ring, bars, findingsHTML, TOP10, MASVS, esc };
+  /* ------------------------------------------------------------------ SBOM generation (from lockfiles/manifests and from mobile apps) */
+  const slugPurl = s => 'pkg:generic/' + encodeURIComponent(String(s).toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '') || 'component');
+  // Best-effort map of common mobile framework / SDK display names to a real purl ecosystem, so OSV can match the big ones.
+  const MOBILE_PURL = {
+    // iOS (CocoaPods / SwiftPM)
+    'Alamofire': 'pkg:cocoapods/Alamofire', 'AFNetworking': 'pkg:cocoapods/AFNetworking', 'SDWebImage': 'pkg:cocoapods/SDWebImage', 'Realm': 'pkg:cocoapods/Realm', 'RealmSwift': 'pkg:cocoapods/RealmSwift',
+    'SwiftyJSON': 'pkg:cocoapods/SwiftyJSON', 'Kingfisher': 'pkg:cocoapods/Kingfisher', 'SnapKit': 'pkg:cocoapods/SnapKit', 'Lottie': 'pkg:cocoapods/lottie-ios', 'RxSwift': 'pkg:cocoapods/RxSwift',
+    'FirebaseCore': 'pkg:cocoapods/Firebase', 'FirebaseAnalytics': 'pkg:cocoapods/Firebase', 'FirebaseCrashlytics': 'pkg:cocoapods/Firebase', 'GoogleSignIn': 'pkg:cocoapods/GoogleSignIn',
+    // Android (Maven) — keyed by common SDK/library display names
+    'OkHttp': 'pkg:maven/com.squareup.okhttp3/okhttp', 'Retrofit': 'pkg:maven/com.squareup.retrofit2/retrofit', 'Gson': 'pkg:maven/com.google.code.gson/gson', 'Glide': 'pkg:maven/com.github.bumptech.glide/glide',
+    'Picasso': 'pkg:maven/com.squareup.picasso/picasso', 'Firebase': 'pkg:maven/com.google.firebase/firebase-core', 'Google Firebase': 'pkg:maven/com.google.firebase/firebase-core'
+  };
+  function componentsFromApp(r) {
+    if (!r) return [];
+    const out = [], seen = new Set();
+    const add = (name, version, purl, type, confidence, source) => {
+      if (!name) return; const key = (purl || '') + '|' + name + '|' + (version || '');
+      if (seen.has(key)) return; seen.add(key);
+      out.push({ name, version: version || '', purl: purl + (version ? '@' + encodeURIComponent(version) : ''), type, confidence, source });
+    };
+    // the app itself
+    const appPurl = r.platform === 'android' ? 'pkg:apk/' + (r.package || 'app') : 'pkg:ios/' + (r.package || 'app');
+    add(r.package || r.filename || 'application', r.version, appPurl, 'application', 'declared', 'manifest');
+    const mapOne = (n) => MOBILE_PURL[n] || Object.entries(MOBILE_PURL).find(([k]) => n.toLowerCase().includes(k.toLowerCase()))?.[1];
+    // embedded frameworks (iOS gives real framework names; Android gives runtime names)
+    for (const f of (r.frameworks || [])) { const p = mapOne(f); add(f, '', p || slugPurl(f), 'framework', p ? 'binary' : 'binary-unmapped', 'embedded framework'); }
+    // analytics / advertising / other SDKs detected in the binary
+    for (const t of (r.trackers || [])) { const p = mapOne(t); add(t, '', p || slugPurl(t), 'library', p ? 'binary' : 'binary-unmapped', 'SDK signature'); }
+    return out;
+  }
+  // Parse a dependency lockfile / manifest into components with versions (high-confidence SBOM input).
+  function parseLockfile(filename, text) {
+    const fn = String(filename || '').toLowerCase(), out = [], push = (eco, name, version) => { if (name && version) out.push({ name, version: String(version), purl: `pkg:${eco}/${name}@${encodeURIComponent(String(version))}`, type: 'library', confidence: 'declared', source: filename }); };
+    const J = () => { try { return JSON.parse(text); } catch { return null; } };
+    try {
+      if (/package-lock\.json$|npm-shrinkwrap\.json$/.test(fn)) { const d = J() || {}; const pk = d.packages || {}; for (const [k, v] of Object.entries(pk)) { if (!k) continue; const nm = (v && v.name) || k.split('node_modules/').pop(); if (nm && v && v.version) push('npm', nm, v.version); } if (!out.length && d.dependencies) { const walk = o => { for (const [n, v] of Object.entries(o)) { if (v && v.version) push('npm', n, v.version); if (v && v.dependencies) walk(v.dependencies); } }; walk(d.dependencies); } }
+      else if (/yarn\.lock$/.test(fn)) { const re = /^"?([^@"\n][^@\n]*)@[^:\n]+:?\s*$/gm; let m; const blocks = text.split(/\n(?=\S)/); for (const b of blocks) { const head = b.match(/^"?(@?[^@"\n][^@\n]*?)@/); const ver = b.match(/\n\s+version:?\s+"?([^"\n]+)"?/); if (head && ver) push('npm', head[1], ver[1]); } }
+      else if (/requirements.*\.txt$/.test(fn)) { for (const l of text.split('\n')) { const m = l.match(/^\s*([A-Za-z0-9._-]+)\s*==\s*([A-Za-z0-9._!+-]+)/); if (m) push('pypi', m[1].toLowerCase(), m[2]); } }
+      else if (/pipfile\.lock$/.test(fn)) { const d = J() || {}; for (const sect of ['default', 'develop']) for (const [n, v] of Object.entries(d[sect] || {})) { const ver = (v && v.version || '').replace(/^==/, ''); if (ver) push('pypi', n.toLowerCase(), ver); } }
+      else if (/gemfile\.lock$/.test(fn)) { for (const l of text.split('\n')) { const m = l.match(/^\s{4}([A-Za-z0-9._-]+)\s+\(([^)]+)\)/); if (m) push('gem', m[1], m[2]); } }
+      else if (/cargo\.lock$/.test(fn)) { const blocks = text.split(/\[\[package\]\]/); for (const b of blocks) { const n = b.match(/name\s*=\s*"([^"]+)"/), v = b.match(/version\s*=\s*"([^"]+)"/); if (n && v) push('cargo', n[1], v[1]); } }
+      else if (/composer\.lock$/.test(fn)) { const d = J() || {}; for (const p of (d.packages || []).concat(d['packages-dev'] || [])) if (p && p.name && p.version) push('composer', p.name, String(p.version).replace(/^v/, '')); }
+      else if (/go\.sum$/.test(fn)) { for (const l of text.split('\n')) { const m = l.match(/^(\S+)\s+v([^\s/]+)\s/); if (m) push('golang', m[1], 'v' + m[2]); } }
+      else if (/go\.mod$/.test(fn)) { let inblk = false; for (const l of text.split('\n')) { if (/^require \($/.test(l.trim())) { inblk = true; continue; } if (inblk && /^\)$/.test(l.trim())) { inblk = false; continue; } const m = l.match(/^\s*(?:require\s+)?(\S+)\s+v(\S+)/); if (m && m[1] !== '(') push('golang', m[1], 'v' + m[2]); } }
+      else if (/package\.resolved$/.test(fn)) { const d = J() || {}; const pins = d.pins || (d.object && d.object.pins) || []; for (const p of pins) { const nm = (p.identity || p.package || '').toLowerCase(); const ver = (p.state && (p.state.version || p.state.revision)) || ''; if (nm && ver) push('swift', nm, ver); } }
+      else if (/podfile\.lock$/.test(fn)) { const seg = text.split(/\nDEPENDENCIES:/)[0]; for (const l of seg.split('\n')) { const m = l.match(/^\s*-\s+([A-Za-z0-9_.+/-]+)\s+\(([^)]+)\)/); if (m) push('cocoapods', m[1].split('/')[0], m[2]); } }
+      else if (/gradle\.lockfile$/.test(fn)) { for (const l of text.split('\n')) { const m = l.match(/^([A-Za-z0-9._-]+):([A-Za-z0-9._-]+):([^=\s]+)/); if (m) push('maven', `${m[1]}/${m[2]}`, m[3]); } }
+      else if (/pom\.xml$/.test(fn)) { const deps = text.match(/<dependency>[\s\S]*?<\/dependency>/g) || []; for (const d of deps) { const g = d.match(/<groupId>([^<]+)<\/groupId>/), a = d.match(/<artifactId>([^<]+)<\/artifactId>/), v = d.match(/<version>([^<]+)<\/version>/); if (g && a && v && !/\$\{/.test(v[1])) push('maven', `${g[1].trim()}/${a[1].trim()}`, v[1].trim()); } }
+    } catch (e) { /* best effort */ }
+    const seen = new Set(); return out.filter(c => !seen.has(c.purl) && seen.add(c.purl));
+  }
+  // Build a CycloneDX 1.5 JSON BOM from components (each: {name, version, purl, type, confidence}) and an OSV result (optional, for vulnerabilities).
+  function buildCycloneDX(components, meta = {}, osv = null) {
+    const now = new Date().toISOString();
+    const bom = { bomFormat: 'CycloneDX', specVersion: '1.5', serialNumber: 'urn:uuid:' + (crypto.randomUUID ? crypto.randomUUID() : Date.now()), version: 1,
+      metadata: { timestamp: now, tools: [{ vendor: 'PROVEN', name: 'PROVEN CTEM', version: meta.appVersion || '' }], component: meta.subject ? { type: meta.subjectType || 'application', name: meta.subject, version: meta.subjectVersion || '' } : undefined, properties: meta.properties || [] },
+      components: components.map(c => ({ type: c.type || 'library', name: c.name, version: c.version || undefined, purl: c.purl, properties: [{ name: 'proven:confidence', value: c.confidence || 'declared' }].concat(c.source ? [{ name: 'proven:source', value: c.source }] : []) })) };
+    if (osv && osv.components) { const vulns = []; for (const x of osv.components) for (const id of [].concat(x.malicious || [], x.vulns || [])) vulns.push({ id, source: { name: id.startsWith('MAL-') ? 'OpenSSF Malicious Packages' : 'OSV' }, affects: [{ ref: x.purl }], ratings: x.max_severity ? [{ severity: x.max_severity }] : [] }); if (vulns.length) bom.vulnerabilities = vulns; }
+    return JSON.stringify(bom, null, 2);
+  }
+  // Build an SPDX 2.3 JSON document.
+  function buildSpdx(components, meta = {}) {
+    const now = new Date().toISOString(), docName = meta.subject || 'proven-sbom';
+    const pkgs = components.map((c, i) => ({ SPDXID: 'SPDXRef-Package-' + i, name: c.name, versionInfo: c.version || 'NOASSERTION', downloadLocation: 'NOASSERTION', licenseConcluded: 'NOASSERTION', licenseDeclared: 'NOASSERTION', copyrightText: 'NOASSERTION',
+      externalRefs: [{ referenceCategory: 'PACKAGE-MANAGER', referenceType: 'purl', referenceLocator: c.purl }], comment: 'confidence: ' + (c.confidence || 'declared') + (c.source ? '; source: ' + c.source : '') }));
+    const doc = { spdxVersion: 'SPDX-2.3', dataLicense: 'CC0-1.0', SPDXID: 'SPDXRef-DOCUMENT', name: docName, documentNamespace: 'https://proven/spdx/' + (crypto.randomUUID ? crypto.randomUUID() : Date.now()),
+      creationInfo: { created: now, creators: ['Tool: PROVEN-CTEM' + (meta.appVersion ? '-' + meta.appVersion : '')] }, packages: pkgs,
+      relationships: pkgs.map(p => ({ spdxElementId: 'SPDXRef-DOCUMENT', relatedSpdxElement: p.SPDXID, relationshipType: 'DESCRIBES' })) };
+    return JSON.stringify(doc, null, 2);
+  }
+  // CSV of components with their vulnerability status (osv result optional).
+  function sbomCsv(components, osv = null) {
+    const vmap = {}; if (osv && osv.components) for (const x of osv.components) vmap[x.purl] = x;
+    const esc2 = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
+    const head = ['name', 'version', 'type', 'purl', 'confidence', 'source', 'vulnerabilities', 'malicious', 'known_exploited', 'worst_severity'];
+    const rows = components.map(c => { const v = vmap[c.purl] || {}; return [c.name, c.version, c.type || 'library', c.purl, c.confidence || 'declared', c.source || '', (v.vulns || []).join(' '), (v.malicious || []).join(' '), (v.kev || []).join(' '), v.max_severity || ''].map(esc2).join(','); });
+    return [head.map(esc2).join(','), ...rows].join('\r\n');
+  }
+
+  return { supplierCheck, supplierReport, vendorWatch, classifyPost, unzip, axml, plist, analyseApp, apiReview, mediaCheck, ela, parseSbom, osvCheck, componentsFromApp, parseLockfile, buildCycloneDX, buildSpdx, sbomCsv, viewMobile, viewApi, viewMedia, viewSbom, viewSuppliers, viewPlatforms, ring, bars, findingsHTML, TOP10, MASVS, esc };
 })();
 if (typeof module !== 'undefined') module.exports = APPSEC;
 
@@ -11557,12 +11638,28 @@ $('xs-run').addEventListener('click', async () => {
   XR.sup = await APPSEC.supplierReport(list, ledgerJson, kev);
   $('xs-sup-o').innerHTML = APPSEC.viewSuppliers(XR.sup, LX) + xEvidence(from); renderX();
 });
+const SBOM_CHECKABLE = /^pkg:(npm|pypi|maven|golang|go|cargo|gem|rubygems|composer|nuget|cocoapods|swift|pub|hex|conan)\//i;
+function provenVer() { try { return (document.querySelector('meta[name=proven-version]') || {}).content || ''; } catch (e) { return ''; } }
+function sbomBar(src) { return `<div class="row" style="margin:10px 0;gap:8px;flex-wrap:wrap"><button class="ghost" data-sbomdl="cdx" data-sbomsrc="${src}">${esc(t('x_dl_cdx'))}</button><button class="ghost" data-sbomdl="spdx" data-sbomsrc="${src}">${esc(t('x_dl_spdx'))}</button><button class="ghost" data-sbomdl="csv" data-sbomsrc="${src}">${esc(t('x_dl_csv'))}</button></div>`; }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-sbomdl]'); if (!b) return;
+  const o = b.dataset.sbomsrc === 'mob' ? XR.mobsbom : XR.sbom, meta = (b.dataset.sbomsrc === 'mob' ? XR.mobMeta : XR.sbomMeta) || {};
+  if (!o || !o.components) return;
+  const base = 'proven-sbom-' + String(meta.subject || 'app').replace(/[^a-z0-9._-]+/gi, '_').slice(0, 60);
+  if (b.dataset.sbomdl === 'cdx') download(base + '.cdx.json', APPSEC.buildCycloneDX(o.components, meta, o), 'application/json');
+  else if (b.dataset.sbomdl === 'spdx') download(base + '.spdx.json', APPSEC.buildSpdx(o.components, meta), 'application/json');
+  else download(base + '.csv', APPSEC.sbomCsv(o.components, o), 'text/csv');
+});
 async function xSbom(name, text) {
-  const comps = APPSEC.parseSbom(text); if (!comps.length) { $('xs-sbom-o').innerHTML = `<div class="empty">${esc(t('x_no_purl'))}</div>`; return; }
+  let comps = APPSEC.parseSbom(text), generated = false;
+  if (!comps.length) { comps = APPSEC.parseLockfile(name, text); generated = comps.length > 0; }
+  if (!comps.length) { $('xs-sbom-o').innerHTML = `<div class="empty">${esc(t('x_no_purl'))}</div>`; return; }
   const from = XL.items.length; xBusy('xs-sbom-o', t('x_checking'));
+  XR.sbomMeta = { subject: name, appVersion: provenVer() };
   try { const kev = Object.fromEntries((await kevList()).map(k => [k.cveID, k])); XR.sbom = await APPSEC.osvCheck(comps.slice(0, 1500), ledgerJson, kev);
-    $('xs-sbom-o').innerHTML = `<h3 style="margin-top:14px">${esc(name)}</h3>` + APPSEC.viewSbom(XR.sbom, LX) + xEvidence(from); }
-  catch (e) { $('xs-sbom-o').innerHTML = `<div class="empty">${esc(t('x_unreach'))}</div>` + xEvidence(from); }
+    $('xs-sbom-o').innerHTML = `<h3 style="margin-top:14px">${esc(name)}${generated ? ` <span class="tag">${esc(t('x_sbom_gen'))}</span>` : ''}</h3>` + sbomBar('sbom') + APPSEC.viewSbom(XR.sbom, LX) + xEvidence(from); }
+  catch (e) { XR.sbom = { components: comps.map(c => ({ ...c, vulns: [], malicious: [], kev: [], max_severity: null })), findings: [], summary: { components: comps.length, vulnerable: 0, malicious: 0, kev: 0 }, sources: [] };
+    $('xs-sbom-o').innerHTML = `<h3 style="margin-top:14px">${esc(name)}</h3>` + sbomBar('sbom') + `<div class="empty">${esc(t('x_unreach'))}</div>` + xEvidence(from); }
   renderX();
 }
 xDrop('xs-drop', 'xs-file', async f => xSbom(f.name, await f.text()));
@@ -11577,7 +11674,23 @@ $('xs-vgo').addEventListener('click', async () => {
 });
 xDrop('xa-drop', 'xa-file', async f => {
   if (f.size > 300e6) { toast('300 MB'); return; } xBusy('xa-mob', f.name);
-  try { const own = RUN ? [RUN.target.replace(/^www\./, '')] : []; XR.mob = await APPSEC.analyseApp(await f.arrayBuffer(), f.name, own); $('xa-mob').innerHTML = APPSEC.viewMobile(XR.mob, LX); }
+  try {
+    const own = RUN ? [RUN.target.replace(/^www\./, '')] : []; XR.mob = await APPSEC.analyseApp(await f.arrayBuffer(), f.name, own);
+    let html = APPSEC.viewMobile(XR.mob, LX);
+    const comps = APPSEC.componentsFromApp(XR.mob);
+    XR.mobMeta = { subject: XR.mob.package || f.name, subjectVersion: XR.mob.version || '', subjectType: 'application', appVersion: provenVer() };
+    try {
+      const kev = Object.fromEntries((await kevList()).map(k => [k.cveID, k]));
+      const checkable = comps.filter(c => SBOM_CHECKABLE.test(c.purl)), rest = comps.filter(c => !SBOM_CHECKABLE.test(c.purl));
+      const osv = checkable.length ? await APPSEC.osvCheck(checkable, ledgerJson, kev) : { components: [], findings: [], summary: { components: 0, vulnerable: 0, malicious: 0, kev: 0 }, sources: ['OSV.dev', 'CISA KEV'] };
+      osv.components = osv.components.concat(rest.map(c => ({ ...c, vulns: [], malicious: [], kev: [], max_severity: null }))); osv.summary.components = osv.components.length; XR.mobsbom = osv;
+      html += `<div class="card" style="margin-top:16px"><h3>${esc(t('x_sbom_h'))}</h3><p class="mute" style="font-size:12px">${esc(t('x_sbom_binnote'))}</p>` + sbomBar('mob') + APPSEC.viewSbom(XR.mobsbom, LX) + `</div>`;
+    } catch (e2) {
+      XR.mobsbom = { components: comps.map(c => ({ ...c, vulns: [], malicious: [], kev: [], max_severity: null })), findings: [], summary: { components: comps.length, vulnerable: 0, malicious: 0, kev: 0 }, sources: [] };
+      html += `<div class="card" style="margin-top:16px"><h3>${esc(t('x_sbom_h'))}</h3><p class="mute" style="font-size:12px">${esc(t('x_sbom_binnote'))}</p>` + sbomBar('mob') + `<p class="mute">${esc(t('x_unreach'))}</p></div>`;
+    }
+    $('xa-mob').innerHTML = html;
+  }
   catch (e) { $('xa-mob').innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
   renderX();
 });
