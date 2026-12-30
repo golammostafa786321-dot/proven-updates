@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="proven-version" content="2.0.8">
+<meta name="proven-version" content="2.0.9">
 <script>/* PROVEN Portable bootstrap: runs first, before anything else on the page.
    1. If this device already holds a newer verified build, it runs that build instead of the embedded one.
    2. It asks the update address(es) whether a newer build exists (a few seconds at most). A new build is accepted only if
@@ -11,7 +11,7 @@
    3. Then the app starts. Offline, or if anything fails verification, the last verified build (or the embedded one) runs. */
 (function () {
   'use strict';
-  var EMBED = {"version": "2.0.8", "built": "2026-12-30T10:33:47+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
+  var EMBED = {"version": "2.0.9", "built": "2026-12-30T10:38:07+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
   var BOOT = window.PROVEN_BOOT = { apply: function (x) { var b = x || BOOT.pending; if (!b) return false; try { sessionStorage.setItem('proven-boot-why', 'update applied'); } catch (e) {} run(b); return true; }, version: EMBED.version, built: EMBED.built, source: 'built-in', status: 'starting', log: [], urls: EMBED.urls, key: !!EMBED.key };
   var log = function (m) { BOOT.log.push(new Date().toISOString().slice(11, 19) + ' ' + m); };
   var cmp = function (a, b) { var x = String(a).split(/[.-]/).map(Number), y = String(b).split(/[.-]/).map(Number); for (var i = 0; i < 4; i++) { var d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0 ? 1 : -1; } return 0; };
@@ -263,7 +263,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
 --glow:0 0 0 1px rgba(4,120,87,.2),0 8px 24px rgba(10,50,30,.08);--ring-track:rgba(100,116,139,.18);--sev-medium:#d97706;--sev-low:#0d9488}
 @media(prefers-color-scheme:light){:root[data-theme=auto]{color-scheme:light;--bg:#f2f8f4;--bg2:#e4f1e9;--card:rgba(255,255,255,.86);--card-solid:#fff;--ink:#0a1f16;--mute:#3f5c4e;--line:rgba(20,70,45,.14);--mist:rgba(4,120,87,.08);--green:#059669;--accent:#047857;--bandink:#fff;--focus:#047857;--ring-track:rgba(100,116,139,.18)}}
 @media(prefers-contrast:more){:root{--line:rgba(150,220,180,.55);--mute:#c6e6d4}:root[data-theme=light]{--line:#5b6b85;--mute:#26324a}}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-anchor:none}
 body{font-family:var(--font)!important;background:var(--bg)!important;color:var(--ink);letter-spacing:.005em}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
  background:radial-gradient(900px 500px at 12% -10%,rgba(52,211,153,.14),transparent 60%),radial-gradient(800px 500px at 95% 10%,rgba(163,230,53,.12),transparent 60%),
@@ -11907,11 +11907,14 @@ function route() {
   if (v === 'surface' && window.renderAsm) window.renderAsm();
   if (v === 'overview' && RUN) renderPosture();
   scrollViewTop();
+  try { requestAnimationFrame(scrollViewTop); } catch (e) { }
 }
 function scrollViewTop() {
   try {
-    window.scrollTo(0, 0);
+    try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch (_) { window.scrollTo(0, 0); }
     if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
+    if (document.documentElement) document.documentElement.scrollTop = 0;
+    if (document.body) document.body.scrollTop = 0;
     const mc = document.querySelector('.content') || document.querySelector('main') || document.querySelector('.main');
     if (mc) mc.scrollTop = 0;
   } catch (e) { }
