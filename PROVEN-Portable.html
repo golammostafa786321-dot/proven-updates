@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="proven-version" content="2.2.0">
+<meta name="proven-version" content="2.3.0">
 <script>/* PROVEN Portable bootstrap: runs first, before anything else on the page.
    1. If this device already holds a newer verified build, it runs that build instead of the embedded one.
    2. It asks the update address(es) whether a newer build exists (a few seconds at most). A new build is accepted only if
@@ -11,7 +11,7 @@
    3. Then the app starts. Offline, or if anything fails verification, the last verified build (or the embedded one) runs. */
 (function () {
   'use strict';
-  var EMBED = {"version": "2.2.0", "built": "2026-12-30T13:09:01+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
+  var EMBED = {"version": "2.3.0", "built": "2026-12-30T13:56:24+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
   var BOOT = window.PROVEN_BOOT = { apply: function (x) { var b = x || BOOT.pending; if (!b) return false; try { sessionStorage.setItem('proven-boot-why', 'update applied'); } catch (e) {} run(b); return true; }, version: EMBED.version, built: EMBED.built, source: 'built-in', status: 'starting', log: [], urls: EMBED.urls, key: !!EMBED.key };
   var log = function (m) { BOOT.log.push(new Date().toISOString().slice(11, 19) + ' ' + m); };
   var cmp = function (a, b) { var x = String(a).split(/[.-]/).map(Number), y = String(b).split(/[.-]/).map(Number); for (var i = 0; i < 4; i++) { var d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0 ? 1 : -1; } return 0; };
@@ -680,6 +680,7 @@ th,td{border-color:var(--line)!important}
 
 <section class="view" id="v-overview" hidden><div class="wrap">
   <div class="intro"><h2 id="ov-h" data-i18n="nav_overview">Overview</h2><p id="ov-p" data-i18n="ov_empty">Run an assessment to see results here.</p></div>
+  <div id="ov-ai"></div>
   <div id="ov-drift"></div>
   <div id="ov-posture"></div>
   <div class="grid2">
@@ -5167,6 +5168,8 @@ Object.assign(Z.en, {"as_t_new": "New assessment", "as_t_last": "Last assessment
 Object.assign(Z.bn, {"as_t_new": "নতুন assessment", "as_t_last": "সর্বশেষ assessment", "as_t_auto": "স্বয়ংক্রিয় scan", "as_days": "{n} দিন", "as_hours": "{n} ঘণ্টা", "as_now": "এইমাত্র", "as_min": "{n} মিনিট আগে", "as_hr": "{n} ঘণ্টা আগে", "as_day": "{n} দিন আগে", "as_lastline": "সর্বশেষ assessment: {t}, {a}, {n}টি exposure।", "as_open_last": "খুলুন", "as_none": "এখনও কোনো assessment হয়নি।", "as_when": "Assessment হয়েছে {d} ({a})", "as_auto_on_short": "প্রতি {e} পরপর নিজে থেকে scan হয়", "as_again": "এখনই আবার চালান", "as_hist": "এই device-এ আগের assessment-গুলো", "as_th_org": "প্রতিষ্ঠান", "as_th_when": "কখন", "as_th_exp": "Exposure", "as_open": "খুলুন", "as_hist_n": "প্রতিটি run এই device-এ সেভ হয়। তালাবদ্ধগুলো (🔒) encrypted: Operations → Workspaces-এ passphrase দিয়ে খুলুন।", "as_auto_h": "স্বয়ংক্রিয় scan", "as_auto_p": "আপনার বেছে নেওয়া সময় পরপর PROVEN প্রতিষ্ঠানটির assessment আবার চালায়, আগের ফলের সাথে মিলিয়ে দেখে, আর নতুন কিছু পেলে alert দেয়।", "as_auto_on": "নিজে থেকে scan করুন", "as_auto_tg": "প্রতিষ্ঠানের domain", "as_auto_every": "প্রতি", "as_custom": "নিজে ঠিক করুন (ঘণ্টা)…", "as_custom_ph": "কত ঘণ্টা, যেমন 8", "as_custom_bad": "১ থেকে ৮৭৬০-এর মধ্যে ঘণ্টার সংখ্যা দিন।", "as_off": "বন্ধ", "as_k_every": "বিরতি", "as_k_last": "শেষ scan", "as_k_next": "পরের scan", "as_due": "এখনই বাকি", "as_asave": "Schedule সেভ করুন", "as_now_btn": "এখনই scan করুন", "as_auto_note": "PROVEN Portable তখনই scan করে যখন এই page কোনো browser tab-এ খোলা থাকে (পেছনে থাকলেও চলবে), আর খোলার সময় কোনো scan বাকি থাকলে তখনও। কম্পিউটার বন্ধ থাকলেও দিনরাত scan চালাতে PROVEN Enterprise ব্যবহার করুন: একই schedule সেখানে server-এ চলে।", "as_saved_on": "সেভ হয়েছে। {t} প্রতি {e} পরপর scan হবে।", "as_saved_off": "স্বয়ংক্রিয় scan বন্ধ।", "as_busy": "একটা assessment এখন চলছে।", "as_auto_run": "{t}-এর স্বয়ংক্রিয় scan শুরু হয়েছে।"});
 Object.assign(Z.en, { x_dl_cdx: "Download CycloneDX", x_dl_spdx: "Download SPDX", x_dl_csv: "Download CSV", x_sbom_h: "Software bill of materials (SBOM)", x_sbom_gen: "generated", x_sbom_binnote: "Generated from the app binary: components come from embedded frameworks and SDKs, so versions are best-effort. For exact versions, upload a build lockfile (gradle.lockfile, Podfile.lock, Package.resolved) in the SBOM tab.", x_no_purl: "No components found. Upload a CycloneDX or SPDX SBOM, a dependency lockfile (package-lock.json, requirements.txt, pom.xml, gradle.lockfile, go.sum, Gemfile.lock, Cargo.lock, composer.lock, Podfile.lock, Package.resolved), or a text file with one package URL (purl) per line.", x_drop_sbom: "Drop an SBOM, a lockfile, or a package list", x_sbom_note: "CycloneDX/SPDX JSON, a dependency lockfile (npm, pip, Maven, Gradle, Go, Ruby, Cargo, Composer, CocoaPods, SwiftPM), or one package URL per line. Read in this browser only; PROVEN generates the SBOM and checks components against OSV." });
 Object.assign(Z.bn, { x_dl_cdx: "CycloneDX ডাউনলোড", x_dl_spdx: "SPDX ডাউনলোড", x_dl_csv: "CSV ডাউনলোড", x_sbom_h: "Software bill of materials (SBOM)", x_sbom_gen: "generated", x_sbom_binnote: "App binary থেকে তৈরি: component আসে embedded framework আর SDK থেকে, তাই version best-effort। সঠিক version-এর জন্য SBOM tab-এ একটি build lockfile (gradle.lockfile, Podfile.lock, Package.resolved) upload করুন।", x_no_purl: "কোনো component পাওয়া যায়নি। একটি CycloneDX/SPDX SBOM, একটি dependency lockfile (package-lock.json, requirements.txt, pom.xml, gradle.lockfile, go.sum, Gemfile.lock, Cargo.lock, composer.lock, Podfile.lock, Package.resolved), অথবা প্রতি লাইনে একটি package URL (purl) দিন।", x_drop_sbom: "SBOM, lockfile বা package তালিকা এখানে দিন", x_sbom_note: "CycloneDX/SPDX JSON, একটি dependency lockfile (npm, pip, Maven, Gradle, Go, Ruby, Cargo, Composer, CocoaPods, SwiftPM), অথবা প্রতি লাইনে একটি package URL। শুধু এই browser-এ পড়া হয়; PROVEN SBOM তৈরি করে আর component গুলো OSV-তে মিলিয়ে দেখে।" });
+Object.assign(Z.en, { ai_h: "AI Analyst — what to do first", ai_note: "Runs in your browser; no data leaves this device. On PROVEN Enterprise/Government a local LLM adds narrative reasoning on top of this ranking.", ai_a_rw: "Treat as possible ransomware targeting", ai_w_rw: "Signs of ransomware / leak-site activity — prepare incident response.", ai_u_now: "now", ai_u_week: "this week", ai_u_triage: "triage", ai_u_routine: "routine", ai_a_kev: "Patch the {n} known-exploited vulnerability first", ai_w_kev: "On CISA KEV — exploited in the wild, so likelihood is highest.", ai_a_p1: "Remediate {n} Priority-1 exposure(s)", ai_w_p1: "Highest likelihood × impact in the ranking.", ai_a_cred: "Reset {n} leaked credential set(s)", ai_w_cred: "Exposed valid-looking credentials are reused first.", ai_a_rev: "Review:", ai_a_mon: "Maintain monitoring", ai_w_mon: "No high-severity exposures in this result.", ai_hl_critical: "Critical exposure — act immediately.", ai_hl_high: "High exposure — act within days.", ai_hl_elevated: "Elevated exposure — plan remediation this week.", ai_hl_moderate: "Moderate exposure — steady remediation.", ai_hl_low: "Low exposure — maintain monitoring." });
+Object.assign(Z.bn, { ai_h: "AI Analyst — আগে কী করবেন", ai_note: "আপনার browser-এ চলে; কোনো data এই device ছাড়ে না। PROVEN Enterprise/Government-এ একটা local LLM এই ranking-এর উপরে narrative reasoning যোগ করে।", ai_a_rw: "সম্ভাব্য ransomware targeting হিসেবে ধরুন", ai_w_rw: "Ransomware / leak-site-এর লক্ষণ — incident response প্রস্তুত করুন।", ai_u_now: "এখন", ai_u_week: "এই সপ্তাহে", ai_u_triage: "triage", ai_u_routine: "routine", ai_a_kev: "{n}টি known-exploited vulnerability আগে patch করুন", ai_w_kev: "CISA KEV-তে — বাস্তবে exploit হচ্ছে, তাই সম্ভাবনা সর্বোচ্চ।", ai_a_p1: "{n}টি Priority-1 exposure ঠিক করুন", ai_w_p1: "ranking-এ সর্বোচ্চ likelihood × impact।", ai_a_cred: "{n}টি leaked credential reset করুন", ai_w_cred: "প্রকাশিত valid credential আগে reuse হয়।", ai_a_rev: "দেখুন:", ai_a_mon: "monitoring চালু রাখুন", ai_w_mon: "এই ফলাফলে high-severity exposure নেই।", ai_hl_critical: "Critical exposure — এখনই ব্যবস্থা নিন।", ai_hl_high: "High exposure — কয়েক দিনের মধ্যে ব্যবস্থা নিন।", ai_hl_elevated: "Elevated exposure — এই সপ্তাহে remediation plan করুন।", ai_hl_moderate: "Moderate exposure — ধারাবাহিক remediation।", ai_hl_low: "Low exposure — monitoring চালু রাখুন।" });
 for (const [l, o] of Object.entries(Z)) if (I18N[l]) Object.assign(I18N[l], o);
 })();
 </script>
@@ -11188,7 +11191,7 @@ function renderSummary() {
 
 /* ------------------------------------------------------------------ views */
 function renderAll() {
-  const steps = [['summary', renderSummary], ['overview', renderOverview], ['paths', renderPaths], ['list', renderList], ['detail', renderDetail], ['ai', renderAI], ['dw', renderDW], ['ddos', renderDDoS], ['pqc', renderPQC], ['int', renderInt], ['comp', renderComp], ['evidence', renderEvidence], ['x', renderX], ['posture', renderPosture], ['y', renderY]];
+  const steps = [['summary', renderSummary], ['overview', renderOverview], ['paths', renderPaths], ['list', renderList], ['detail', renderDetail], ['ai', renderAI], ['dw', renderDW], ['ddos', renderDDoS], ['pqc', renderPQC], ['int', renderInt], ['comp', renderComp], ['evidence', renderEvidence], ['x', renderX], ['posture', renderPosture], ['y', renderY], ['aianalyst', () => window.renderAIAnalyst && window.renderAIAnalyst()]];
   for (const [name, fn] of steps) { try { fn(); } catch (e) { try { console.error('[PROVEN] render ' + name + ' failed:', e); } catch (_) { } } }
 }
 function findingTitle(id) { const f = RUN.findings.find(x => x.id === id); return f ? f.title : id; }
@@ -13075,6 +13078,47 @@ if (typeof opsAfterRun === 'function') { const _ops = opsAfterRun; opsAfterRun =
     const ap = $('as-p-new'); if (ap && !document.querySelector('#v-assess .vbanner')) { const tabs = document.querySelector('#v-assess .as-tabs'); if (tabs) tabs.closest('.wrap').insertAdjacentHTML('afterbegin', A('assess', MOTIFS.assess[0], MOTIFS.assess[1], MOTIFS.assess[2])); }
   }
   inject(); setTimeout(inject, 600);
+
+  /* ---------- AI Analyst (Portable: offline, deterministic; no data leaves the browser) ---------- */
+  const AI_SEVW = { P1: 25, P2: 8, P3: 2, P4: 0.5 };
+  function aiBriefing() {
+    if (typeof RUN === 'undefined' || !RUN) return null;
+    const F = RUN.findings || [], pr = (RUN.summary && RUN.summary.by_priority) || {}, ex = {};
+    ['P1', 'P2', 'P3', 'P4'].forEach(k => { if (pr[k]) ex[k] = pr[k]; });
+    const kev = F.filter(f => f.kev).length;
+    const ransom = F.some(f => /ransomware/i.test(f.title || '')) || !!(RUN.summary && RUN.summary.ransomware);
+    const top = F.slice(0, 4).map(f => ({ title: f.title, priority: f.score && f.score.priority, cve: f.cve }));
+    const creds = (RUN.summary && RUN.summary.leaked_credentials) || 0;
+    return { subject: RUN.target, grade: RUN.index && RUN.index.grade, exposures: ex, kev, ransomware: ransom, top_findings: top, leaked_credentials: creds };
+  }
+  function aiAnalyse(b) {
+    const ex = b.exposures || {}; let load = 0;
+    for (const k in ex) load += (AI_SEVW[k] || 0) * ex[k];
+    load += 15 * (b.kev || 0) + 20 * (b.ransomware ? 1 : 0);
+    if (b.leaked_credentials) load += 4 * Math.sqrt(b.leaked_credentials);
+    const risk = load >= 60 ? 'critical' : load >= 30 ? 'high' : load >= 12 ? 'elevated' : load >= 4 ? 'moderate' : 'low';
+    const acts = [];
+    if (b.ransomware) acts.push({ a: t('ai_a_rw'), w: t('ai_w_rw'), u: t('ai_u_now') });
+    if (b.kev) acts.push({ a: t('ai_a_kev', { n: b.kev }), w: t('ai_w_kev'), u: t('ai_u_now') });
+    if (ex.P1) acts.push({ a: t('ai_a_p1', { n: ex.P1 }), w: t('ai_w_p1'), u: '24-72h' });
+    if (b.leaked_credentials) acts.push({ a: t('ai_a_cred', { n: b.leaked_credentials }), w: t('ai_w_cred'), u: t('ai_u_week') });
+    (b.top_findings || []).slice(0, 3).forEach(f => { if (acts.length < 6) acts.push({ a: t('ai_a_rev') + ' ' + String(f.title || '').slice(0, 100), w: (f.priority || '') + (f.cve ? ' · ' + f.cve : ''), u: t('ai_u_triage') }); });
+    if (!acts.length) acts.push({ a: t('ai_a_mon'), w: t('ai_w_mon'), u: t('ai_u_routine') });
+    const headline = t('ai_hl_' + risk);
+    return { risk, headline, actions: acts.slice(0, 6) };
+  }
+  function aiRender() {
+    const el = document.getElementById('ov-ai'); if (!el) return;
+    const b = aiBriefing(); if (!b) { el.innerHTML = ''; return; }
+    const a = aiAnalyse(b);
+    el.innerHTML = `<div class="card" style="border-left:4px solid var(--accent,#16a34a);margin-bottom:12px"><h3 style="margin-top:0">${esc(t('ai_h'))} <span class="tag ${esc(a.risk)}">${esc(a.risk)}</span></h3>
+      <p><b>${esc(a.headline)}</b></p>
+      <ol class="dr">${a.actions.map(x => `<li><b>${esc(x.a)}</b> <span class="mute">— ${esc(x.w)} · ${esc(x.u)}</span></li>`).join('')}</ol>
+      <p class="mute" style="font-size:12px">${esc(t('ai_note'))}</p></div>`;
+  }
+  window.renderAIAnalyst = aiRender;
+  addEventListener('hashchange', () => { if (location.hash.slice(1) === 'overview') setTimeout(aiRender, 0); });
+  setTimeout(aiRender, 400);
 })();
 
 });
