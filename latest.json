@@ -1,10 +1,10 @@
 {
  "product": "PROVEN Portable",
- "version": "2.0.4",
+ "version": "2.0.5",
  "url": "PROVEN-Portable.html",
- "sha256": "ce24c8bb8e0bb13199654faa9c674fdb9673bb92c58bb0aa6740dac271263ae9",
- "signature": "jgCOoEwlBZaoRpd7/kx/Jnd77UEjkOQb7sAZJ3In6hXntfy5Csa/1vd04lMKFTmCbZmFrQsDfBGPyjXp8hxo5A==",
- "size": 1935620,
- "released": "2026-12-30T10:07:02+00:00",
+ "sha256": "b8f1d133cfff186b77fe3954892ab660960deca5d445fc5662f595ff0c0b6ea8",
+ "signature": "ng59/dYCBwOJQdAqBuxkyfGnwVK/MCFpKXJ796qjK2y8ynFN2VmZOZzOplFLKikkgcpM+8l3OfHsqKNdEZHe5w==",
+ "size": 1937783,
+ "released": "2026-12-30T10:14:43+00:00",
  "notes": ""
 }

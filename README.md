@@ -10,4 +10,4 @@ A copy runs a new release only when the SHA-256 matches and the signature verifi
 This repository holds no customer data, results or passwords. **Never add the signing key (`*.pem`) here.**
 
 
-Current version: **2.0.4** (internal exposure with EDR/XDR/email connectors, audit module for any framework, organisation profile entered once, resume after restart).
+Current version: **2.0.5** (internal exposure with EDR/XDR/email connectors, audit module for any framework, organisation profile entered once, resume after restart).

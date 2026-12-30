@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="proven-version" content="2.0.4">
+<meta name="proven-version" content="2.0.5">
 <script>/* PROVEN Portable bootstrap: runs first, before anything else on the page.
    1. If this device already holds a newer verified build, it runs that build instead of the embedded one.
    2. It asks the update address(es) whether a newer build exists (a few seconds at most). A new build is accepted only if
@@ -11,7 +11,7 @@
    3. Then the app starts. Offline, or if anything fails verification, the last verified build (or the embedded one) runs. */
 (function () {
   'use strict';
-  var EMBED = {"version": "2.0.4", "built": "2026-12-30T10:07:01+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
+  var EMBED = {"version": "2.0.5", "built": "2026-12-30T10:14:43+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
   var BOOT = window.PROVEN_BOOT = { apply: function (x) { var b = x || BOOT.pending; if (!b) return false; try { sessionStorage.setItem('proven-boot-why', 'update applied'); } catch (e) {} run(b); return true; }, version: EMBED.version, built: EMBED.built, source: 'built-in', status: 'starting', log: [], urls: EMBED.urls, key: !!EMBED.key };
   var log = function (m) { BOOT.log.push(new Date().toISOString().slice(11, 19) + ' ' + m); };
   var cmp = function (a, b) { var x = String(a).split(/[.-]/).map(Number), y = String(b).split(/[.-]/).map(Number); for (var i = 0; i < 4; i++) { var d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0 ? 1 : -1; } return 0; };
@@ -5438,16 +5438,28 @@ const ENGINE = (() => {
     });
     cover('ipinfo.io', L.items.find(i => i.source.startsWith('ipinfo')), 'address owner and anycast', Object.keys(owners).length > 0);
     const listed = {};
-    for (const [name, url, min] of [['FireHOL level 1 (IP blocklist)', 'https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/firehol_level1.netset', 1],
-      ['IPsum (aggregated IP blocklists)', 'https://raw.githubusercontent.com/stamparm/ipsum/master/ipsum.txt', 3]]) {
-      if (!ips.length) break;
-      const r = await feedText(L, name, url, { purpose: 'IP blocklist: are your addresses listed?', timeout: 60000 });
-      cover(name.split(' (')[0], r.rec, 'IP blocklist', r.text != null);
-      if (!r.text) continue;
+    // Free, open threat-intelligence feeds, reached through FireHOL's CORS-friendly GitHub mirrors (plus IPsum):
+    // reputation blocklists, botnet command-and-control (abuse.ch Feodo, SSLBL), brute-force sources and Tor exit nodes.
+    const FB = 'https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/';
+    const INTEL_FEEDS = [
+      ['FireHOL level 1 (IP blocklist)', FB + 'firehol_level1.netset', 1, 'rep'],
+      ['IPsum (aggregated IP blocklists)', 'https://raw.githubusercontent.com/stamparm/ipsum/master/ipsum.txt', 3, 'rep'],
+      ['abuse.ch Feodo Tracker (botnet C2)', FB + 'feodo.ipset', 1, 'c2'],
+      ['abuse.ch SSLBL (malicious SSL / botnet C2)', FB + 'sslbl.ipset', 1, 'c2'],
+      ['Emerging Threats (compromised hosts)', FB + 'et_compromised.ipset', 1, 'rep'],
+      ['CINS Army (bad actors)', FB + 'cins_army.ipset', 1, 'rep'],
+      ['Spamhaus DROP (hijacked / malicious netblocks)', FB + 'spamhaus_drop.netset', 1, 'rep'],
+      ['SANS DShield (top attackers)', FB + 'dshield.netset', 1, 'rep'],
+      ['GreenSnow (attackers)', FB + 'greensnow.ipset', 1, 'rep'],
+      ['Tor exit nodes', FB + 'tor_exits.ipset', 1, 'tor']];
+    if (ips.length) await Promise.all(INTEL_FEEDS.map(async ([name, url, min, kind]) => {
+      const r = await feedText(L, name, url, { purpose: 'threat-intelligence feed: are your addresses listed?', timeout: 45000 }).catch(() => ({ text: null, rec: null }));
+      cover(name.split(' (')[0], r.rec, kind === 'c2' ? 'botnet C2 feed' : kind === 'tor' ? 'Tor exit nodes' : 'IP reputation feed', r.text != null);
+      if (!r.text) return;
       const nets = [];
       for (const line of r.text.split('\n')) { if (!line || line[0] === '#') continue; const [n, sc] = line.trim().split(/\s+/); if (Number(sc || 1) >= min && /^\d+\.\d+\.\d+\.\d+(\/\d+)?$/.test(n)) nets.push(n); }
-      for (const ip of ips) { const hit = nets.find(n => inNet(ip, n)); if (hit) (listed[ip] = listed[ip] || []).push({ list: name.split(' (')[0], cite: cite(r.rec, hit, `entry covering ${ip}`) }); }
-    }
+      for (const ip of ips) { const hit = nets.find(n => inNet(ip, n)); if (hit) (listed[ip] = listed[ip] || []).push({ list: name.split(' (')[0], kind, cite: cite(r.rec, hit, `entry covering ${ip}`) }); }
+    }));
     const hdrBlocks = String(hh.text || '').split(/\n(?=HTTP\/[\d.]+ \d{3})/).map(b => b.trim()).filter(b => /^HTTP\//.test(b));
     const lastHdr = {}; if (hdrBlocks.length) for (const ln of hdrBlocks[hdrBlocks.length - 1].split('\n').slice(1)) { const i = ln.indexOf(':'); if (i > 0) lastHdr[ln.slice(0, i).trim().toLowerCase()] = ln.slice(i + 1).trim(); }
     const dd = ddosReadiness(domain, resolved, { headers: lastHdr, rec: hh.rec }, dns.NS, dns.A, owners, idb, listed, dns.A.cname || []);
@@ -6102,7 +6114,10 @@ const ENGINE = (() => {
     checks.push({ check: 'Your addresses not on IP blocklists', pass: !bad.length, detail: bad.length ? `${bad.length} listed` : 'none of the checked addresses listed', evidence: bad.slice(0, 2).map(([, v]) => v[0].cite) });
     for (const [ip, v] of bad.slice(0, 10)) {
       const host = Object.entries(resolved).find(([, r]) => r.ips.includes(ip))?.[0] || ip;
-      add('ddos-rep-' + ip, `${host} (${ip}) is on IP blocklists`, 'medium', host, `${ip} appears on ${v.map(x => x.list).join(', ')}. Listed addresses are often infected hosts used in botnets and DDoS attacks, and your traffic from them may be blocked by others.`,
+      const c2 = v.some(x => x.kind === 'c2'), torOnly = v.every(x => x.kind === 'tor');
+      const sev = c2 ? 'high' : torOnly ? 'low' : 'medium';
+      const lead = c2 ? `${ip} is on a botnet command-and-control feed (${v.filter(x => x.kind === 'c2').map(x => x.list).join(', ')}): this address may be running or talking to malware. ` : torOnly ? `${ip} is a known Tor exit node. ` : `${ip} appears on ${v.map(x => x.list).join(', ')}. Listed addresses are often infected hosts used in botnets and DDoS attacks, and your traffic from them may be blocked by others.`;
+      add('ddos-rep-' + ip, c2 ? `${host} (${ip}) is on a botnet C2 feed` : torOnly ? `${host} (${ip}) is a Tor exit node` : `${host} (${ip}) is on IP blocklists`, sev, host, lead,
         ['Check the host for compromise (unexpected outbound traffic, unknown processes).', 'Ask the list operators for delisting once it is clean.'], v.map(x => x.cite), ['T1584.005', 'T1498'], null, ip);
     }
     const passed = checks.filter(c => c.pass).length;
@@ -12182,7 +12197,8 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
 
 // 1) Drafts: every field the user types into is kept, so a closed tab or a power cut loses nothing.
 const DRAFT = (() => {
-  const KEY = 'proven-drafts', SKIP = /key|token|pass|secret|^stk-|bot|^pf-|^rp-|^au-d|consent/i;
+  // The assessment target, web-app URL and per-run inputs are never remembered — each scan starts clean.
+  const KEY = 'proven-drafts', SKIP = /key|token|pass|secret|^stk-|bot|^pf-|^rp-|^au-d|consent|^target$|^wa-url$|^suppliers$|^ghtoken$|^st-dom$|^gp-dom$/i;
   let d = {}; try { d = JSON.parse(store.get(KEY) || '{}'); } catch (e) {}
   let tm = null;
   const ok = el => el && el.id && !SKIP.test(el.id) && !['password', 'file', 'hidden', 'submit', 'button'].includes(el.type) && !el.closest('dialog');
@@ -12502,6 +12518,9 @@ addEventListener('hashchange', () => { const v = location.hash.slice(1); if (v =
     if (r.ok) { const rs = await r.json(); if (rs.length) { IN.parts = IN.parts.filter(p => !p.fromEnterprise).concat(rs.map(x => ({ type: x.type, source: x.source, assets: x.assets || [], findings: x.findings || [], alerts: x.alerts || [], email: x.email || null, fromEnterprise: true }))); await inSave(); inBuild(); } } } } catch (e) {}
   const v = location.hash.slice(1); if (v === 'internal' || v === 'audit') { VIEWS.forEach(n => { const el = $('v-' + n); if (el) el.hidden = n !== v; }); if (v === 'audit') auRender(); }
   try { store.set('proven-pending', 'null'); } catch (e) {}   // 2.0.3: scans are not resumed; each run is fresh
+  // Always start with an empty assessment target (never carry over a previous scan's URL), and drop any stale draft of it.
+  try { const d = JSON.parse(store.get('proven-drafts') || '{}'); for (const k of ['target', 'wa-url', 'suppliers', 'ghtoken']) delete d[k]; store.set('proven-drafts', JSON.stringify(d)); } catch (e) {}
+  for (const id of ['target', 'wa-url', 'suppliers', 'ghtoken']) { const el = $(id); if (el) el.value = ''; }
 })();
 // Read-only handle for automated tests and support (no secrets).
 window.PROVEN_V2 = { AU, IN, PF, get run() { return RUN; }, get store_() { return XR.store; }, get alerts() { try { return AL.list; } catch (e) { return []; } } };
