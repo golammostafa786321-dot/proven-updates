@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="proven-version" content="2.0.2">
+<meta name="proven-version" content="2.0.3">
 <script>/* PROVEN Portable bootstrap: runs first, before anything else on the page.
    1. If this device already holds a newer verified build, it runs that build instead of the embedded one.
    2. It asks the update address(es) whether a newer build exists (a few seconds at most). A new build is accepted only if
@@ -11,7 +11,7 @@
    3. Then the app starts. Offline, or if anything fails verification, the last verified build (or the embedded one) runs. */
 (function () {
   'use strict';
-  var EMBED = {"version": "2.0.2", "built": "2026-12-30T08:51:27+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
+  var EMBED = {"version": "2.0.3", "built": "2026-12-30T09:51:02+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
   var BOOT = window.PROVEN_BOOT = { apply: function (x) { var b = x || BOOT.pending; if (!b) return false; try { sessionStorage.setItem('proven-boot-why', 'update applied'); } catch (e) {} run(b); return true; }, version: EMBED.version, built: EMBED.built, source: 'built-in', status: 'starting', log: [], urls: EMBED.urls, key: !!EMBED.key };
   var log = function (m) { BOOT.log.push(new Date().toISOString().slice(11, 19) + ' ' + m); };
   var cmp = function (a, b) { var x = String(a).split(/[.-]/).map(Number), y = String(b).split(/[.-]/).map(Number); for (var i = 0; i < 4; i++) { var d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0 ? 1 : -1; } return 0; };
@@ -411,9 +411,10 @@ select{max-width:100%}
 .dz-split figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px}.dz-split figcaption{font-size:13px;font-weight:700}
 .dz-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
 .dz-donut .dz-dc{font-family:var(--display);font-size:26px;font-weight:700;fill:var(--ink)}.dz-donut .dz-ds{font-size:10.5px;fill:var(--mute)}
-.dz-leg{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13px;min-width:150px}.dz-leg li{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:center}
-.dz-leg i,.dz-legend-inline i,.az-chip i{width:9px;height:9px;border-radius:50%;display:inline-block}.dz-leg b{font-variant-numeric:tabular-nums}
-.dz-leg.two{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+.dz-leg{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13px;min-width:0}.dz-leg li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:8px;align-items:center}
+.dz-leg i,.dz-legend-inline i,.az-chip i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}.dz-leg b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dz-leg li span{min-width:0;overflow-wrap:anywhere;line-height:1.25}
+.dz-leg.two{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));column-gap:14px}
 .dz-legend-inline{display:flex;gap:14px;justify-content:flex-end;font-size:12px;color:var(--mute);margin:-4px 0 4px}.dz-legend-inline span{display:flex;gap:6px;align-items:center}
 .dz-bars,.dz-area{width:100%;height:auto;display:block}.dz-gl{stroke:var(--line);stroke-dasharray:3 4}.dz-ax{font-size:10.5px;fill:var(--mute)}.dz-hot{fill:var(--sev-critical);font-weight:700}
 .dz-side{grid-row:span 1}
@@ -521,6 +522,71 @@ dialog,dialog .hd{background:var(--card-solid)!important}dialog::backdrop{backgr
 .credbox .cr-r{display:none;word-break:break-all}.credbox.reveal .cr-r{display:inline}.credbox.reveal .cr-m{display:none}
 .credbox.reveal{border-color:var(--p2);box-shadow:0 0 0 1px var(--p2) inset}
 #ev-img-dlg .bd{max-height:80vh;overflow:auto}
+/* 2.0.3: fit any screen — horizontal scroll for wide tables and content, never spill off the window */
+html,body{max-width:100%}
+.scroll,.tbl-scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.wrap,.card,.dz-card,section{min-width:0}
+pre,.code,.mono{overflow-wrap:anywhere;word-break:break-word}
+.dz-feed .dz-cards,.heat{max-width:100%}
+img,canvas,svg{max-width:100%}
+.evsnapbtn{background:none;border:0;cursor:pointer;font-size:15px;padding:2px 4px;line-height:1}
+@media(max-width:1099.98px){body.px-shell{overflow-x:hidden}}
+/* ============================================================ 2.0.3 "Sentinel" visual upgrade: a richer green SOC-console look.
+   Dark-mode focused; light mode keeps the softer palette. Respects reduced motion. */
+:root,:root[data-theme=dark]{--bg:#02100b;--bg2:#06180f;--card:rgba(10,32,24,.66);--card-solid:#0a2017;
+  --line:rgba(94,234,160,.16);--mist:rgba(52,211,153,.10);--glow:0 0 0 1px rgba(52,211,153,.22),0 10px 34px rgba(0,0,0,.45),0 0 32px rgba(52,211,153,.10)}
+/* layered depth background: deep gradient, drifting grid, corner glows, scanlines, vignette */
+:root[data-theme=dark] body::before,:root:not([data-theme]) body::before{
+  background:
+   radial-gradient(1100px 620px at 10% -12%,rgba(52,211,153,.16),transparent 60%),
+   radial-gradient(900px 560px at 98% 4%,rgba(45,212,191,.13),transparent 58%),
+   radial-gradient(820px 680px at 55% 118%,rgba(16,185,129,.12),transparent 60%),
+   linear-gradient(rgba(94,234,160,.055) 1px,transparent 1px) 0 0/46px 46px,
+   linear-gradient(90deg,rgba(94,234,160,.055) 1px,transparent 1px) 0 0/46px 46px,
+   radial-gradient(130% 130% at 50% 0%,transparent 62%,rgba(0,0,0,.5) 100%),
+   linear-gradient(180deg,#02120c,#02100b)!important;
+  animation:sentinel-grid 48s linear infinite}
+@keyframes sentinel-grid{from{background-position:10% -12%,98% 4%,55% 118%,0 0,0 0,0 0,0 0}to{background-position:10% -12%,98% 4%,55% 118%,46px 46px,46px 46px,0 0,0 0}}
+/* faint animated scan sweep across the top */
+body::after{content:"";position:fixed;inset:0 0 auto 0;height:2px;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.5;animation:sentinel-scan 7s ease-in-out infinite}
+:root[data-theme=light] body::after{display:none}
+@keyframes sentinel-scan{0%,100%{transform:translateY(0);opacity:.15}50%{transform:translateY(42vh);opacity:.5}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none!important}body::after{display:none}}
+/* cards: gradient hairline, inner top highlight, real depth */
+.card,.dz-card,.rcard,.fcard{position:relative;background:linear-gradient(180deg,color-mix(in srgb,var(--card) 100%,transparent),color-mix(in srgb,var(--card-solid) 60%,transparent))!important;
+  border:1px solid var(--line)!important;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 14px 40px rgba(0,0,0,.34);border-radius:var(--radius)!important}
+:root[data-theme=dark] .card::after,:root:not([data-theme]) .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(94,234,160,.08),transparent 38%);opacity:.7}
+.card>*{position:relative}
+.card:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))!important}
+/* section headings: accent eyebrow underline */
+section h2,.intro h2{position:relative}
+section h2::after,.intro h2::after{content:"";display:block;width:54px;height:3px;margin-top:8px;border-radius:3px;background:linear-gradient(90deg,var(--accent),transparent);box-shadow:0 0 14px rgba(52,211,153,.5)}
+/* KPI tiles: brighter number, fuller accent spine, subtle glow */
+.kpis>div,.dw-k>div{background:linear-gradient(160deg,rgba(52,211,153,.07),transparent 70%),var(--card)!important;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.kpis>div::before,.dw-k>div::before{width:4px;box-shadow:0 0 14px rgba(52,211,153,.6)}
+:root[data-theme=dark] .kpis b,:root:not([data-theme]) .kpis b,:root[data-theme=dark] .dw-k b{background:linear-gradient(135deg,#d9ffe9,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* sidebar: subtle gradient and brand glow */
+#px-side{background:linear-gradient(180deg,color-mix(in srgb,var(--bg2) 92%,transparent),color-mix(in srgb,var(--bg) 88%,transparent))!important}
+:root[data-theme=dark] #px-side .px-brand svg{filter:drop-shadow(0 0 10px rgba(52,211,153,.55))}
+#px-side #nav a[aria-current=page]{background:linear-gradient(90deg,rgba(52,211,153,.22),rgba(52,211,153,.02))!important;box-shadow:inset 0 0 0 1px rgba(52,211,153,.16)}
+/* header status line */
+body.px-shell header{box-shadow:0 1px 0 var(--line),0 0 24px rgba(0,0,0,.3)}
+/* primary buttons: richer gradient + hover glow */
+button.go,button.primary{background:linear-gradient(135deg,var(--accent),var(--accent2) 65%,#22d3ee)!important;box-shadow:0 8px 26px rgba(52,211,153,.32),0 0 0 1px rgba(52,211,153,.25) inset}
+button.go:hover:not(:disabled),button.primary:hover:not(:disabled){box-shadow:0 10px 34px rgba(52,211,153,.5),0 0 0 1px rgba(52,211,153,.4) inset}
+/* tables: tinted header, hairline rows, hover */
+table thead th{background:rgba(52,211,153,.07);position:sticky;top:0;backdrop-filter:blur(6px)}
+table tbody tr:hover{background:rgba(52,211,153,.05)}
+th,td{border-color:var(--line)!important}
+/* tags/chips refinement */
+.tag,.tag.ghost{border:1px solid var(--line);border-radius:999px;background:rgba(52,211,153,.06)}
+/* severity chips keep punchy colour */
+.chip.P1,.sev.critical{box-shadow:0 0 12px rgba(255,59,92,.35)}
+/* scrollbars */
+*{scrollbar-width:thin;scrollbar-color:rgba(52,211,153,.4) transparent}
+*::-webkit-scrollbar{height:10px;width:10px}*::-webkit-scrollbar-thumb{background:rgba(52,211,153,.35);border-radius:8px}*::-webkit-scrollbar-thumb:hover{background:rgba(52,211,153,.55)}
 </style>
 </head>
 <body>
@@ -684,7 +750,7 @@ dialog,dialog .hd{background:var(--card-solid)!important}dialog::backdrop{backgr
 
 <section class="view" id="v-guide" hidden><div class="wrap guide" dir="ltr" lang="en">
   <p class="mute" data-i18n="guide_note">This guide is in English. The PDF and the server guides are in the PROVEN package (docs folder).</p>
-  <h1>PROVEN Portable: User Guide</h1><div class="meta">PROVEN 2.0.1 · December 2026</div>
+  <h1>PROVEN Portable: User Guide</h1><div class="meta">PROVEN 2.0.2 · December 2026</div>
 
 <p><strong>For:</strong> anyone running an outside-in assessment: analysts, presales, presenters, auditors</p>
 <h2 id="about-proven-portable">About PROVEN Portable</h2>
@@ -1201,6 +1267,18 @@ dialog,dialog .hd{background:var(--card-solid)!important}dialog::backdrop{backgr
 <li>PCI DSS Reports on Compliance come from QSAs.</li>
 <li>The opinion on financial statements comes from the statutory auditor.</li>
 </ul>
+<h2 id="assessment-tabs-and-automatic-scans-2-0-2">Assessment tabs, and automatic scans (2.0.2)</h2>
+<p>The Assess page has three tabs:</p>
+<ul>
+<li><strong>New assessment</strong> — start a fresh assessment. It stays clean; the previous result is one click away.</li>
+<li><strong>Last assessment</strong> — the most recent result, with <strong>Run again now</strong>, and a list of previous assessments saved on this device that you can reopen.</li>
+<li><strong>Automatic scans</strong> — turn on scheduled re-assessment. Choose the organisation and how often (from every hour to every 30 days, or a custom number of hours), tick the one-time consent, and save. PROVEN re-assesses on that interval, compares each run with the one before and raises alerts for anything new.</li>
+</ul>
+<p>PROVEN Portable runs scheduled scans while the page is open in a browser tab (it may be in the background), and when you open it if a scan is overdue. For scans that run day and night with the computer closed, use PROVEN Enterprise, which runs the same schedule on the server.</p>
+<h2 id="leaked-credentials-validate-then-reset-2-0-2">Leaked credentials: validate, then reset (2.0.2)</h2>
+<p>When PROVEN finds logins for your own domains in infostealer logs or monitored groups, the finding shows a credentials table: <strong>service or host, username, password, source</strong>. Usernames and passwords are <strong>masked by default</strong>. Tick <strong>Show full credentials (for validation)</strong> to reveal them so you can check and force a reset. <strong>Download CSV</strong> saves the full list (all services, usernames and passwords) for the account team; a toolbar above the findings offers <strong>Download all as CSV</strong>. These are already-leaked logins for your own domains, shown only so you can act: reset each password and revoke sessions.</p>
+<h2 id="evidence-snapshots-2-0-2">Evidence snapshots (2.0.2)</h2>
+<p>Any collected evidence can be saved as an image. In the evidence viewer, and on findings and credential tables, use <strong>Save image</strong> to open a clean snapshot — with PROVEN's header, the TLP label, the SHA-256 and the timestamp — that you can view and <strong>Download PNG</strong> to attach to a ticket or report.</p>
 <h2 id="operations-monitoring-without-a-server">Operations: monitoring without a server</h2>
 <p>PROVEN Portable 1.8 does the work a monitoring server would do, inside the same HTML file. Open <strong>Operations</strong> from the menu. Everything stays in the browser on that device.</p>
 <h3 id="monitoring-and-alerts">Monitoring and alerts</h3>
@@ -5039,6 +5117,10 @@ for (const [k, v] of Object.entries(Z)) I18N[k] = Object.assign(I18N[k] || {}, v
 /* v2.0 strings: organisation profile, resume, internal exposure, audit (en, bn; other languages fall back to English). */
 (() => {
 const Z = {"en": {"nav_internal": "Internal exposure", "nav_audit": "Audit", "pf_once": "Set up your organisation once.", "pf_once_n": "PROVEN fills it in everywhere and keeps it after a restart.", "pf_setup": "Set up (1 minute)", "pf_edit": "Edit organisation", "pf_h": "Your organisation", "pf_p": "Enter these details once. PROVEN uses them in every assessment, infostealer search, report, audit and attack path, and keeps them on this device after the browser or computer restarts.", "pf_org": "Organisation name", "pf_sector": "Sector", "pf_domains": "Domains (comma separated)", "pf_consent": "The organisation agreed to passive, public-data assessment of these domains (recorded once with date and name).", "pf_more": "More details (optional, makes results sharper)", "pf_brands": "Brand, product and app names", "pf_vips": "Executives to watch (names)", "pf_emails": "Email addresses to watch", "pf_suppliers": "Key suppliers", "pf_crown": "Crown jewels (most important systems, one per line)", "pf_by": "Prepared by (team)", "pf_auditor": "Auditor or audit team", "pf_country": "Country code", "pf_logo_n": "The company logo is added once in Create report → Report settings and is reused in every report.", "pf_keep": "Keep my work safe", "pf_keep_n": "Everything stays on this device after a restart. Save a backup file to move to another PC or browser, or keep a copy on PROVEN Enterprise.", "pf_backup": "Save backup file", "pf_restore": "Restore from backup file", "pf_restored": "{n} items restored. Reloading…", "pf_badfile": "This is not a PROVEN backup file.", "pf_sync": "Keep a copy on PROVEN Enterprise", "pf_sync_n": "Your organisation profile, audits, alerts, report settings and drafts are saved on your Enterprise server too, and come back on any PC you open.", "pf_sync_on": "Keep in sync", "pf_sync_ok": "Saved on Enterprise at {at}", "pf_sync_err": "Could not reach Enterprise: {e}. Your work is safe here and will be sent later.", "pf_sync_off": "Sync is off.", "pf_save": "Save", "pf_saved": "Saved. PROVEN will use these details everywhere.", "pf_need": "Enter the organisation name and at least one domain.", "rs_h": "Picking up where you left off.", "rs_p": "The assessment of {t} was interrupted. It starts again in a moment.", "rs_cancel": "Cancel", "sec_bank": "Bank or financial institution", "sec_fintech": "Fintech or payments", "sec_insurance": "Insurance", "sec_telecom": "Telecom or ISP", "sec_government": "Government or public sector", "sec_healthcare": "Healthcare", "sec_education": "Education", "sec_energy": "Energy or utilities", "sec_manufacturing": "Manufacturing or industry", "sec_retail": "Retail or e-commerce", "sec_it_services": "IT services or software", "sec_mssp": "MSSP or SOC provider", "sec_ngo": "NGO or non-profit", "sec_other": "Other", "in_h": "Internal exposure", "in_p": "Bring in what your security tools already know: EDR and XDR, email security and vulnerability scanners. PROVEN joins it with the outside view and shows how an attacker could get from the internet to your most important systems.", "in_s1": "Pick your tool and follow the short setup, or export a file from it", "in_s2": "Drop the files here (CSV, JSON, XML or ZIP)", "in_s3": "Mark your crown jewels and read the attack paths", "in_t_con": "Connect your tools", "in_t_res": "Results", "in_t_path": "Attack paths to crown jewels", "in_drop": "Drop exports from your security tools", "in_drop_n": "Device lists, vulnerabilities, alerts and email threats from Microsoft Defender, CrowdStrike, SentinelOne, Cortex XDR, TrendAI Vision One, Proofpoint and others, plus Nessus, OpenVAS, Nmap, BloodHound, Prowler and Trivy results. PROVEN recognises the format by itself. Files are read on this device only.", "in_sample": "Try with sample data", "in_clear": "Clear imported data", "in_cleared": "Imported data cleared.", "in_cat": "Supported tools", "in_cat_n": "Every connection is read-only. PROVEN Portable uses exported files; PROVEN Enterprise can pull the same data on a schedule through each product's API with a read-only key.", "in_crown": "Crown jewels (most important systems: core business system, payment or billing system, ERP, database, domain controller). One per line or comma separated.", "in_sim": "Show attack paths", "in_sim_n": "A simulation on the data you have: nothing is sent to your network and nothing is attacked. Each path shows where one fix breaks it.", "in_k_edr": "EDR", "in_k_xdr": "XDR", "in_k_email": "Email security", "in_trend_n": "Formerly Trend Micro Vision One.", "in_how": "How to connect", "in_ent_fields": "PROVEN Enterprise asks for:", "in_scanners": "Scanners and other tools", "in_anycsv": "any CSV export with device, vulnerability or alert columns", "in_assets": "assets", "in_findings": "findings", "in_empty": "No internal data yet. Drop exports on the Connect tab, or try the sample data.", "in_done": "{n} files read.", "in_k_assets": "Internal assets", "in_k_crit": "Critical", "in_k_high": "High", "in_k_kev": "Known exploited", "in_k_cov": "EDR coverage", "in_k_alerts": "EDR/XDR alerts", "in_sources": "Sources:", "in_cov_h": "Endpoint protection coverage", "in_cov_p": "{c} of {n} devices report a healthy agent; {m} are silent, offline or unprotected.", "in_ad_priv": "{n} privileged accounts", "in_ad_kerb": "{n} Kerberoastable accounts", "in_ad_asrep": "{n} accounts without Kerberos pre-authentication", "in_ad_stale": "{n} enabled accounts unused for 90+ days", "in_mail_h": "Email threats", "in_cloud_h": "Cloud configuration", "in_cloud_p": "{f} of {n} checks failed ({c} critical).", "in_find_h": "Internal findings", "in_assets_h": "Internal assets", "in_th_sev": "Severity", "in_th_find": "Finding", "in_th_asset": "Asset", "in_th_src": "Source", "in_nopath": "No path yet. Run an outside-in assessment, import internal data and list your crown jewels.", "in_likely": "Likelihood", "in_break": "Break it here:", "sev_critical": "Critical", "sev_high": "High", "sev_medium": "Medium", "sev_low": "Low", "sev_info": "Info", "au_h": "Audit", "au_p": "Run an IT or security audit with PROVEN's evidence already attached, for any kind of organisation: ISO/IEC 27001, NIST CSF 2.0, CIS Controls, SOC 2, IT general controls, PCI DSS, Bangladesh Bank, NIS2, HIPAA, or your own checklist. You test and conclude; PROVEN collects, tracks and writes the report.", "au_pick": "Pick the audit", "au_pick_n": "Recommended for {s} come first. Every audit works for any organisation.", "au_controls": "controls", "au_rec": "Recommended", "au_own": "Your own checklist", "au_own_n": "CSV: id, title, area", "au_lib_empty": "No controls found in that file.", "au_ty_iso": "ISO 27001 internal audit", "au_ty_csf": "NIST CSF 2.0 assessment", "au_ty_cis": "CIS Controls v8 assessment", "au_ty_soc2": "SOC 2 readiness", "au_ty_itgc": "ITGC for the financial audit", "au_ty_pci": "PCI DSS readiness", "au_ty_bb": "Bangladesh Bank IT audit", "au_ty_nis2": "NIS2 readiness", "au_ty_hipaa": "HIPAA Security Rule review", "au_created": "Audit created. Automatic evidence started {n} controls.", "au_sel": "Audit", "au_refresh": "Collect evidence again", "au_report": "Create audit report", "au_new": "New audit", "au_del": "Delete", "au_del_sure": "Press again to delete", "au_t_ctl": "Controls", "au_t_pbc": "Document requests", "au_t_fnd": "Findings and follow-up", "au_search": "Search controls", "au_csv": "Download CSV", "au_pbcadd": "Add request", "au_k_prog": "Tested", "au_k_eff": "Effective", "au_k_part": "Partially effective", "au_k_ineff": "Not effective", "au_k_open": "Open findings", "au_k_auto": "With automatic evidence", "au_dom_h": "Results by area", "au_alld": "All areas", "au_alls": "All statuses", "au_hasauto": "Has automatic evidence", "au_none": "No controls match.", "au_fnd": "Finding", "au_st_not_started": "Not started", "au_st_in_progress": "In progress", "au_st_effective": "Effective", "au_st_partially": "Partially effective", "au_st_ineffective": "Not effective", "au_st_na": "Not applicable", "au_docs": "Ask for:", "au_autoev": "Automatic evidence", "au_noauto": "PROVEN has no automatic evidence for this control. Test it with documents, interviews and samples.", "au_sug": "The automatic evidence points to: {s}. You decide.", "au_sug_ok": "The automatic evidence found no problem. Confirm design and operation before concluding.", "au_ev_pass": "No issue", "au_ev_fail": "Problem", "au_ev_partial": "Partly", "au_ev_info": "Note", "au_test": "Test performed", "au_test_ph": "What you checked, how, and what you saw", "au_sample": "Pick a sample", "au_sample_n": "Paste the population (one item per line). The same list and seed always give the same sample, so a reviewer can repeat it.", "au_pop_ph": "CHG-1023\nCHG-1024\n…", "au_size": "Sample size", "au_seed": "Seed (optional)", "au_pickbtn": "Pick sample", "au_pop_need": "Paste the population first.", "au_sample_r": "{n} picked from {p} with seed {seed}", "au_files": "Evidence files", "au_nofile": "No file attached.", "au_up": "Attach files", "au_concl": "Conclusion", "au_note": "Notes", "au_savec": "Save", "au_raise": "Raise a finding", "au_openf": "Open the finding", "au_saved": "Saved.", "au_f_title": "Title", "au_f_criteria": "Criteria (what should be)", "au_f_condition": "Condition (what is)", "au_f_cause": "Cause (why)", "au_f_effect": "Effect (risk or impact)", "au_f_recommendation": "Recommendation", "au_f_response": "Management response", "au_f_condition_ph": "What you found, with numbers and samples", "au_f_cause_ph": "Why it happened: process, people or technology", "au_f_effect_ph": "What could go wrong for the organisation", "au_f_response_ph": "Action agreed by management", "au_f_risk": "Risk", "au_f_status": "Status", "au_f_owner": "Owner", "au_f_due": "Due date", "au_savef": "Save finding", "au_delf": "Remove finding", "au_r_high": "High", "au_r_medium": "Medium", "au_r_low": "Low", "au_fs_open": "Open", "au_fs_in_progress": "In progress", "au_fs_remediated": "Fixed, to verify", "au_fs_closed": "Closed", "au_fs_risk_accepted": "Risk accepted", "au_nofnd": "No findings raised yet.", "au_pbc_item": "Requested item", "au_pbc_area": "Area", "au_pbc_requested": "Requested", "au_pbc_partial": "Partly received", "au_pbc_received": "Received", "au_pbc_not_applicable": "Not applicable", "au_general": "General", "au_refreshed": "Evidence collected again: {n} controls have automatic evidence.", "au_r_period": "Audit period", "au_r_date": "Report date", "au_r_by": "Prepared by", "au_r_overall": "Overall rating", "au_rt_ok": "Satisfactory", "au_rt_warn": "Needs improvement", "au_rt_bad": "Unsatisfactory", "au_rt_none": "Not rated yet", "au_r_exec": "Executive summary", "au_r_exec_p": "Of {n} controls in scope, {t} were tested: {e} effective, {p} partially effective and {i} not effective. {f} findings were raised, {h} of them high risk; {o} are still open.", "au_r_scope": "Scope and method", "au_r_scope_p": "This audit assessed {org} against {fw}.", "au_r_method_p": "Evidence came from PROVEN's outside-in assessment, infostealer and dark-web monitoring, imported internal security data (EDR, XDR, email security, scanners, directory and cloud checks), documents provided by management, interviews and samples selected with a recorded seed. Automatic evidence was reviewed by the auditor before any conclusion.", "au_r_findings": "Findings", "au_r_appx": "Appendix: control results", "au_r_ctl": "Control", "au_r_limits": "Limits", "au_limits": "PROVEN supports the auditor; it does not certify. ISO/IEC 27001 certification comes from an accredited certification body, a SOC 2 report from an independent CPA firm, a PCI DSS Report on Compliance from a QSA, and the opinion on financial statements from the statutory auditor. Automatic evidence can show a control failing; proving a control effective still needs the auditor's test of design and operation."}, "bn": {"nav_internal": "ভেতরের ঝুঁকি", "nav_audit": "অডিট", "pf_once": "প্রতিষ্ঠানের তথ্য একবারই দিন।", "pf_once_n": "PROVEN সব জায়গায় নিজে বসিয়ে নেবে, আর restart-এর পরও মনে রাখবে।", "pf_setup": "সেট আপ করুন (১ মিনিট)", "pf_edit": "প্রতিষ্ঠানের তথ্য বদলান", "pf_h": "আপনার প্রতিষ্ঠান", "pf_p": "এই তথ্য একবার দিলেই হবে। প্রতিটি assessment, infostealer খোঁজ, report, audit আর attack path-এ PROVEN এগুলো ব্যবহার করবে, আর browser বা কম্পিউটার বন্ধ হয়ে আবার চালু হলেও এই device-এ থেকে যাবে।", "pf_org": "প্রতিষ্ঠানের নাম", "pf_sector": "খাত", "pf_domains": "Domain (কমা দিয়ে আলাদা করুন)", "pf_consent": "প্রতিষ্ঠান এই domain-গুলোর passive, public-data assessment-এ সম্মতি দিয়েছে (একবারই তারিখ আর নামসহ লেখা থাকবে)।", "pf_more": "আরও তথ্য (ঐচ্ছিক, দিলে ফল আরও নিখুঁত হয়)", "pf_brands": "Brand, product আর app-এর নাম", "pf_vips": "যাদের ওপর নজর রাখতে হবে এমন কর্মকর্তা (নাম)", "pf_emails": "নজরে রাখার email ঠিকানা", "pf_suppliers": "প্রধান supplier", "pf_crown": "Crown jewels (সবচেয়ে গুরুত্বপূর্ণ system, প্রতি লাইনে একটি)", "pf_by": "প্রস্তুতকারী (team)", "pf_auditor": "অডিটর বা audit team", "pf_country": "দেশের code", "pf_logo_n": "Company logo একবার Create report → Report settings-এ দিলে প্রতিটি report-এ আবার ব্যবহার হবে।", "pf_keep": "আমার কাজ নিরাপদে রাখুন", "pf_keep_n": "Restart-এর পরও সবকিছু এই device-এ থাকে। অন্য PC বা browser-এ নিতে backup file রাখুন, অথবা PROVEN Enterprise-এ একটা কপি রাখুন।", "pf_backup": "Backup file সেভ করুন", "pf_restore": "Backup file থেকে ফিরিয়ে আনুন", "pf_restored": "{n}টি জিনিস ফিরে এসেছে। আবার খুলছি…", "pf_badfile": "এটা PROVEN-এর backup file না।", "pf_sync": "PROVEN Enterprise-এ একটা কপি রাখুন", "pf_sync_n": "প্রতিষ্ঠানের তথ্য, audit, alert, report setting আর অসমাপ্ত লেখা আপনার Enterprise server-এও সেভ হবে, আর যেকোনো PC-তে খুললেই ফিরে আসবে।", "pf_sync_on": "Sync চালু রাখুন", "pf_sync_ok": "{at}-এ Enterprise-এ সেভ হয়েছে", "pf_sync_err": "Enterprise-এ পৌঁছানো যায়নি: {e}। আপনার কাজ এখানে নিরাপদ আছে, পরে পাঠানো হবে।", "pf_sync_off": "Sync বন্ধ আছে।", "pf_save": "সেভ করুন", "pf_saved": "সেভ হয়েছে। PROVEN এই তথ্য সব জায়গায় ব্যবহার করবে।", "pf_need": "প্রতিষ্ঠানের নাম আর অন্তত একটি domain দিন।", "rs_h": "যেখানে থেমেছিলেন সেখান থেকে শুরু হচ্ছে।", "rs_p": "{t}-এর assessment মাঝপথে থেমে গিয়েছিল। একটু পরেই আবার শুরু হবে।", "rs_cancel": "বাতিল", "sec_bank": "ব্যাংক বা আর্থিক প্রতিষ্ঠান", "sec_fintech": "Fintech বা payment", "sec_insurance": "বীমা", "sec_telecom": "Telecom বা ISP", "sec_government": "সরকারি বা পাবলিক সেক্টর", "sec_healthcare": "স্বাস্থ্যসেবা", "sec_education": "শিক্ষা", "sec_energy": "বিদ্যুৎ, জ্বালানি বা ইউটিলিটি", "sec_manufacturing": "উৎপাদন বা শিল্প", "sec_retail": "Retail বা e-commerce", "sec_it_services": "IT service বা software", "sec_mssp": "MSSP বা SOC প্রদানকারী", "sec_ngo": "NGO বা অলাভজনক", "sec_other": "অন্যান্য", "in_h": "ভেতরের ঝুঁকি (Internal exposure)", "in_p": "আপনার security tool-গুলো যা আগে থেকেই জানে তা নিয়ে আসুন: EDR, XDR, email security আর vulnerability scanner। PROVEN এগুলোকে বাইরের দিকের ফলের সাথে মিলিয়ে দেখায় কীভাবে একজন attacker internet থেকে আপনার সবচেয়ে গুরুত্বপূর্ণ system পর্যন্ত পৌঁছাতে পারে।", "in_s1": "আপনার tool বেছে নিন আর ছোট setup-টা অনুসরণ করুন, অথবা tool থেকে একটা file export করুন", "in_s2": "File-গুলো এখানে ছেড়ে দিন (CSV, JSON, XML বা ZIP)", "in_s3": "Crown jewels চিহ্নিত করুন আর attack path দেখুন", "in_t_con": "Tool যুক্ত করুন", "in_t_res": "ফলাফল", "in_t_path": "Crown jewels পর্যন্ত attack path", "in_drop": "Security tool-এর export এখানে ছেড়ে দিন", "in_drop_n": "Microsoft Defender, CrowdStrike, SentinelOne, Cortex XDR, TrendAI Vision One, Proofpoint সহ অন্যান্য tool-এর device list, vulnerability, alert আর email threat; সাথে Nessus, OpenVAS, Nmap, BloodHound, Prowler আর Trivy-র ফলাফল। PROVEN নিজেই format চিনে নেয়। File শুধু এই device-এই পড়া হয়।", "in_sample": "Sample data দিয়ে দেখুন", "in_clear": "Import করা data মুছুন", "in_cleared": "Import করা data মুছে ফেলা হয়েছে।", "in_cat": "যেসব tool সমর্থিত", "in_cat_n": "প্রতিটি connection শুধু পড়ার (read-only)। PROVEN Portable export করা file ব্যবহার করে; PROVEN Enterprise read-only key দিয়ে প্রতিটি product-এর API থেকে নির্ধারিত সময়ে একই data টেনে আনতে পারে।", "in_crown": "Crown jewels (সবচেয়ে গুরুত্বপূর্ণ system: মূল ব্যবসায়িক system, payment বা billing system, ERP, database, domain controller)। প্রতি লাইনে একটি, অথবা কমা দিয়ে।", "in_sim": "Attack path দেখান", "in_sim_n": "আপনার কাছে থাকা data দিয়ে একটা simulation: আপনার network-এ কিছুই পাঠানো হয় না, কোনো আক্রমণও হয় না। প্রতিটি path দেখায় কোন একটা fix করলে path-টা ভেঙে যায়।", "in_k_edr": "EDR", "in_k_xdr": "XDR", "in_k_email": "Email security", "in_trend_n": "আগের নাম Trend Micro Vision One।", "in_how": "কীভাবে যুক্ত করবেন", "in_ent_fields": "PROVEN Enterprise যা চাইবে:", "in_scanners": "Scanner আর অন্যান্য tool", "in_anycsv": "device, vulnerability বা alert column থাকা যেকোনো CSV export", "in_assets": "asset", "in_findings": "finding", "in_empty": "এখনও কোনো ভেতরের data নেই। Connect tab-এ export ছেড়ে দিন, অথবা sample data দিয়ে দেখুন।", "in_done": "{n}টি file পড়া হয়েছে।", "in_k_assets": "ভেতরের asset", "in_k_crit": "Critical", "in_k_high": "High", "in_k_kev": "Known exploited", "in_k_cov": "EDR coverage", "in_k_alerts": "EDR/XDR alert", "in_sources": "উৎস:", "in_cov_h": "Endpoint protection coverage", "in_cov_p": "{n}টি device-এর মধ্যে {c}টিতে agent ঠিকভাবে চলছে; {m}টি নীরব, offline বা সুরক্ষাহীন।", "in_ad_priv": "{n}টি privileged account", "in_ad_kerb": "{n}টি Kerberoastable account", "in_ad_asrep": "Kerberos pre-authentication ছাড়া {n}টি account", "in_ad_stale": "৯০ দিনের বেশি অব্যবহৃত {n}টি চালু account", "in_mail_h": "Email threat", "in_cloud_h": "Cloud configuration", "in_cloud_p": "{n}টি check-এর মধ্যে {f}টি fail করেছে ({c}টি critical)।", "in_find_h": "ভেতরের finding", "in_assets_h": "ভেতরের asset", "in_th_sev": "গুরুত্ব", "in_th_find": "Finding", "in_th_asset": "Asset", "in_th_src": "উৎস", "in_nopath": "এখনও কোনো path নেই। বাইরের assessment চালান, ভেতরের data import করুন আর crown jewels লিখুন।", "in_likely": "সম্ভাবনা", "in_break": "এখানে ভাঙুন:", "sev_critical": "Critical", "sev_high": "High", "sev_medium": "Medium", "sev_low": "Low", "sev_info": "তথ্য", "au_h": "অডিট", "au_p": "যেকোনো ধরনের প্রতিষ্ঠানের IT বা security audit চালান, PROVEN-এর evidence আগে থেকেই যুক্ত থাকবে: ISO/IEC 27001, NIST CSF 2.0, CIS Controls, SOC 2, IT general controls, PCI DSS, Bangladesh Bank, NIS2, HIPAA, অথবা আপনার নিজের checklist। পরীক্ষা আর সিদ্ধান্ত আপনার; evidence সংগ্রহ, ট্র্যাক আর report লেখা PROVEN-এর।", "au_pick": "Audit বেছে নিন", "au_pick_n": "{s}-এর জন্য উপযুক্তগুলো আগে দেখানো হচ্ছে। প্রতিটি audit যেকোনো প্রতিষ্ঠানে চলে।", "au_controls": "control", "au_rec": "উপযুক্ত", "au_own": "আপনার নিজের checklist", "au_own_n": "CSV: id, title, area", "au_lib_empty": "ওই file-এ কোনো control পাওয়া যায়নি।", "au_ty_iso": "ISO 27001 internal audit", "au_ty_csf": "NIST CSF 2.0 assessment", "au_ty_cis": "CIS Controls v8 assessment", "au_ty_soc2": "SOC 2 readiness", "au_ty_itgc": "Financial audit-এর জন্য ITGC", "au_ty_pci": "PCI DSS readiness", "au_ty_bb": "Bangladesh Bank IT audit", "au_ty_nis2": "NIS2 readiness", "au_ty_hipaa": "HIPAA Security Rule review", "au_created": "Audit তৈরি হয়েছে। স্বয়ংক্রিয় evidence দিয়ে {n}টি control শুরু হয়েছে।", "au_sel": "Audit", "au_refresh": "আবার evidence সংগ্রহ করুন", "au_report": "Audit report তৈরি করুন", "au_new": "নতুন audit", "au_del": "মুছুন", "au_del_sure": "মুছতে আবার চাপুন", "au_t_ctl": "Control", "au_t_pbc": "Document চাওয়া", "au_t_fnd": "Finding আর follow-up", "au_search": "Control খুঁজুন", "au_csv": "CSV ডাউনলোড", "au_pbcadd": "অনুরোধ যোগ করুন", "au_k_prog": "পরীক্ষিত", "au_k_eff": "কার্যকর", "au_k_part": "আংশিক কার্যকর", "au_k_ineff": "কার্যকর নয়", "au_k_open": "খোলা finding", "au_k_auto": "স্বয়ংক্রিয় evidence সহ", "au_dom_h": "ক্ষেত্র অনুযায়ী ফল", "au_alld": "সব ক্ষেত্র", "au_alls": "সব অবস্থা", "au_hasauto": "স্বয়ংক্রিয় evidence আছে", "au_none": "কোনো control মেলেনি।", "au_fnd": "Finding", "au_st_not_started": "শুরু হয়নি", "au_st_in_progress": "চলছে", "au_st_effective": "কার্যকর", "au_st_partially": "আংশিক কার্যকর", "au_st_ineffective": "কার্যকর নয়", "au_st_na": "প্রযোজ্য নয়", "au_docs": "যা চাইবেন:", "au_autoev": "স্বয়ংক্রিয় evidence", "au_noauto": "এই control-এর জন্য PROVEN-এর কাছে স্বয়ংক্রিয় evidence নেই। Document, সাক্ষাৎকার আর sample দিয়ে পরীক্ষা করুন।", "au_sug": "স্বয়ংক্রিয় evidence ইঙ্গিত দিচ্ছে: {s}। সিদ্ধান্ত আপনার।", "au_sug_ok": "স্বয়ংক্রিয় evidence-এ কোনো সমস্যা পাওয়া যায়নি। সিদ্ধান্তের আগে design আর operation নিশ্চিত করুন।", "au_ev_pass": "সমস্যা নেই", "au_ev_fail": "সমস্যা", "au_ev_partial": "আংশিক", "au_ev_info": "নোট", "au_test": "যে পরীক্ষা করা হয়েছে", "au_test_ph": "কী দেখেছেন, কীভাবে দেখেছেন, আর কী পেয়েছেন", "au_sample": "Sample বাছাই", "au_sample_n": "Population paste করুন (প্রতি লাইনে একটি)। একই তালিকা আর একই seed সবসময় একই sample দেয়, তাই reviewer আবার করে দেখতে পারেন।", "au_pop_ph": "CHG-1023\nCHG-1024\n…", "au_size": "Sample size", "au_seed": "Seed (ঐচ্ছিক)", "au_pickbtn": "Sample বাছুন", "au_pop_need": "আগে population paste করুন।", "au_sample_r": "{p}টি থেকে seed {seed} দিয়ে {n}টি বাছাই করা হয়েছে", "au_files": "Evidence file", "au_nofile": "কোনো file যুক্ত নেই।", "au_up": "File যুক্ত করুন", "au_concl": "সিদ্ধান্ত", "au_note": "নোট", "au_savec": "সেভ করুন", "au_raise": "Finding তুলুন", "au_openf": "Finding খুলুন", "au_saved": "সেভ হয়েছে।", "au_f_title": "শিরোনাম", "au_f_criteria": "মানদণ্ড (কী হওয়া উচিত)", "au_f_condition": "অবস্থা (কী আছে)", "au_f_cause": "কারণ (কেন)", "au_f_effect": "প্রভাব (ঝুঁকি বা ক্ষতি)", "au_f_recommendation": "সুপারিশ", "au_f_response": "Management-এর জবাব", "au_f_condition_ph": "সংখ্যা আর sample সহ যা পেয়েছেন", "au_f_cause_ph": "কেন হয়েছে: প্রক্রিয়া, মানুষ নাকি প্রযুক্তি", "au_f_effect_ph": "প্রতিষ্ঠানের কী ক্ষতি হতে পারে", "au_f_response_ph": "Management যে পদক্ষেপে রাজি হয়েছে", "au_f_risk": "ঝুঁকি", "au_f_status": "অবস্থা", "au_f_owner": "দায়িত্বপ্রাপ্ত", "au_f_due": "শেষ তারিখ", "au_savef": "Finding সেভ করুন", "au_delf": "Finding সরান", "au_r_high": "উচ্চ", "au_r_medium": "মাঝারি", "au_r_low": "নিম্ন", "au_fs_open": "খোলা", "au_fs_in_progress": "চলছে", "au_fs_remediated": "ঠিক হয়েছে, যাচাই বাকি", "au_fs_closed": "বন্ধ", "au_fs_risk_accepted": "ঝুঁকি মেনে নেওয়া হয়েছে", "au_nofnd": "এখনও কোনো finding তোলা হয়নি।", "au_pbc_item": "চাওয়া জিনিস", "au_pbc_area": "ক্ষেত্র", "au_pbc_requested": "চাওয়া হয়েছে", "au_pbc_partial": "আংশিক পাওয়া গেছে", "au_pbc_received": "পাওয়া গেছে", "au_pbc_not_applicable": "প্রযোজ্য নয়", "au_general": "সাধারণ", "au_refreshed": "আবার evidence সংগ্রহ হয়েছে: {n}টি control-এ স্বয়ংক্রিয় evidence আছে।", "au_r_period": "Audit-এর সময়কাল", "au_r_date": "Report-এর তারিখ", "au_r_by": "প্রস্তুতকারী", "au_r_overall": "সার্বিক মূল্যায়ন", "au_rt_ok": "সন্তোষজনক", "au_rt_warn": "উন্নতি দরকার", "au_rt_bad": "অসন্তোষজনক", "au_rt_none": "এখনও মূল্যায়ন হয়নি", "au_r_exec": "সারসংক্ষেপ", "au_r_exec_p": "পরিধির মধ্যে থাকা {n}টি control-এর মধ্যে {t}টি পরীক্ষা করা হয়েছে: {e}টি কার্যকর, {p}টি আংশিক কার্যকর আর {i}টি কার্যকর নয়। {f}টি finding তোলা হয়েছে, এর মধ্যে {h}টি উচ্চ ঝুঁকির; {o}টি এখনও খোলা।", "au_r_scope": "পরিধি আর পদ্ধতি", "au_r_scope_p": "এই audit-এ {org}-কে {fw} অনুযায়ী মূল্যায়ন করা হয়েছে।", "au_r_method_p": "Evidence এসেছে PROVEN-এর বাইরের assessment, infostealer আর dark-web monitoring, import করা ভেতরের security data (EDR, XDR, email security, scanner, directory আর cloud check), management-এর দেওয়া document, সাক্ষাৎকার আর রেকর্ড করা seed দিয়ে বাছাই করা sample থেকে। যেকোনো সিদ্ধান্তের আগে অডিটর স্বয়ংক্রিয় evidence যাচাই করেছেন।", "au_r_findings": "Finding", "au_r_appx": "পরিশিষ্ট: control-এর ফল", "au_r_ctl": "Control", "au_r_limits": "সীমাবদ্ধতা", "au_limits": "PROVEN অডিটরকে সাহায্য করে; certificate দেয় না। ISO/IEC 27001 certificate দেয় স্বীকৃত certification body, SOC 2 report দেয় স্বাধীন CPA firm, PCI DSS Report on Compliance দেয় QSA, আর financial statement-এর মতামত দেন statutory auditor। স্বয়ংক্রিয় evidence দেখাতে পারে কোনো control কাজ করছে না; কিন্তু control কার্যকর প্রমাণ করতে অডিটরকে design আর operation পরীক্ষা করতেই হয়।"}};
+Object.assign(Z.en, {"wa_h": "Assess a web application (URL)", "wa_p": "Enter a web application's address. PROVEN runs the same passive, public-data assessment and opens the App security view with the findings and evidence.", "wa_go": "Assess web app", "wa_note": "Passive only: security headers, TLS, cookies, CORS, exposed files and technologies, each with evidence. No active scanning or login attempts.", "wa_done": "Web application assessed — see App security.", "pf_appdev": "Official app developer / seller name (for rogue-app detection)", "wa_rogue_h": "Apps in the store matching “{b}”", "wa_rogue_auto": "searched automatically after the assessment", "wa_rogue_setdev": "Set your official app developer/seller name in the organisation profile, and PROVEN will flag every other publisher automatically.", "wa_rogue_android": "Apple App Store (public search). For Google Play and other stores, check manually — they have no open search."});
+Object.assign(Z.bn, {"wa_h": "একটা web application যাচাই করুন (URL)", "wa_p": "একটা web application-এর ঠিকানা দিন। PROVEN একই passive, public-data assessment চালিয়ে App security view-তে finding আর evidence দেখাবে।", "wa_go": "Web app যাচাই করুন", "wa_note": "শুধু passive: security header, TLS, cookie, CORS, খোলা file আর technology, প্রতিটার evidence সহ। কোনো active scan বা login চেষ্টা নয়।", "wa_done": "Web application যাচাই হয়েছে — App security দেখুন।", "pf_appdev": "App store-এ আসল developer / seller-এর নাম (rogue app ধরার জন্য)", "wa_rogue_h": "“{b}”-এর সাথে মেলে এমন store-এর app", "wa_rogue_auto": "assessment-এর পর নিজে থেকে খোঁজা হয়েছে", "wa_rogue_setdev": "প্রতিষ্ঠানের profile-এ আপনার আসল app developer/seller-এর নাম দিন, তাহলে PROVEN বাকি সব publisher নিজে থেকে চিহ্নিত করবে।", "wa_rogue_android": "Apple App Store (public search)। Google Play আর অন্য store-এর জন্য নিজে দেখুন — ওদের খোলা search নেই।"});
+Object.assign(Z.en, {"as_keep_h": "Keep this result", "as_keep_p": "PROVEN does not store scan results on this device — each scan is fresh. Download the result or the report to keep it, and upload a result later to compare.", "as_dl_result": "Download result (data)", "as_dl_report": "Download report (PDF)", "as_compare": "Compare with a previous result"});
+Object.assign(Z.bn, {"as_keep_h": "এই ফলাফল রেখে দিন", "as_keep_p": "PROVEN এই device-এ scan-এর ফল জমা রাখে না — প্রতিটি scan নতুন করে চলে। রেখে দিতে হলে result বা report ডাউনলোড করুন, আর তুলনা করতে হলে পরে একটা result আপলোড করুন।", "as_dl_result": "Result (data) ডাউনলোড", "as_dl_report": "Report (PDF) ডাউনলোড", "as_compare": "আগের একটা result-এর সাথে তুলনা"});
 Object.assign(Z.en, {"cr_reveal": "Show full credentials (for validation)", "cr_csv": "Download CSV", "cr_snap": "Save image", "cr_host": "Service / host", "cr_user": "Username", "cr_pass": "Password", "cr_src": "Source", "cr_more": "Showing first 500 of {n}; the CSV has all.", "cr_note": "These are already-leaked logins for your own domains. Reset each password and revoke sessions; do not reuse them. Shown here only so you can validate and act.", "cr_none": "No leaked credentials to export yet.", "cr_dl": "{n} credentials downloaded.", "cr_total": "leaked credentials found for your domains", "cr_csv_all": "Download all as CSV", "cr_download_png": "Download PNG", "cr_nosnap": "Nothing to snapshot.", "cr_count": "Credentials", "cr_full": "Full credentials", "cr_masked": "Credentials (masked)", "cr_snapwarn": "Contains plaintext passwords — handle as a secret.", "z_actions": "Recommended actions"});
 Object.assign(Z.bn, {"cr_reveal": "পুরো credential দেখান (যাচাইয়ের জন্য)", "cr_csv": "CSV ডাউনলোড", "cr_snap": "ছবি সেভ করুন", "cr_host": "সেবা / host", "cr_user": "ইউজারনেম", "cr_pass": "পাসওয়ার্ড", "cr_src": "উৎস", "cr_more": "{n}টির মধ্যে প্রথম ৫০০টি দেখানো হচ্ছে; CSV-তে সবগুলো আছে।", "cr_note": "এগুলো আপনার নিজের domain-এর আগেই ফাঁস হওয়া login। প্রতিটি পাসওয়ার্ড reset করুন আর session বাতিল করুন; আবার ব্যবহার করবেন না। শুধু যাচাই করে ব্যবস্থা নিতে পারেন বলেই এখানে দেখানো হচ্ছে।", "cr_none": "রপ্তানি করার মতো কোনো ফাঁস credential এখনও নেই।", "cr_dl": "{n}টি credential ডাউনলোড হয়েছে।", "cr_total": "আপনার domain-এর জন্য ফাঁস হওয়া credential পাওয়া গেছে", "cr_csv_all": "সব CSV হিসেবে ডাউনলোড", "cr_download_png": "PNG ডাউনলোড", "cr_nosnap": "snapshot করার কিছু নেই।", "cr_count": "Credential", "cr_full": "পুরো credential", "cr_masked": "Credential (masked)", "cr_snapwarn": "এতে সরাসরি পাসওয়ার্ড আছে — গোপন হিসেবে রাখুন।", "z_actions": "করণীয়"});
 Object.assign(Z.en, {"as_t_new": "New assessment", "as_t_last": "Last assessment", "as_t_auto": "Automatic scans", "as_days": "{n} days", "as_hours": "{n} h", "as_now": "just now", "as_min": "{n} min ago", "as_hr": "{n} h ago", "as_day": "{n} days ago", "as_lastline": "Last assessment: {t}, {a}, {n} exposures.", "as_open_last": "Open it", "as_none": "No assessment yet.", "as_when": "Assessed {d} ({a})", "as_auto_on_short": "scans automatically every {e}", "as_again": "Run again now", "as_hist": "Previous assessments on this device", "as_th_org": "Organisation", "as_th_when": "When", "as_th_exp": "Exposures", "as_open": "Open", "as_hist_n": "Each run is saved on this device. Locked ones (🔒) are encrypted: open them in Operations → Workspaces with their passphrase.", "as_auto_h": "Automatic scans", "as_auto_p": "PROVEN assesses the organisation again on the interval you choose, compares the result with the previous run and raises alerts for anything new.", "as_auto_on": "Scan automatically", "as_auto_tg": "Organisation domain", "as_auto_every": "Every", "as_custom": "Custom (hours)…", "as_custom_ph": "Number of hours, for example 8", "as_custom_bad": "Enter a number of hours between 1 and 8760.", "as_off": "Off", "as_k_every": "Interval", "as_k_last": "Last scan", "as_k_next": "Next scan", "as_due": "Due now", "as_asave": "Save schedule", "as_now_btn": "Scan now", "as_auto_note": "PROVEN Portable scans while this page is open in a browser tab (it may be in the background), and when you open it if a scan is overdue. For scans that run day and night with the computer closed, use PROVEN Enterprise: it runs the same schedule on the server.", "as_saved_on": "Saved. {t} will be scanned every {e}.", "as_saved_off": "Automatic scans are off.", "as_busy": "An assessment is already running.", "as_auto_run": "Automatic scan of {t} started."});
@@ -6051,7 +6133,7 @@ const ENGINE = (() => {
       let r = await L.json('ransomware.live API', `https://api.ransomware.live/v2/searchvictims/${encodeURIComponent(label)}`, { purpose: 'ransomware leak-site victims', timeout: 12000 });
       let rows = Array.isArray(r.data) ? r.data : null, src = 'ransomware.live API';
       if (!rows) { r = await feed(L, 'ransomware.live open data (victims.json)', 'https://data.ransomware.live/victims.json', { purpose: 'ransomware leak-site victims (full list, large download)' }); rows = Array.isArray(r.data) ? r.data : null; src = 'ransomware.live open data'; }
-      if (!rows) { r = await feed(L, 'ransomwatch (GitHub archive)', 'https://raw.githubusercontent.com/joshhighet/ransomwatch/main/posts.json', { purpose: 'ransomware leak-site posts (archive, older data)', timeout: 60000 }); rows = Array.isArray(r.data) ? r.data : null; src = 'ransomwatch archive'; }
+      if (!rows) { r = await feed(L, 'ransomwatch (GitHub archive)', 'https://raw.githubusercontent.com/joshhighet/ransomwatch/main/posts.json', { purpose: 'ransomware leak-site posts (archived feed)', timeout: 60000 }); rows = Array.isArray(r.data) ? r.data : null; src = 'ransomwatch archive'; }
       cover('Ransomware leak sites', r.rec, `victim listings (${src})`, !!rows);
       out.ransomware_source = rows ? { name: src, e: r.rec.id, entries: rows.length } : null;
       const sup = (opts.suppliers || []).map(x => String(x).trim()).filter(x => x.length >= 3);
@@ -6068,11 +6150,11 @@ const ENGINE = (() => {
         if (cc && v.country === cc && when > yearAgo) { const gname = v.group_name || v.group || '?'; byGroup[gname] = (byGroup[gname] || 0) + 1; if (v.activity) sectors[v.activity] = (sectors[v.activity] || 0) + 1; }
         const s2 = supHit(v);
         if (s2) out.suppliers.push({ supplier: s2, victim: name, website: site, group: v.group_name || v.group || '', date: String(v.discovered || v.published || '').slice(0, 10),
-          cite: cite(r.rec, { post_title: name, group_name: v.group_name || v.group, discovered: v.discovered, website: site, country: v.country }, 'leak-site entry matching a supplier you listed') });
+          cite: cite(r.rec, { post_title: name, group_name: v.group_name || v.group, discovered: v.discovered, website: site, country: v.country }, 'leak-site entry matching a supplier you listed' + (v.discovered ? ' — discovered ' + String(v.discovered).slice(0, 10) : '')) });
         const org = (site && under(site)) || (norm(name) && (norm(name) === norm(label) || norm(name) === norm(domain)));
         if (!org) continue;
         out.ransomware.push({ org: true, victim: name, website: site, group: v.group_name || v.group || '', date: String(v.discovered || v.published || v.attackdate || '').slice(0, 10),
-          cite: cite(r.rec, { post_title: name, group_name: v.group_name || v.group, discovered: v.discovered, published: v.published, website: site, country: v.country }, 'leak-site entry matching your name or domain') });
+          cite: cite(r.rec, { post_title: name, group_name: v.group_name || v.group, discovered: v.discovered, published: v.published, website: site, country: v.country }, 'leak-site entry matching your name or domain' + ((v.discovered || v.published) ? ' — discovered ' + String(v.discovered || v.published).slice(0, 10) : '')) });
       }
       if (cc && rows) {
         const top = Object.entries(byGroup).sort((a, b) => b[1] - a[1]).slice(0, 6);
@@ -11564,7 +11646,7 @@ $('yk-stix').addEventListener('click', () => { if (!RUN) return; const now = new
 const ZS = { channels: [], invs: [], drift: [], stealer: [], logs: null, timer: null, lastAuto: 0 };
 try { ZS.channels = JSON.parse(store.get('proven-channels') || '[]'); } catch (e) {}
 try { ZS.invs = JSON.parse(store.get('proven-investigations') || '[]'); } catch (e) {}
-const zSet = JSON.parse(store.get('proven-monitor') || '{"on":false,"every":6,"open":true,"save":true}');
+const zSet = JSON.parse(store.get('proven-monitor') || '{"on":false,"every":24,"open":false,"save":false}');
 const SEVR = { critical: 4, high: 3, medium: 2, low: 1, info: 0 };
 const zSaveInv = () => store.set('proven-investigations', JSON.stringify(ZS.invs.slice(0, 200)));
 const zSaveCh = () => store.set('proven-channels', JSON.stringify(ZS.channels.filter(c => c.keep)));
@@ -11586,6 +11668,7 @@ async function opsAfterRun(R) {
   for (const k of ['lookalikes', 'phishing']) for (const x of (R.darkweb?.[k] || []).slice(0, 30)) AL.add({ key: k + '|' + (x.domain || x.url), severity: k === 'phishing' ? 'high' : 'medium', title: (k === 'phishing' ? 'Phishing site: ' : 'Look-alike domain: ') + (x.domain || x.url), kind: 'lookalike', type: 'Phishing website', source: 'Brand protection', confidence: x.confidence ?? 0.7, target: R.target });
   try { if (store.get('proven-stealer-auto') !== 'off') { $('st-dom').value = $('st-dom').value || R.target.replace(/^www\./, ''); await stRun(true); } } catch (e) {}
   try { if ($('gp-bot').value && store.get('proven-tg-auto') !== 'off') await gBot(true); } catch (e) {}
+  // 2.0.3: scan results are not stored by default. Each run is fresh; the user downloads the result/report to keep it.
   if (zSet.save) { try { await OPS.vault.save({ target: R.target, sector: $('zw-sector').value, country: $('zw-cc').value, summary: { exposures: R.summary.exposures, p1: (R.summary.by_priority || {}).P1 || 0 } },
     { run: R, extras: { investigations: ZS.invs.filter(i => i.target === R.target), stealer: ZS.stealer.length } }, $('zw-pass').value || ''); } catch (e) { toast(e.message); } }
   renderZ();
@@ -11706,10 +11789,8 @@ $('zw-export').addEventListener('click', async () => { const ws = await OPS.vaul
 $('zw-import').addEventListener('change', async ev => { const f = ev.target.files[0]; if (!f) return; try { const n = await OPS.vault.importFile(await f.text()); toast(t('z_imported', { n })); renderZ(); } catch (e) { toast(e.message); } ev.target.value = ''; });
 document.querySelector('[data-xtab=zo][data-p=nat]').addEventListener('click', zNational);
 // on open: re-assess the last organisation if its saved run is older than the interval
-// on open: show the last organisation straight away; re-assess it if its saved run is older than the interval
-setTimeout(async () => { try { const ws = await OPS.vault.list(); const w = ws[0]; if (w && !w.enc && !RUN) {
-  const { data } = await OPS.vault.load(w.id); setRun({ ...data.run, loaded: true }); $('target').value = data.run.target;
-  if (zSet.open && Date.now() - Date.parse(w.saved_at) > zSet.every * 3600e3) { toast(t('z_auto_open', { t: data.run.target })); if (zSet.on) { $('consent').checked = true; ZS.lastAuto = Date.now(); $('af').requestSubmit(); } } } } catch (e) {} }, 800);
+// 2.0.3: each session starts with no scan loaded. Scan results are not kept on the device; the user downloads
+// the result/report to keep it, and uploads it later to compare. (The organisation profile is still remembered.)
 
 
 /* ------------------------------------------------------------------ updates: app (signed) and threat data */
@@ -12061,6 +12142,7 @@ const PF = (() => {
       <details${ready() ? '' : ' open'}><summary>${esc(t('pf_more'))}</summary>
       <div class="grid2">${f('brands', 'pf_brands', list(p.brands).join(', '), 'Brand, product, app name')}${f('vips', 'pf_vips', list(p.vips).join(', '), 'CEO name, CFO name')}</div>
       <div class="grid2">${f('emails', 'pf_emails', list(p.emails).join(', '), 'ciso@example.com')}${f('suppliers', 'pf_suppliers', list(p.suppliers).join(', '), 'Key supplier names or domains')}</div>
+      ${f('appdev', 'pf_appdev', p.appDev, 'The exact developer/seller name in app stores')}
       ${f('crown', 'pf_crown', list(p.crown).join('\n'), 'Core system, payment switch, ERP, database, domain controller', true)}
       <div class="grid2">${f('by', 'pf_by', p.by, 'Security team')}${f('auditor', 'pf_auditor', p.auditor, 'Internal audit')}</div>
       <div class="grid2">${f('country', 'pf_country', p.country, 'BD')}<div><label for="pf-tlp">TLP</label><select id="pf-tlp" style="width:100%">${['CLEAR', 'GREEN', 'AMBER', 'AMBER+STRICT', 'RED'].map(x => `<option${(p.tlp || 'AMBER') === x ? ' selected' : ''}>${x}</option>`).join('')}</select></div></div>
@@ -12082,7 +12164,7 @@ const PF = (() => {
       const doms = list(g('domains')).map(x => x.replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0].toLowerCase());
       if (!g('org') || !doms.length) { toast(t('pf_need')); return; }
       SYNC.set({ url: g('surl').replace(/\/+$/, ''), key: g('skey'), on: $('pf-son').checked });
-      save({ org: g('org'), sector: $('pf-sector').value, domains: doms, brands: list(g('brands')), vips: list(g('vips')), emails: list(g('emails')), suppliers: list(g('suppliers')), crown: list(g('crown')),
+      save({ org: g('org'), sector: $('pf-sector').value, domains: doms, brands: list(g('brands')), vips: list(g('vips')), emails: list(g('emails')), suppliers: list(g('suppliers')), crown: list(g('crown')), appDev: g('appdev'),
         by: g('by'), auditor: g('auditor'), country: g('country').toUpperCase(), tlp: $('pf-tlp').value, consent: $('pf-consent').checked ? { by: g('by') || 'user', at: new Date().toISOString(), domains: doms } : null });
       d.close(); toast(t('pf_saved'));
       if (SYNC.cfg().on) { const r = await SYNC.pushAll(); toast(r); }
@@ -12417,10 +12499,10 @@ addEventListener('hashchange', () => { const v = location.hash.slice(1); if (v =
   try { const c = SYNC.cfg(); if (c.on && c.url) { const r = await fetch(c.url + '/api/v1/security-tools/results', { headers: { 'X-API-Key': c.key }, credentials: 'omit', referrerPolicy: 'no-referrer' });
     if (r.ok) { const rs = await r.json(); if (rs.length) { IN.parts = IN.parts.filter(p => !p.fromEnterprise).concat(rs.map(x => ({ type: x.type, source: x.source, assets: x.assets || [], findings: x.findings || [], alerts: x.alerts || [], email: x.email || null, fromEnterprise: true }))); await inSave(); inBuild(); } } } } catch (e) {}
   const v = location.hash.slice(1); if (v === 'internal' || v === 'audit') { VIEWS.forEach(n => { const el = $('v-' + n); if (el) el.hidden = n !== v; }); if (v === 'audit') auRender(); }
-  setTimeout(RESUME.check, 1800);
+  try { store.set('proven-pending', 'null'); } catch (e) {}   // 2.0.3: scans are not resumed; each run is fresh
 })();
 // Read-only handle for automated tests and support (no secrets).
-window.PROVEN_V2 = { AU, IN, PF, get run() { return RUN; } };
+window.PROVEN_V2 = { AU, IN, PF, get run() { return RUN; }, get store_() { return XR.store; }, get alerts() { try { return AL.list; } catch (e) { return []; } } };
 
 /* ================================================================== assessment tabs: new, last, automatic scans (2.0.2) */
 const AS_EVERY = [1, 3, 6, 12, 24, 48, 72, 168, 336, 720];
@@ -12448,9 +12530,11 @@ async function asLast() {
     $('as-new2').onclick = () => { asTab('new'); $('target').value = ''; $('target').focus(); };
     renderSummary();
   }
-  let ws = []; try { ws = await OPS.vault.list(); } catch (e) {}
-  $('as-hist').innerHTML = ws.length ? `<div class="card" style="margin-top:16px"><h3 style="margin-top:0">${esc(t('as_hist'))}</h3><div class="scroll"><table><thead><tr><th>${esc(t('as_th_org'))}</th><th>${esc(t('as_th_when'))}</th><th>${esc(t('as_th_exp'))}</th><th>P1</th><th></th></tr></thead><tbody>${ws.slice(0, 30).map(w => `<tr><td>${esc(w.target)}</td><td>${esc(new Date(w.saved_at).toLocaleString(LANG))}</td><td>${nf((w.summary || {}).exposures || 0)}</td><td>${nf((w.summary || {}).p1 || 0)}</td><td>${w.enc ? '🔒' : `<button type="button" class="linkbtn" data-asopen="${esc(w.id)}">${esc(t('as_open'))}</button>`}</td></tr>`).join('')}</tbody></table></div><p class="mute" style="font-size:12px">${esc(t('as_hist_n'))}</p></div>` : '';
-  $('as-hist').querySelectorAll('[data-asopen]').forEach(b => b.onclick = async () => { try { const { data } = await OPS.vault.load(b.dataset.asopen); setRun({ ...data.run, loaded: true }); asLast(); window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { toast(e.message); } });
+  // Scan results are not kept on the device. Download the result or report to keep it; upload a previous result to compare.
+  $('as-hist').innerHTML = RUN ? `<div class="card" style="margin-top:16px"><h3 style="margin-top:0">${esc(t('as_keep_h'))}</h3>
+      <p class="mute" style="font-size:13px;margin-top:0">${esc(t('as_keep_p'))}</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="go" id="as-dl-res">⬇ ${esc(t('as_dl_result'))}</button><button type="button" id="as-dl-rep">⬇ ${esc(t('as_dl_report'))}</button><button type="button" id="as-cmp">⇄ ${esc(t('as_compare'))}</button></div></div>` : '';
+  if (RUN) { $('as-dl-res').onclick = () => $('exp').click(); $('as-dl-rep').onclick = () => $('pdf').click(); $('as-cmp').onclick = () => $('cmp').click(); }
 }
 // ---------------------------------------------------------------- automatic scans
 function asTarget() { return zSet.target || PF.list(PF.get().domains)[0] || (RUN && RUN.target) || ''; }
@@ -12467,8 +12551,6 @@ function asAuto() {
     <div><label for="as-every">${esc(t('as_auto_every'))}</label><select id="as-every" style="width:100%">${opts.map(h => `<option value="${h}"${+zSet.every === h ? ' selected' : ''}>${esc(asEveryLabel(h))}</option>`).join('')}<option value="custom">${esc(t('as_custom'))}</option></select>
       <input id="as-custom" type="number" min="1" max="8760" placeholder="${esc(t('as_custom_ph'))}" style="width:100%;margin-top:6px" hidden></div></div>
     <label class="consent"><input type="checkbox" id="as-consent2"${zSet.consent ? ' checked' : ''}><span>${esc(t('consent'))}</span></label>
-    <label class="switch"><input type="checkbox" id="as-open"${zSet.open ? ' checked' : ''}> <span>${esc(t('z_on_open'))}</span></label><br>
-    <label class="switch"><input type="checkbox" id="as-save"${zSet.save ? ' checked' : ''}> <span>${esc(t('z_autosave'))}</span></label>
     <div class="kpis" style="margin-top:14px">${xKpi([[on ? asEveryLabel(zSet.every) : t('as_off'), 'as_k_every'], [asLastAt(tg) ? asAgo(new Date(asLastAt(tg)).toISOString()) : '–', 'as_k_last'], [on ? (nx <= Date.now() ? t('as_due') : new Date(nx).toLocaleString(LANG, { dateStyle: 'short', timeStyle: 'short' })) : '–', 'as_k_next']])}</div>
     <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><button type="button" class="go" id="as-asave">${esc(t('as_asave'))}</button><button type="button" id="as-now">${esc(t('as_now_btn'))}</button></div>
     <div class="banner" style="margin-top:14px">${esc(t('as_auto_note'))}</div></div>`;
@@ -12479,7 +12561,7 @@ function asAuto() {
     if (!ev || ev < 1 || ev > 8760) { toast(t('as_custom_bad')); return; }
     const want = $('as-on').checked;
     if (want && !$('as-consent2').checked) { toast(t('need_consent')); $('as-consent2').focus(); return; }
-    Object.assign(zSet, { on: want, every: ev, target: tgv, consent: $('as-consent2').checked, open: $('as-open').checked, save: $('as-save').checked });
+    Object.assign(zSet, { on: want, every: ev, target: tgv, consent: $('as-consent2').checked, open: false, save: false });
     asSaveSet(); asAuto(); toast(want ? t('as_saved_on', { t: tgv, e: asEveryLabel(ev) }) : t('as_saved_off'));
   };
   $('as-now').onclick = () => { let tgv; try { tgv = ENGINE.normaliseTarget($('as-tg').value); } catch (e) { toast(t('bad_target')); return; } if (!$('as-consent2').checked) { toast(t('need_consent')); return; } if (window.PROVEN_BUSY) { toast(t('as_busy')); return; } $('target').value = tgv; $('consent').checked = true; asTab('new'); $('af').requestSubmit(); };
@@ -12601,11 +12683,13 @@ function evSnap(ref) {
     foot: (f.source_url || '') + ' · PROVEN ' + ((window.PROVEN_BOOT || {}).version || '') };
   evModal(f.title, EVID.render(meta), 'evidence-' + id + '.png');
 }
-// Add a "Save image" button to the evidence dialog, and a credentials toolbar above the infostealer findings.
-(() => {
-  const _se = (typeof showEvidence === 'function') ? showEvidence : null;
-  if (_se) window.showEvidence = function (id) { _se.apply(this, arguments); try { const b = $('dlg-b'); if (b && !b.querySelector('[data-evsnap]')) b.insertAdjacentHTML('beforeend', `<p><button type="button" class="btnlink" data-evsnap="ev:${id}">📷 ${esc(t('cr_snap'))}</button></p>`); } catch (e) {} };
-})();
+// Add a "Save image" button to the evidence dialog (reassign the closure binding, not window), the evidence table rows,
+// and the assessment summary.
+if (typeof showEvidence === 'function') { const _se = showEvidence; showEvidence = function (id) { _se.apply(this, arguments);
+  try { const b = $('dlg-b'); if (b && !b.querySelector('[data-evsnap]')) b.insertAdjacentHTML('beforeend', `<p style="margin-top:10px"><button type="button" class="go" data-evsnap="ev:${id}">📷 ${esc(t('cr_snap'))}</button></p>`); } catch (e) {} }; }
+if (typeof renderEvidence === 'function') { const _re = renderEvidence; renderEvidence = function () { _re.apply(this, arguments);
+  try { document.querySelectorAll('#evt .evc[data-ev]').forEach(btn => { if (btn.parentNode.querySelector('[data-evsnap]')) return; const id = btn.dataset.ev;
+    btn.insertAdjacentHTML('afterend', ` <button class="evsnapbtn" title="${esc(t('cr_snap'))}" data-evsnap="ev:${id}">📷</button>`); }); } catch (e) {} }; }
 function stToolbar() {
   const n = credRows(evFindAll()).length; if (!n) return;
   for (const host of ['st-out', 'gp-out']) { const el = $(host); if (!el || el.querySelector('.credall')) continue;
@@ -12613,6 +12697,69 @@ function stToolbar() {
 }
 const _stR = stRender; stRender = function () { _stR.apply(this, arguments); setTimeout(stToolbar, 0); };
 if (typeof gRender === 'function') { const _gR = gRender; gRender = function () { _gR.apply(this, arguments); setTimeout(stToolbar, 0); }; }
+
+/* ================================================================== responsive: make every table scroll inside its box, so nothing spills off any screen (2.0.3) */
+(() => {
+  const wrapTables = () => { document.querySelectorAll('section table:not([data-tw])').forEach(tb => { tb.setAttribute('data-tw', '1');
+    if (tb.closest('.scroll,.tbl-scroll')) return; const w = document.createElement('div'); w.className = 'tbl-scroll'; tb.parentNode.insertBefore(w, tb); w.appendChild(tb); }); };
+  let tm = null; const mo = new MutationObserver(() => { clearTimeout(tm); tm = setTimeout(wrapTables, 50); });
+  try { mo.observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+  setTimeout(wrapTables, 400);
+})();
+
+/* ================================================================== web-application assessment entry + automatic rogue-app discovery (2.0.3) */
+// #3 — a dedicated "web application" entry. Runs the passive assessment on the URL and opens App security afterwards.
+(() => {
+  const host = $('as-p-new'); if (!host) return;
+  const card = document.createElement('div'); card.className = 'wrap'; card.style.marginTop = '10px';
+  card.innerHTML = `<details class="card" id="wa-card"><summary style="cursor:pointer;font-weight:600">🌐 ${esc(t('wa_h'))}</summary>
+    <p class="mute" style="font-size:14px;margin:8px 0">${esc(t('wa_p'))}</p>
+    <form class="af" id="wa-f" autocomplete="off" style="margin:0"><input id="wa-url" placeholder="https://app.example.com" spellcheck="false" autocapitalize="off" style="flex:1;min-width:0">
+      <button class="go" id="wa-go" type="submit">${esc(t('wa_go'))}</button></form>
+    <label class="consent" style="margin-top:8px"><input type="checkbox" id="wa-consent"><span>${esc(t('consent'))}</span></label>
+    <p class="mute" style="font-size:12px">${esc(t('wa_note'))}</p></details>`;
+  host.appendChild(card);
+  $('wa-f').addEventListener('submit', e => { e.preventDefault(); let tgt; try { tgt = ENGINE.normaliseTarget($('wa-url').value); } catch (er) { toast(t('bad_target') + ' ' + er.message); return; }
+    if (!$('wa-consent').checked) { toast(t('need_consent')); $('wa-consent').focus(); return; }
+    if (window.PROVEN_BUSY) { toast(t('as_busy')); return; }
+    window.PROVEN_WEBAPP = true; $('target').value = tgt; $('consent').checked = true; $('af').requestSubmit(); });
+})();
+
+// #4 — automatic rogue-app discovery: after every assessment, search the public app store for the organisation's brand
+// and flag apps that are not from the official developer. Evidence (the API response) is kept in App security.
+async function autoRogueApps(R) {
+  try {
+    const pf = (PF && PF.get()) || {};
+    const brand = (PF.list(pf.brands)[0]) || (R && R.target ? R.target.split('.').slice(-2, -1)[0] : ''); if (!brand || brand.length < 3) return;
+    const cc = (pf.country || 'us').slice(0, 2).toLowerCase() || 'us';
+    const off = String(pf.appDev || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const from = XL.items.length;
+    const r = await ledgerJson('Apple App Store (iTunes Search API)', `https://itunes.apple.com/search?entity=software&limit=50&country=${encodeURIComponent(cc)}&term=${encodeURIComponent(brand)}`);
+    const n = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''), b = n(brand);
+    const apps = (r.data && r.data.results || []).filter(a => n(a.trackName).includes(b) || n(a.artistName).includes(b))
+      .map(a => ({ name: a.trackName, developer: a.artistName, bundle: a.bundleId, updated: String(a.currentVersionReleaseDate || '').slice(0, 10), url: a.trackViewUrl, suspicious: off ? !n(a.artistName).includes(off) : false }));
+    XR.store = { apps, suspicious: apps.filter(a => a.suspicious).length, brand, cc, auto: true, needOfficial: !off, from };
+    // Only raise alerts when the official developer is known and the seller does not match; otherwise list for review.
+    if (off) for (const a of apps.filter(a => a.suspicious).slice(0, 20))
+      AL.add({ key: 'rogueapp|' + a.bundle, severity: 'high', title: 'Possible rogue app: ' + a.name + ' by ' + a.developer, kind: 'rogue_app', type: 'Phishing website', source: 'Rogue apps', confidence: 0.7, target: R.target, detail: a.bundle });
+    try { if (typeof renderX === 'function') renderX(); if (!$('xa-store-o').innerHTML || XR.store.auto) xaStoreRender(); } catch (e) {}
+  } catch (e) {}
+}
+// Render the automatic rogue-app result into the App security → App store tab.
+function xaStoreRender() {
+  const st = XR.store; if (!st || !$('xa-store-o')) return;
+  if ($('xa-brand') && !$('xa-brand').value) $('xa-brand').value = st.brand || '';
+  if ($('xa-dev') && !$('xa-dev').value && PF.get().appDev) $('xa-dev').value = PF.get().appDev;
+  const off = $('xa-dev') && $('xa-dev').value.trim();
+  const rows = (st.apps || []).map(a => `<tr><td><a href="${esc(a.url)}" target="_blank" rel="noopener">${bdi(esc(a.name))}</a><div class="mute mono" style="font-size:11px">${esc(a.bundle)} · ${esc(a.updated)}</div></td><td>${bdi(esc(a.developer))}</td><td>${a.suspicious ? `<span class="sev high">${esc(t('x_check'))}</span>` : (off && a.developer ? `<span class="tag on">${esc(t('x_official'))}</span>` : '')}</td></tr>`).join('');
+  $('xa-store-o').innerHTML = (st.apps && st.apps.length ? `<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><b>${esc(t('wa_rogue_h', { b: st.brand || '' }))}</b><span class="mute" style="font-size:12px">${esc(t('wa_rogue_auto'))}</span></div>
+    ${st.needOfficial ? `<div class="banner" style="margin:8px 0">${esc(t('wa_rogue_setdev'))}</div>` : ''}
+    <div class="tbl-scroll"><table><thead><tr><th>App</th><th>${esc(t('x_dev'))}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="mute" style="font-size:12px">${esc(t('wa_rogue_android'))}</p></div>` : `<div class="empty">${esc(t('x_no_apps'))}</div>`) + (typeof xEvidence === 'function' && st.from != null ? xEvidence(st.from) : '');
+}
+if (typeof opsAfterRun === 'function') { const _ops = opsAfterRun; opsAfterRun = async function (R) { await _ops.apply(this, arguments);
+  autoRogueApps(R);
+  if (window.PROVEN_WEBAPP) { window.PROVEN_WEBAPP = false; try { location.hash = 'appsec'; toast(t('wa_done')); } catch (e) {} } }; }
 
 });
 </script>
