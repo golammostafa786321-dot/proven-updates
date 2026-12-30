@@ -1,10 +1,10 @@
 {
  "product": "PROVEN Portable",
- "version": "1.9.0",
+ "version": "2.0.0",
  "url": "PROVEN-Portable.html",
- "sha256": "7bd3ba6bd33588ba2def0cb190411466443675c36aa724c35bf109c8801c0ebf",
- "signature": "VtMT0jK4wY6H5xebi/CRGP2I4zHTGQEca7DJG8HzMrhRSL8NdHttGra1kAwjKaW1ZPbGPQ9ZN1o5ZkVRghKk2Q==",
- "size": 1636109,
- "released": "2026-12-26T13:35:20+00:00",
- "notes": "PROVEN 1.9.0: command dashboard with alert lifecycle and CTEM cycle, attack surface with asset panel, infostealer intelligence (free and free-key sources), Telegram/WhatsApp/Facebook group monitoring, professional report with logo, dark green theme."
+ "sha256": "73beb81573ca273002ee501a961f48447361c7a3053593d5590ed66fa6ccde65",
+ "signature": "SZTb0HdbV3z9kdq5WFY8N8TADt30ttt5QZ6WDxQo9Rx41enU50M2WE+n+4lx6xJCDTWReh3lRaNQtBczs8McPA==",
+ "size": 1878975,
+ "released": "2026-12-30T05:01:00+00:00",
+ "notes": ""
 }
