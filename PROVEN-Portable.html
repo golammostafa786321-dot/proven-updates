@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="proven-version" content="2.0.6">
+<meta name="proven-version" content="2.0.7">
 <script>/* PROVEN Portable bootstrap: runs first, before anything else on the page.
    1. If this device already holds a newer verified build, it runs that build instead of the embedded one.
    2. It asks the update address(es) whether a newer build exists (a few seconds at most). A new build is accepted only if
@@ -11,7 +11,7 @@
    3. Then the app starts. Offline, or if anything fails verification, the last verified build (or the embedded one) runs. */
 (function () {
   'use strict';
-  var EMBED = {"version": "2.0.6", "built": "2026-12-30T10:19:11+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
+  var EMBED = {"version": "2.0.7", "built": "2026-12-30T10:25:03+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
   var BOOT = window.PROVEN_BOOT = { apply: function (x) { var b = x || BOOT.pending; if (!b) return false; try { sessionStorage.setItem('proven-boot-why', 'update applied'); } catch (e) {} run(b); return true; }, version: EMBED.version, built: EMBED.built, source: 'built-in', status: 'starting', log: [], urls: EMBED.urls, key: !!EMBED.key };
   var log = function (m) { BOOT.log.push(new Date().toISOString().slice(11, 19) + ' ' + m); };
   var cmp = function (a, b) { var x = String(a).split(/[.-]/).map(Number), y = String(b).split(/[.-]/).map(Number); for (var i = 0; i < 4; i++) { var d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0 ? 1 : -1; } return 0; };
@@ -599,6 +599,30 @@ th,td{border-color:var(--line)!important}
 .ow-cat.na{opacity:.68}
 .ow-items{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size:13px}
 .ow-items li{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+/* 2.0.6: per-tab cyber theme header art */
+.vbanner{position:relative;height:104px;margin:0 0 16px;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  background:linear-gradient(120deg,color-mix(in srgb,var(--vb,#34d399) 16%,transparent),transparent 62%),linear-gradient(180deg,rgba(2,18,12,.5),rgba(2,16,11,.8))}
+.vbanner .vb-svg{position:absolute;inset:0;width:100%;height:100%;color:var(--vb,#34d399)}
+.vb-grid line{stroke:var(--vb,#34d399);stroke-width:1;opacity:.1}
+.vb-l{fill:none;stroke:var(--vb,#34d399);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.vb-n{fill:var(--vb,#34d399)}
+.vb-fill{fill:var(--vb,#34d399)}
+.vb-mesh .vb-l{opacity:.45;stroke-width:1.4}
+.vb-code{fill:var(--vb,#34d399);font-family:ui-monospace,Menlo,monospace;opacity:.85;font-weight:700}
+.vbanner .vb-tag{position:absolute;left:18px;bottom:12px;font:700 12px/1 var(--font);letter-spacing:.22em;color:var(--vb,#34d399);
+  text-shadow:0 0 14px color-mix(in srgb,var(--vb,#34d399) 60%,transparent);opacity:.92}
+.vbanner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--vb,#34d399) 10%,transparent),transparent);
+  transform:translateX(-100%);animation:vb-sheen 6s ease-in-out infinite}
+.vb-sweep{fill:var(--vb,#34d399);opacity:.22;transform-origin:0 0;animation:vb-spin 4.5s linear infinite}
+.vb-blip{animation:vb-pulse 2.4s ease-in-out infinite}
+.vb-slider circle{animation:vb-slide 5s ease-in-out infinite alternate}
+@keyframes vb-spin{to{transform:rotate(360deg)}}
+@keyframes vb-pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes vb-sheen{0%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
+@keyframes vb-slide{to{transform:translateX(18px)}}
+@media(max-width:560px){.vbanner{height:80px}.vbanner .vb-tag{font-size:11px;letter-spacing:.16em}}
+@media(prefers-reduced-motion:reduce){.vbanner::after,.vb-sweep,.vb-blip,.vb-slider circle{animation:none}}
+:root[data-theme=light] .vbanner{background:linear-gradient(120deg,color-mix(in srgb,var(--vb,#047857) 14%,transparent),transparent 62%),#eef6f1}
 </style>
 </head>
 <body>
@@ -12858,6 +12882,72 @@ if (typeof opsAfterRun === 'function') { const _ops = opsAfterRun; opsAfterRun =
   if (window.PROVEN_WEBAPP) { window.PROVEN_WEBAPP = false; try { location.hash = 'appsec';
     const wtab = document.querySelector('#v-appsec [data-xtab=xa][data-p=web]'); if (wtab) wtab.click();
     waRender(R); toast(t('wa_done')); } catch (e) {} } }; }
+
+/* ================================================================== per-tab cyber theme art (2.0.6): original inline-SVG header motifs,
+   one per view, tinted to its purpose. No external images — works offline inside the single file. */
+(() => {
+  const A = (slug, hue, inner, label) => `<div class="vbanner" data-vb="${slug}" style="--vb:${hue}" aria-hidden="true">
+    <svg class="vb-svg" viewBox="0 0 1200 132" preserveAspectRatio="xMidYMid slice"><g class="vb-grid">${Array.from({ length: 13 }, (_, i) => `<line x1="${i * 100}" y1="0" x2="${i * 100}" y2="132"/>`).join('')}${Array.from({ length: 3 }, (_, i) => `<line x1="0" y1="${i * 44 + 22}" x2="1200" y2="${i * 44 + 22}"/>`).join('')}</g>${inner}</svg>
+    <span class="vb-tag">${label}</span></div>`;
+  // reusable bits
+  const node = (x, y, r = 4) => `<circle class="vb-n" cx="${x}" cy="${y}" r="${r}"/>`;
+  const wire = d => `<path class="vb-l" d="${d}"/>`;
+  const MOTIFS = {
+    // radar sweep — live outside-in assessment
+    assess: ['#34d399', `<g transform="translate(120,66)"><circle class="vb-l" r="52"/><circle class="vb-l" r="34" opacity=".5"/><circle class="vb-l" r="16" opacity=".4"/><path class="vb-sweep" d="M0 0 L52 -20 A52 52 0 0 1 52 20 Z"/>${node(0, 0, 3)}</g>${wire('M200 66 H1180')}${[260, 420, 600, 820, 1040].map((x, i) => node(x, 66, 3 + (i % 2))).join('')}<g class="vb-blip">${node(600, 66, 6)}</g>`, 'LIVE SCAN'],
+    // heartbeat / MTTA-MTTR pulse — command dashboard
+    dash: ['#a3e635', `${wire('M20 70 H360 l24 -42 24 84 20 -62 18 34 H700 l30 -54 26 92 22 -50 H1180')}<g class="vb-blip">${node(432, 28, 5)}</g>${[120, 820, 1000].map(x => node(x, 70, 3)).join('')}`, 'COMMAND'],
+    // shield + gauge — overview posture
+    overview: ['#2dd4bf', `<g transform="translate(110,22)"><path class="vb-l" d="M0 10 L34 0 L68 10 V50 Q68 86 34 100 Q0 86 0 50 Z"/><path class="vb-fill" d="M34 34 l10 10 -20 20 -14 -14 7 -7 7 7z" opacity=".7"/></g>${wire('M230 96 a120 120 0 0 1 240 0')}${wire('M520 96 a120 120 0 0 1 240 0')}${wire('M810 96 a120 120 0 0 1 240 0')}${[350, 640, 930].map(x => node(x, 36, 4)).join('')}`, 'POSTURE'],
+    // directed attack-path graph
+    paths: ['#22d3ee', `${wire('M40 100 C180 100 180 34 320 34 S460 100 600 100 S740 34 880 34 S1020 100 1160 100')}${[40, 320, 600, 880, 1160].map((x, i) => node(x, i % 2 ? 34 : 100, 5)).join('')}<g class="vb-blip">${node(600, 100, 7)}</g>`, 'ATTACK PATHS'],
+    // node constellation — attack surface
+    surface: ['#5eead4', `<g class="vb-mesh">${[[150, 40], [300, 92], [470, 30], [620, 80], [780, 36], [940, 90], [1090, 44]].map(([x, y]) => node(x, y, 4)).join('')}${wire('M150 40 L300 92 L470 30 L620 80 L780 36 L940 90 L1090 44')}${wire('M300 92 L470 30 M620 80 L780 36')}</g>`, 'ATTACK SURFACE'],
+    // segmented building / internal hosts
+    internal: ['#34d399', `${[0, 1, 2].map(r => [0, 1, 2, 3, 4, 5].map(c => `<rect class="vb-l" x="${120 + c * 150}" y="${22 + r * 32}" width="${110}" height="22" rx="4" opacity="${0.4 + r * 0.1}"/>`).join('')).join('')}<g class="vb-blip"><rect class="vb-fill" x="570" y="54" width="110" height="22" rx="4"/></g>`, 'INTERNAL'],
+    // warning cluster — exposures
+    exposures: ['#facc15', `${[180, 360, 560, 760, 980].map((x, i) => `<g transform="translate(${x},${i % 2 ? 80 : 44})"><path class="vb-l" d="M0 -18 L18 16 H-18 Z"/><line class="vb-l" x1="0" y1="-6" x2="0" y2="6"/>${node(0, 11, 1.6)}</g>`).join('')}`, 'EXPOSURES'],
+    // neural net — AI threats
+    ai: ['#c084fc', '', 'AI THREATS'],   // built below (neural net)
+    // leaked layers / keys — dark web
+    darkweb: ['#f472b6', `${[0, 1, 2, 3].map(i => `<ellipse class="vb-l" cx="300" cy="66" rx="${60 + i * 46}" ry="${22 + i * 14}" opacity="${0.55 - i * 0.12}"/>`).join('')}${wire('M470 66 H1170')}${[560, 720, 900, 1080].map(x => `<g transform="translate(${x},66)"><circle class="vb-l" r="7"/><rect class="vb-l" x="-2" y="5" width="4" height="14"/></g>`).join('')}`, 'DARK WEB'],
+    // globe with pings — intelligence
+    intel: ['#2dd4bf', `<g transform="translate(140,66)"><circle class="vb-l" r="50"/><ellipse class="vb-l" rx="50" ry="20"/><ellipse class="vb-l" rx="20" ry="50"/><line class="vb-l" x1="-50" y1="0" x2="50" y2="0"/></g>${[[360, 40], [520, 92], [700, 36], [880, 86], [1060, 50]].map(([x, y]) => `<g class="vb-blip">${node(x, y, 4)}</g><circle class="vb-l" cx="${x}" cy="${y}" r="12" opacity=".4"/>`).join('')}`, 'INTELLIGENCE'],
+    // mask / impersonation — brand protection
+    drp: ['#f472b6', `<g transform="translate(120,66)"><path class="vb-l" d="M-54 -26 Q0 -40 54 -26 Q60 20 0 40 Q-60 20 -54 -26 Z"/>${node(-22, -4, 5)}${node(22, -4, 5)}<path class="vb-l" d="M-16 18 Q0 28 16 18"/></g>${[320, 470, 620, 780, 940, 1090].map((x, i) => `<g opacity="${0.8 - i * 0.1}"><rect class="vb-l" x="${x - 26}" y="46" width="52" height="40" rx="6"/>${node(x, 62, 3)}</g>`).join('')}`, 'BRAND PROTECTION'],
+    // knowledge graph — threat actors
+    kb: ['#a3e635', `${node(150, 66, 7)}${[[330, 34], [330, 98], [540, 20], [540, 66], [540, 112], [760, 40], [760, 92], [980, 66]].map(([x, y]) => node(x, y, 4)).join('')}${[[150, 66, 330, 34], [150, 66, 330, 98], [330, 34, 540, 20], [330, 98, 540, 112], [330, 34, 540, 66], [540, 66, 760, 40], [540, 112, 760, 92], [760, 40, 980, 66], [760, 92, 980, 66]].map(([a, b, c, d]) => wire(`M${a} ${b} L${c} ${d}`)).join('')}`, 'THREAT KNOWLEDGE'],
+    // flood arrows — DDoS
+    ddos: ['#fb923c', `${[26, 50, 74, 98].map((y, r) => `<g opacity="${0.9 - r * 0.15}">${[0, 1, 2, 3, 4, 5, 6, 7].map(c => wire(`M${60 + c * 150} ${y} h90 m-14 -6 l14 6 -14 6`)).join('')}</g>`).join('')}<g class="vb-blip"><rect class="vb-fill" x="1120" y="20" width="10" height="92" rx="4"/></g>`, 'DDoS'],
+    // crypto lattice — post-quantum
+    pqc: ['#22d3ee', `<g class="vb-mesh">${Array.from({ length: 7 }, (_, r) => Array.from({ length: 13 }, (_, c) => { const x = c * 100 + (r % 2 ? 50 : 0), y = r * 22 - 10; return node(x, y, 2.5) + (c < 12 ? wire(`M${x} ${y} L${x + 100} ${y}`) : '') + (r < 6 ? wire(`M${x} ${y} L${x + 50} ${y + 22}`) : ''); }).join('')).join('')}</g>`, 'POST-QUANTUM'],
+    // chain links — supply chain
+    supply: ['#34d399', `${[120, 290, 460, 630, 800, 970, 1140].map((x, i) => `<rect class="vb-l" x="${x - 40}" y="${i % 2 ? 58 : 36}" width="80" height="40" rx="20"/>`).join('')}${wire('M120 66 H1140')}<g class="vb-blip">${node(630, 66, 6)}</g>`, 'SUPPLY CHAIN'],
+    // code brackets + shield — app security
+    appsec: ['#a3e635', `<text class="vb-code" x="60" y="80" font-size="60">&lt;/&gt;</text>${wire('M240 40 H760 M240 66 H700 M240 92 H820')}<g transform="translate(1000,66)"><path class="vb-l" d="M0 -34 L30 -24 V18 Q30 44 0 56 Q-30 44 -30 18 V-24 Z"/><path class="vb-fill" d="M-2 -6 l8 8 -16 16 -12 -12 6 -6 6 6z" opacity=".7"/></g>`, 'APP SECURITY'],
+    // checklist / stamp — audit
+    audit: ['#34d399', `${[30, 60, 90].map(y => `${wire(`M90 ${y} h${520}`)}<path class="vb-l" d="M56 ${y} l8 8 14 -16"/>`).join('')}<g transform="translate(980,66) rotate(-12)"><circle class="vb-l" r="44"/><circle class="vb-l" r="34" opacity=".5"/><path class="vb-l" d="M-18 2 l12 12 24 -26"/></g>`, 'AUDIT'],
+    // console / controls — operations
+    ops: ['#2dd4bf', `${[36, 66, 96].map((y, i) => `${wire(`M80 ${y} H1120`)}<g class="vb-slider" style="--p:${[0.3, 0.62, 0.45][i]}"><circle class="vb-n" cx="${80 + [0.3, 0.62, 0.45][i] * 1040}" cy="${y}" r="7"/></g>`).join('')}`, 'OPERATIONS'],
+    // compliance frameworks grid
+    comp: ['#5eead4', `${[0, 1].map(r => [0, 1, 2, 3, 4, 5].map(c => `<g transform="translate(${130 + c * 160},${38 + r * 44})"><rect class="vb-l" x="-50" y="-16" width="100" height="32" rx="6"/><path class="vb-l" d="M-20 0 l8 8 16 -18"/></g>`).join('')).join('')}`, 'COMPLIANCE'],
+  };
+  // fix: AI motif used an undefined helper; rebuild its connections cleanly
+  MOTIFS.ai = ['#c084fc', (() => { const cols = [[90, [26, 66, 106]], [380, [16, 50, 84, 118]], [700, [26, 66, 106]], [1010, [50, 90]]];
+    let s = ''; for (let i = 0; i < cols.length - 1; i++) for (const y1 of cols[i][1]) for (const y2 of cols[i + 1][1]) s += wire(`M${cols[i][0]} ${y1} L${cols[i + 1][0]} ${y2}`);
+    for (const [x, ys] of cols) for (const y of ys) s += node(x, y, 4.5); return s; })(), 'AI THREATS'];
+
+  function inject() {
+    for (const [slug, [hue, inner, label]] of Object.entries(MOTIFS)) {
+      const sec = $('v-' + slug); if (!sec || sec.querySelector(':scope .vbanner, :scope > .wrap > .vbanner')) continue;
+      const wrap = sec.querySelector(':scope > .wrap') || sec.querySelector('.wrap') || sec;
+      wrap.insertAdjacentHTML('afterbegin', A(slug, hue, inner, label));
+    }
+    // Assess: put a slim radar banner above the tab row (its own layout, no .intro)
+    const ap = $('as-p-new'); if (ap && !document.querySelector('#v-assess .vbanner')) { const tabs = document.querySelector('#v-assess .as-tabs'); if (tabs) tabs.closest('.wrap').insertAdjacentHTML('afterbegin', A('assess', MOTIFS.assess[0], MOTIFS.assess[1], MOTIFS.assess[2])); }
+  }
+  inject(); setTimeout(inject, 600);
+})();
 
 });
 </script>
