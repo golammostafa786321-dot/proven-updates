@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="proven-version" content="2.0.0">
+<meta name="proven-version" content="2.0.1">
 <script>/* PROVEN Portable bootstrap: runs first, before anything else on the page.
    1. If this device already holds a newer verified build, it runs that build instead of the embedded one.
    2. It asks the update address(es) whether a newer build exists (a few seconds at most). A new build is accepted only if
@@ -11,7 +11,7 @@
    3. Then the app starts. Offline, or if anything fails verification, the last verified build (or the embedded one) runs. */
 (function () {
   'use strict';
-  var EMBED = {"version": "2.0.0", "built": "2026-12-30T05:00:37+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
+  var EMBED = {"version": "2.0.1", "built": "2026-12-30T07:24:30+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
   var BOOT = window.PROVEN_BOOT = { apply: function (x) { var b = x || BOOT.pending; if (!b) return false; try { sessionStorage.setItem('proven-boot-why', 'update applied'); } catch (e) {} run(b); return true; }, version: EMBED.version, built: EMBED.built, source: 'built-in', status: 'starting', log: [], urls: EMBED.urls, key: !!EMBED.key };
   var log = function (m) { BOOT.log.push(new Date().toISOString().slice(11, 19) + ' ' + m); };
   var cmp = function (a, b) { var x = String(a).split(/[.-]/).map(Number), y = String(b).split(/[.-]/).map(Number); for (var i = 0; i < 4; i++) { var d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0 ? 1 : -1; } return 0; };
@@ -668,7 +668,7 @@ dialog,dialog .hd{background:var(--card-solid)!important}dialog::backdrop{backgr
 
 <section class="view" id="v-guide" hidden><div class="wrap guide" dir="ltr" lang="en">
   <p class="mute" data-i18n="guide_note">This guide is in English. The PDF and the server guides are in the PROVEN package (docs folder).</p>
-  <h1>PROVEN Portable: User Guide</h1><div class="meta">PROVEN 2.0 · December 2026</div>
+  <h1>PROVEN Portable: User Guide</h1><div class="meta">PROVEN 2.0.1 · December 2026</div>
 
 <p><strong>For:</strong> anyone running an outside-in assessment: analysts, presales, presenters, auditors</p>
 <h2 id="about-proven-portable">About PROVEN Portable</h2>
