@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="copyright" content="© 2026 S. M. Naymul Alam Azad, Security Researcher. All rights reserved. Proprietary and confidential.">
 <!-- PROVEN — Copyright (c) 2026 S. M. Naymul Alam Azad, Security Researcher. All rights reserved. Proprietary; unauthorized copying or distribution prohibited. See LICENSE. -->
-<meta name="proven-version" content="2.3.8">
+<meta name="proven-version" content="2.3.9">
 <script>/* PROVEN Portable bootstrap: runs first, before anything else on the page.
    1. If this device already holds a newer verified build, it runs that build instead of the embedded one.
    2. It asks the update address(es) whether a newer build exists (a few seconds at most). A new build is accepted only if
@@ -13,7 +13,7 @@
    3. Then the app starts. Offline, or if anything fails verification, the last verified build (or the embedded one) runs. */
 (function () {
   'use strict';
-  var EMBED = {"version": "2.3.8", "built": "2026-12-31T11:53:44+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
+  var EMBED = {"version": "2.3.9", "built": "2026-12-31T12:16:21+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
   var BOOT = window.PROVEN_BOOT = { apply: function (x) { var b = x || BOOT.pending; if (!b) return false; try { sessionStorage.setItem('proven-boot-why', 'update applied'); } catch (e) {} run(b); return true; }, version: EMBED.version, built: EMBED.built, source: 'built-in', status: 'starting', log: [], urls: EMBED.urls, key: !!EMBED.key };
   var log = function (m) { BOOT.log.push(new Date().toISOString().slice(11, 19) + ' ' + m); };
   BOOT.errlog = [];
@@ -5513,7 +5513,7 @@ const ENGINE = (() => {
     for (let i = 0; i < cves.length; i += 80) {
       const r = await L.json('FIRST EPSS', `https://api.first.org/data/v1/epss?cve=${cves.slice(i, i + 80).join(',')}`, { purpose: 'exploit prediction scores', timeout: 20000 });
       epssRec = r.rec;
-      for (const d of r.data?.data || []) epss[d.cve] = { p: Number(d.epss), pct: Number(d.percentile), date: d.date, rec: r.rec, row: d };
+      for (const d of (Array.isArray(r.data?.data) ? r.data.data : [])) epss[d.cve] = { p: Number(d.epss), pct: Number(d.percentile), date: d.date, rec: r.rec, row: d };
     }
     if (cves.length) cover('FIRST EPSS', epssRec, 'exploit prediction scores', !!epssRec?.ok);
     const ordered = cves.slice().sort((a, b) => (kev[b] ? 1 : 0) - (kev[a] ? 1 : 0) || (epss[b]?.p || 0) - (epss[a]?.p || 0));
@@ -6232,7 +6232,7 @@ const ENGINE = (() => {
     const hibpTask = (async () => {
       const r = await L.json('Have I Been Pwned (breaches, CC BY 4.0)', `https://haveibeenpwned.com/api/v3/breaches?domain=${domain}`, { purpose: 'breaches of your own websites', timeout: 15000 });
       cover('Have I Been Pwned', r.rec, 'breaches of your websites', Array.isArray(r.data));
-      for (const b of r.data || []) {
+      for (const b of (Array.isArray(r.data) ? r.data : [])) {
         const classes = b.DataClasses || [];
         out.breaches.push({ name: b.Name, source: 'Have I Been Pwned', title: b.Title || b.Name, date: b.BreachDate || '', count: Number(b.PwnCount || 0), classes, verified: !!b.IsVerified,
           passwords: classes.some(c => /password/i.test(c)), ageDays: Math.floor((now - Date.parse(b.BreachDate || 0)) / 864e5),
@@ -6294,7 +6294,7 @@ const ENGINE = (() => {
     tasks.push((async () => {
       const r = await L.json('XposedOrNot (breaches by domain)', `https://api.xposedornot.com/v1/breaches?domain=${domain}`, { purpose: 'breaches of your websites (second source)', timeout: 15000 });
       cover('XposedOrNot', r.rec, 'breaches of your websites (second source)', !!r.data);
-      for (const b of r.data?.exposedBreaches || []) {
+      for (const b of (Array.isArray(r.data?.exposedBreaches) ? r.data.exposedBreaches : [])) {
         const name = b.breachID || b.name || '';
         if (out.breaches.some(x => norm(x.title) === norm(name) || norm(x.name) === norm(name))) { const x = out.breaches.find(x => norm(x.title) === norm(name) || norm(x.name) === norm(name)); x.confirmed_by = 'XposedOrNot'; x.cite2 = cite(r.rec, { breachID: name }, 'also listed by XposedOrNot'); continue; }
         const classes = Array.isArray(b.exposedData) ? b.exposedData : String(b.exposedData || '').split(/[;,]/).map(x => x.trim()).filter(Boolean);
@@ -6325,7 +6325,7 @@ const ENGINE = (() => {
       cover('AlienVault OTX', r.rec, 'threat-intel pulses', !!r.data);
       const pi = r.data?.pulse_info || {};
       out.otx.pulses = Number(pi.count || 0);
-      const pulses = pi.pulses || [];
+      const pulses = Array.isArray(pi.pulses) ? pi.pulses : [];
       out.otx.names = pulses.slice(0, 8).map(p => ({ name: p.name, created: String(p.created || '').slice(0, 10), tags: (p.tags || []).slice(0, 6) }));
       out.otx.cite = r.data ? cite(r.rec, { pulse_count: out.otx.pulses, pulses: out.otx.names.slice(0, 5) }, 'OTX general record') : null;
       const fam = {};
