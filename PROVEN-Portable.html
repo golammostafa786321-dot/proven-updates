@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="copyright" content="© 2026 S. M. Naymul Alam Azad, Security Researcher. All rights reserved. Proprietary and confidential.">
 <!-- PROVEN — Copyright (c) 2026 S. M. Naymul Alam Azad, Security Researcher. All rights reserved. Proprietary; unauthorized copying or distribution prohibited. See LICENSE. -->
-<meta name="proven-version" content="2.3.6">
+<meta name="proven-version" content="2.3.7">
 <script>/* PROVEN Portable bootstrap: runs first, before anything else on the page.
    1. If this device already holds a newer verified build, it runs that build instead of the embedded one.
    2. It asks the update address(es) whether a newer build exists (a few seconds at most). A new build is accepted only if
@@ -13,7 +13,7 @@
    3. Then the app starts. Offline, or if anything fails verification, the last verified build (or the embedded one) runs. */
 (function () {
   'use strict';
-  var EMBED = {"version": "2.3.6", "built": "2026-12-31T09:38:58+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
+  var EMBED = {"version": "2.3.7", "built": "2026-12-31T10:01:35+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
   var BOOT = window.PROVEN_BOOT = { apply: function (x) { var b = x || BOOT.pending; if (!b) return false; try { sessionStorage.setItem('proven-boot-why', 'update applied'); } catch (e) {} run(b); return true; }, version: EMBED.version, built: EMBED.built, source: 'built-in', status: 'starting', log: [], urls: EMBED.urls, key: !!EMBED.key };
   var log = function (m) { BOOT.log.push(new Date().toISOString().slice(11, 19) + ' ' + m); };
   BOOT.errlog = [];
@@ -287,8 +287,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
  background:radial-gradient(900px 500px at 12% -10%,rgba(52,211,153,.14),transparent 60%),radial-gradient(800px 500px at 95% 10%,rgba(163,230,53,.12),transparent 60%),
  radial-gradient(700px 600px at 60% 110%,rgba(16,185,129,.10),transparent 60%),
  linear-gradient(rgba(110,190,150,.06) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(110,190,150,.06) 1px,transparent 1px) 0 0/44px 44px,var(--bg)}
-:root[data-theme=light] body::before{background:radial-gradient(900px 500px at 12% -10%,rgba(4,120,87,.10),transparent 60%),radial-gradient(800px 500px at 95% 10%,rgba(101,163,13,.07),transparent 60%),
- linear-gradient(rgba(20,70,45,.05) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(20,70,45,.05) 1px,transparent 1px) 0 0/44px 44px,var(--bg)}
+:root[data-theme=light] body::before{background:
+   radial-gradient(1100px 620px at 10% -12%,rgba(5,150,105,.16),transparent 60%),
+   radial-gradient(900px 560px at 98% 4%,rgba(13,148,136,.13),transparent 58%),
+   radial-gradient(820px 680px at 55% 118%,rgba(101,163,13,.11),transparent 60%),
+   linear-gradient(rgba(5,120,87,.07) 1px,transparent 1px) 0 0/46px 46px,
+   linear-gradient(90deg,rgba(5,120,87,.07) 1px,transparent 1px) 0 0/46px 46px,
+   radial-gradient(130% 130% at 50% 0%,transparent 68%,rgba(6,78,59,.07) 100%),
+   linear-gradient(180deg,#eef8f1,#e6f2ea)!important;
+  animation:sentinel-grid 48s linear infinite}
 h1,h2,h3,.logo,.big{font-family:var(--display)!important;letter-spacing:-.01em}
 h2{font-size:clamp(24px,2.6vw,34px)}
 a{color:var(--accent)}
@@ -568,12 +575,14 @@ img,canvas,svg{max-width:100%}
 /* faint animated scan sweep across the top */
 body::after{content:"";position:fixed;inset:0 0 auto 0;height:2px;z-index:-1;pointer-events:none;
   background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.5;animation:sentinel-scan 7s ease-in-out infinite}
-:root[data-theme=light] body::after{display:none}
+:root[data-theme=light] body::after{display:block;opacity:.3;background:linear-gradient(90deg,transparent,rgba(5,150,105,.55),transparent)}
 @keyframes sentinel-scan{0%,100%{transform:translateY(0);opacity:.15}50%{transform:translateY(42vh);opacity:.5}}
 @media(prefers-reduced-motion:reduce){body::before{animation:none!important}body::after{display:none}}
 /* cards: gradient hairline, inner top highlight, real depth */
 .card,.dz-card,.rcard,.fcard{position:relative;background:linear-gradient(180deg,color-mix(in srgb,var(--card) 100%,transparent),color-mix(in srgb,var(--card-solid) 60%,transparent))!important;
   border:1px solid var(--line)!important;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 14px 40px rgba(0,0,0,.34);border-radius:var(--radius)!important}
+:root[data-theme=light] .card,:root[data-theme=light] .dz-card,:root[data-theme=light] .rcard,:root[data-theme=light] .fcard{box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 10px 30px rgba(6,78,59,.10),0 2px 8px rgba(6,78,59,.06)!important}
+:root[data-theme=light] .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(5,150,105,.07),transparent 40%);opacity:.9}
 :root[data-theme=dark] .card::after,:root:not([data-theme]) .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   background:linear-gradient(180deg,rgba(94,234,160,.08),transparent 38%);opacity:.7}
 .card>*{position:relative}
@@ -672,7 +681,7 @@ th,td{border-color:var(--line)!important}
   <div id="as-p-new"><div id="as-lastline" class="wrap"></div>
   <div class="hero"><div class="wrap">
     <div>
-      <h1 data-i18n="hero_h">See any organisation from the outside, with evidence for every finding</h1>
+      <h1 data-i18n="hero_h">See your organisation from the outside, with evidence for every finding</h1>
       <p data-i18n="hero_p">Type the organisation's domain or website. This page asks public services directly from your browser: DNS, certificate logs, what Shodan has already observed, CVE and exploit data, breach records, ransomware leak sites, phishing feeds and threat-intel pulses. Nothing is installed and no scan traffic is sent to the organisation.</p>
       <form class="af" id="af" autocomplete="off">
         <input id="target" data-i18n-aria="target_aria" aria-label="Organisation domain or URL" placeholder="example.com · https://www.example.com" spellcheck="false" autocapitalize="off">
@@ -1877,11 +1886,15 @@ th,td{border-color:var(--line)!important}
   <div id="xa-p-api" hidden><div class="card"><label class="drop" for="xa-spec-file" style="padding:14px"><b data-i18n="x_drop_api">Drop an OpenAPI 3 or Swagger 2 JSON file</b><span class="mute" data-i18n="x_api_note">No traffic is sent: the definition is read for the OWASP API Security Top 10.</span><input type="file" id="xa-spec-file" accept=".json" hidden></label>
       <label for="xa-spec" data-i18n="x_paste">or paste it</label><textarea id="xa-spec" rows="6" style="width:100%;font-family:monospace;font-size:13px"></textarea>
       <div class="row" style="margin-top:8px;flex-wrap:wrap;gap:8px"><button class="go" id="xa-review" data-i18n="x_review">Review</button><button id="xa-sample" data-i18n="x_sample_api">Load a sample definition</button></div></div><div id="xa-api" aria-live="polite"></div></div>
-  <div id="xa-p-store" hidden><div class="card"><div class="row" style="flex-wrap:wrap;gap:10px;align-items:flex-end">
-      <div style="flex:1 1 180px"><label for="xa-brand" data-i18n="x_brand">Brand or organisation name</label><input id="xa-brand" style="width:100%" data-i18n-ph="x_brand_ph" placeholder="e.g. bKash"></div>
-      <div style="flex:1 1 180px"><label for="xa-dev" data-i18n="x_dev">Official developer name in the store</label><input id="xa-dev" style="width:100%" data-i18n-ph="x_dev_ph" placeholder="e.g. bKash Limited"><span class="mute" data-i18n="x_dev_hint" style="display:block;font-size:12px;margin-top:4px">The publisher name shown on the app's store page. Leave empty to match by brand only.</span></div>
-      <div style="flex:1 1 140px"><label for="xa-cc" data-i18n="x_cc">Country</label><input id="xa-cc" value="us" maxlength="2" style="width:100%" data-i18n-ph="x_cc_ph" placeholder="us, gb, bd, jp"><span class="mute" data-i18n="x_cc_hint" style="display:block;font-size:12px;margin-top:4px">2-letter App Store code — us, gb (UK), bd, jp, in.</span></div>
-      <button class="go" id="xa-store" data-i18n="x_store_go">Search the App Store</button></div></div><div id="xa-store-o" aria-live="polite"></div></div>
+  <div id="xa-p-store" hidden><div class="card">
+    <div class="row" style="flex-wrap:wrap;gap:10px;align-items:flex-start">
+      <div style="flex:2 1 220px"><label for="xa-brand" data-i18n="x_brand">App or brand name</label><input id="xa-brand" style="width:100%" data-i18n-ph="x_brand_ph" placeholder="e.g. bKash"></div>
+      <div style="flex:1 1 150px"><label for="xa-cc" data-i18n="x_cc">Countries</label><input id="xa-cc" value="us, gb, bd, in" style="width:100%" data-i18n-ph="x_cc_ph" placeholder="us, gb, bd, in"><span class="mute" data-i18n="x_cc_hint" style="display:block;font-size:12px;margin-top:4px">2-letter App Store codes, comma-separated — gb = UK.</span></div>
+      <button class="go" id="xa-store" data-i18n="x_store_go" style="align-self:flex-start;margin-top:22px">Search app stores</button>
+    </div>
+    <div style="margin-top:10px"><label for="xa-links" data-i18n="x_links">Official app link(s) — optional</label><textarea id="xa-links" rows="2" style="width:100%" data-i18n-ph="x_links_ph" placeholder="https://apps.apple.com/app/id123…   https://play.google.com/store/apps/details?id=com.company.app   https://company.com/app"></textarea><span class="mute" data-i18n="x_links_hint" style="display:block;font-size:12px;margin-top:4px">Paste the real App Store / Play / website links, one per line. PROVEN reads the official app ID and publisher from them and flags anything that doesn't match as a possible fake.</span></div>
+    <div style="margin-top:10px"><label for="xa-dev" data-i18n="x_dev">Official publisher — optional</label><input id="xa-dev" style="width:100%" data-i18n-ph="x_dev_ph" placeholder="e.g. bKash Limited"><span class="mute" data-i18n="x_dev_hint" style="display:block;font-size:12px;margin-top:4px">Used to tell the real app from fakes when you have no official link.</span></div>
+    </div><div id="xa-store-o" aria-live="polite"></div></div>
 </div></section>
 
 <section class="view" id="v-surface" hidden><div class="wrap">
@@ -2074,7 +2087,7 @@ I18N.en = {
 _name: "English", tag: "Portable · runs in your browser", lang: "Language", mask: "Mask hosts and IPs",
 nav_assess: "Assess", nav_overview: "Overview", nav_paths: "Attack paths", nav_exposures: "Exposures", nav_ai: "AI threats", nav_darkweb: "Dark web", nav_evidence: "Evidence",
 save: "Save evidence pack", plan: "Export action plan", print: "Print report", open: "Open saved run", compare: "Compare with saved run", open_f: "Open",
-hero_h: "See any organisation from the outside, with evidence for every finding",
+hero_h: "See your organisation from the outside, with evidence for every finding",
 hero_p: "Type the organisation's domain or website. This page asks public services directly from your browser: DNS, certificate logs, what Shodan has already observed, CVE and exploit data, breach records, ransomware leak sites, phishing feeds and threat-intel pulses. Nothing is installed and no scan traffic is sent to the organisation.",
 target_aria: "Organisation domain or URL", go: "Assess",
 consent: "A representative of this organisation agreed to a passive, public-data assessment being shown here.",
@@ -2135,7 +2148,7 @@ I18N.bn = {
 _name: "বাংলা", tag: "পোর্টেবল · আপনার ব্রাউজারে চলে", lang: "ভাষা", mask: "হোস্ট ও আইপি লুকান",
 nav_assess: "মূল্যায়ন", nav_overview: "সারসংক্ষেপ", nav_paths: "আক্রমণের পথ", nav_exposures: "ঝুঁকি", nav_ai: "এআই হুমকি", nav_darkweb: "ডার্ক ওয়েব", nav_evidence: "প্রমাণ",
 save: "প্রমাণ প্যাক সংরক্ষণ", plan: "কর্মপরিকল্পনা রপ্তানি", print: "রিপোর্ট প্রিন্ট", open: "সংরক্ষিত রান খুলুন", compare: "সংরক্ষিত রানের সাথে তুলনা", open_f: "খুলুন",
-hero_h: "যেকোনো প্রতিষ্ঠানকে বাইরে থেকে দেখুন, প্রতিটি ফলাফলের প্রমাণসহ",
+hero_h: "আপনার প্রতিষ্ঠানকে বাইরে থেকে দেখুন, প্রতিটি ফলাফলের প্রমাণসহ",
 hero_p: "প্রতিষ্ঠানের ডোমেইন বা ওয়েবসাইট লিখুন। এই পেজ সরাসরি আপনার ব্রাউজার থেকে পাবলিক সেবাগুলোতে জানতে চায়: DNS, সার্টিফিকেট লগ, Shodan আগে যা দেখেছে, CVE ও এক্সপ্লয়েট তথ্য, ব্রিচ রেকর্ড, র‍্যানসমওয়্যার লিক সাইট, ফিশিং ফিড ও থ্রেট-ইন্টেল। কিছুই ইনস্টল হয় না এবং প্রতিষ্ঠানে কোনো স্ক্যান পাঠানো হয় না।",
 target_aria: "প্রতিষ্ঠানের ডোমেইন বা URL", go: "মূল্যায়ন করুন",
 consent: "এই প্রতিষ্ঠানের একজন প্রতিনিধি এখানে একটি প্যাসিভ, পাবলিক-তথ্যভিত্তিক মূল্যায়ন দেখাতে সম্মতি দিয়েছেন।",
@@ -2501,7 +2514,7 @@ I18N.fr = {
 _name: "Français", tag: "Portable · fonctionne dans votre navigateur", lang: "Langue", mask: "Masquer hôtes et IP",
 nav_assess: "Évaluer", nav_overview: "Vue d'ensemble", nav_paths: "Chemins d'attaque", nav_exposures: "Expositions", nav_ai: "Menaces IA", nav_darkweb: "Dark web", nav_evidence: "Preuves",
 save: "Enregistrer le dossier de preuves", plan: "Exporter le plan d'action", print: "Imprimer le rapport", open: "Ouvrir une analyse enregistrée", compare: "Comparer à une analyse enregistrée", open_f: "Ouvrir",
-hero_h: "Voyez n'importe quelle organisation de l'extérieur, avec une preuve pour chaque constat",
+hero_h: "Voyez votre organisation de l'extérieur, avec une preuve pour chaque constat",
 hero_p: "Saisissez le domaine ou le site web de l'organisation. Cette page interroge directement depuis votre navigateur des services publics : DNS, journaux de certificats, ce que Shodan a déjà observé, données CVE et d'exploitation, fuites de données, sites de fuite de rançongiciels, flux d'hameçonnage et renseignement sur les menaces. Rien n'est installé et aucun trafic d'analyse n'est envoyé à l'organisation.",
 target_aria: "Domaine ou URL de l'organisation", go: "Évaluer",
 consent: "Un représentant de cette organisation a accepté qu'une évaluation passive, fondée sur des données publiques, soit présentée ici.",
@@ -2562,7 +2575,7 @@ I18N.de = {
 _name: "Deutsch", tag: "Portabel · läuft im Browser", lang: "Sprache", mask: "Hosts und IPs maskieren",
 nav_assess: "Bewerten", nav_overview: "Übersicht", nav_paths: "Angriffspfade", nav_exposures: "Expositionen", nav_ai: "KI-Bedrohungen", nav_darkweb: "Darknet", nav_evidence: "Belege",
 save: "Belegpaket speichern", plan: "Maßnahmenplan exportieren", print: "Bericht drucken", open: "Gespeicherten Lauf öffnen", compare: "Mit gespeichertem Lauf vergleichen", open_f: "Öffnen",
-hero_h: "Jede Organisation von außen sehen, mit Beleg für jeden Befund",
+hero_h: "Ihre Organisation von außen sehen, mit Beleg für jeden Befund",
 hero_p: "Geben Sie die Domain oder Website der Organisation ein. Diese Seite fragt öffentliche Dienste direkt aus Ihrem Browser ab: DNS, Zertifikatsprotokolle, was Shodan bereits beobachtet hat, CVE- und Exploit-Daten, Datenlecks, Leak-Seiten von Ransomware-Gruppen, Phishing-Feeds und Threat Intelligence. Es wird nichts installiert und kein Scan-Verkehr an die Organisation gesendet.",
 target_aria: "Domain oder URL der Organisation", go: "Bewerten",
 consent: "Eine Vertretung dieser Organisation hat zugestimmt, dass hier eine passive Bewertung auf Basis öffentlicher Daten gezeigt wird.",
@@ -2868,7 +2881,7 @@ sla_P1: "dalam 72 jam", sla_P2: "dalam 14 hari", sla_P3: "dalam 30 hari", sla_P4
 const D = {};
 D.en = {
 nav_ddos: "DDoS", nav_int: "Integrations", cat_ddos: "DDoS", s_ddos: "DDoS readiness", k_ddos: "DDoS readiness grade",
-dw_k_combo: "employee addresses in combo lists", combo_title: "{n} employee addresses with passwords in combo lists (COMB)", combo_note: "Masked; passwords were removed before anything was stored.", combo_unmask: "Unmask usernames (SOC validation)", combo_hide: "Hide usernames", combo_csv: "Download CSV", combo_full_h: "{n} exposed employee addresses (passwords never stored)", combo_unmask_note: "Full corporate addresses, shown for the domain owner/SOC to validate and reset. Passwords are not stored or shown.", combo_csv_done: "CSV downloaded", gr_A: "very low exposure", gr_B: "low exposure", gr_C: "moderate exposure", gr_D: "high exposure", gr_E: "very high exposure", gr_F: "critical exposure", risk_h: "Risk", prio_P1: "Critical — fix now. An attacker can very likely reach and exploit this from the internet.", prio_P2: "High — fix soon. It is realistic for an attacker to exploit this.", prio_P3: "Medium — plan a fix. Exploitable under some conditions.", prio_P4: "Low — minor. Handle as routine maintenance.", wv_h: "Open in a full browser.", wv_b: "You're viewing this inside an app's built-in viewer, which blocks the live scan. Use the menu (⋮) to open this file in any full browser — Chrome, Firefox, Edge, Samsung Internet or Brave all work.", x_brand_ph: "e.g. bKash", x_dev_ph: "e.g. bKash Limited", x_dev_hint: "The publisher name shown on the app's store page. Leave empty to match by brand only.", x_cc_ph: "us, gb, bd, jp", x_cc_hint: "2-letter App Store code — us, gb (UK), bd, jp, in.", ag_h: "Attack graph", ag_sub: "How an external attacker could reach your network, step by step. Each arrow is that step's probability; a path's likelihood is the product of its steps.", ag_lh: "path likelihood", ag_attacker: "Internet attacker", ag_impact: "Your network & data", ag_note: "Built from passive, outside-in data — relative likelihoods to prioritise, not forecasts.", at_h: "Active threat signals (outside-in)", at_ransom: "Listed on {g} ransomware leak site", at_ransom_w: "A leak-site listing usually means the organisation is already compromised and being extorted.", at_phish: "{n} active phishing site(s) using the name", at_phish_w: "Live phishing pages indicate an in-progress campaign.", at_look: "{n} look-alike domain(s) able to send email", at_look_w: "Mail-capable look-alikes are commonly used to launch phishing now.", at_inf: "{n} employee computer(s) with infostealer infections", at_inf_w: "Infostealer logs are the main fuel for initial access; recent ones mean live, usable credentials.", at_combo: "{n} employee address(es) with passwords in combo lists", at_combo_w: "Exposed credentials enable account takeover and are actively traded.", at_otx: "{n} threat-intel pulse(s) name this domain", at_otx_w: "Recent threat-intel mentions can indicate active targeting.", at_ddos: "Denial-of-service indicators present", at_ddos_w: "Possible DDoS activity against internet-facing services.", at_lvl_crit: "CRITICAL", at_lvl_high: "ELEVATED", at_lvl_med: "WATCH", at_lvl_low: "LOW", at_lvl_none: "NONE SEEN", at_none_note: "No outside-in signs of an active attack right now.", at_scope: "Outside-in indicators only — visible from public data. Detecting an intrusion inside the network (lateral movement, C2, data theft) needs internal telemetry: PROVEN Enterprise/Server with EDR/XDR and log ingestion.", diag_h: "Troubleshooting", diag_p: "If something doesn't work, download the error log and send it for analysis. It holds browser info, scan-step status and error messages only — no passwords, emails or finding data.", diag_dl: "Download error log", dl_log_done: "Error log downloaded",
+dw_k_combo: "employee addresses in combo lists", combo_title: "{n} employee addresses with passwords in combo lists (COMB)", combo_note: "Masked; passwords were removed before anything was stored.", combo_unmask: "Unmask usernames (SOC validation)", combo_hide: "Hide usernames", combo_csv: "Download CSV", combo_full_h: "{n} exposed employee addresses (passwords never stored)", combo_unmask_note: "Full corporate addresses, shown for the domain owner/SOC to validate and reset. Passwords are not stored or shown.", combo_csv_done: "CSV downloaded", gr_A: "very low exposure", gr_B: "low exposure", gr_C: "moderate exposure", gr_D: "high exposure", gr_E: "very high exposure", gr_F: "critical exposure", risk_h: "Risk", prio_P1: "Critical — fix now. An attacker can very likely reach and exploit this from the internet.", prio_P2: "High — fix soon. It is realistic for an attacker to exploit this.", prio_P3: "Medium — plan a fix. Exploitable under some conditions.", prio_P4: "Low — minor. Handle as routine maintenance.", wv_h: "Open in a full browser.", wv_b: "You're viewing this inside an app's built-in viewer, which blocks the live scan. Use the menu (⋮) to open this file in any full browser — Chrome, Firefox, Edge, Samsung Internet or Brave all work.", x_brand_ph: "e.g. bKash", x_dev_ph: "e.g. bKash Limited", x_dev_hint: "Used to tell the real app from fakes when you have no official link.", x_links_ph: "https://apps.apple.com/app/id123…  https://play.google.com/store/apps/details?id=com.company.app", x_links_hint: "Paste the real App Store / Play / website links, one per line. PROVEN reads the official app ID and publisher from them and flags anything that doesn't match as a possible fake.", x_cc_ph: "us, gb, bd, jp", x_cc_hint: "2-letter App Store codes, comma-separated — gb = UK.", ag_h: "Attack graph", ag_sub: "How an external attacker could reach your network, step by step. Each arrow is that step's probability; a path's likelihood is the product of its steps.", ag_lh: "path likelihood", ag_attacker: "Internet attacker", ag_impact: "Your network & data", ag_note: "Built from passive, outside-in data — relative likelihoods to prioritise, not forecasts.", at_h: "Active threat signals (outside-in)", at_ransom: "Listed on {g} ransomware leak site", at_ransom_w: "A leak-site listing usually means the organisation is already compromised and being extorted.", at_phish: "{n} active phishing site(s) using the name", at_phish_w: "Live phishing pages indicate an in-progress campaign.", at_look: "{n} look-alike domain(s) able to send email", at_look_w: "Mail-capable look-alikes are commonly used to launch phishing now.", at_inf: "{n} employee computer(s) with infostealer infections", at_inf_w: "Infostealer logs are the main fuel for initial access; recent ones mean live, usable credentials.", at_combo: "{n} employee address(es) with passwords in combo lists", at_combo_w: "Exposed credentials enable account takeover and are actively traded.", at_otx: "{n} threat-intel pulse(s) name this domain", at_otx_w: "Recent threat-intel mentions can indicate active targeting.", at_ddos: "Denial-of-service indicators present", at_ddos_w: "Possible DDoS activity against internet-facing services.", at_lvl_crit: "CRITICAL", at_lvl_high: "ELEVATED", at_lvl_med: "WATCH", at_lvl_low: "LOW", at_lvl_none: "NONE SEEN", at_none_note: "No outside-in signs of an active attack right now.", at_scope: "Outside-in indicators only — visible from public data. Detecting an intrusion inside the network (lateral movement, C2, data theft) needs internal telemetry: PROVEN Enterprise/Server with EDR/XDR and log ingestion.", diag_h: "Troubleshooting", diag_p: "If something doesn't work, download the error log and send it for analysis. It holds browser info, scan-step status and error messages only — no passwords, emails or finding data.", diag_dl: "Download error log", dl_log_done: "Error log downloaded",
 rec_combo: "force password resets for these accounts, block reuse of breached passwords and turn on MFA.",
 ddos_h: "DDoS readiness", ddos_p: "What an attacker sees before a denial-of-service attack: whether the site is behind a CDN or scrubbing service, origins that bypass it, UDP services that can be abused for amplification, DNS resilience and blocklisted addresses. Live attack detection needs your flow, firewall, WAF or CDN data and runs in PROVEN Enterprise.",
 dd_check: "Check", dd_detail: "Detail", dd_passed: "checks passed", ddos_prot: "DDoS protection seen", ddos_none: "none detected",
@@ -2903,7 +2916,7 @@ cors_hint: "the receiver blocked the browser request (CORS) or is unreachable"
 };
 D.bn = {
 nav_ddos: "DDoS", nav_int: "ইন্টিগ্রেশন", cat_ddos: "DDoS", s_ddos: "DDoS প্রস্তুতি", k_ddos: "DDoS প্রস্তুতির গ্রেড",
-dw_k_combo: "কম্বো তালিকায় কর্মীর ঠিকানা", combo_title: "কম্বো তালিকায় (COMB) পাসওয়ার্ডসহ {n}টি কর্মীর ঠিকানা", combo_note: "লুকানো; কিছু সংরক্ষণের আগেই পাসওয়ার্ড সরিয়ে ফেলা হয়েছে।", combo_unmask: "Username unmask করুন (SOC validation)", combo_hide: "Username লুকান", combo_csv: "CSV download", combo_full_h: "{n}টি exposed কর্মীর ঠিকানা (password কখনো store হয়নি)", combo_unmask_note: "পুরো corporate ঠিকানা — domain owner/SOC-এর validate ও reset করার জন্য দেখানো হচ্ছে। Password store বা দেখানো হয় না।", combo_csv_done: "CSV download হয়েছে", gr_A: "খুব কম exposure", gr_B: "কম exposure", gr_C: "মাঝারি exposure", gr_D: "বেশি exposure", gr_E: "অনেক বেশি exposure", gr_F: "critical exposure", risk_h: "ঝুঁকি", prio_P1: "Critical — এখনই ঠিক করুন। attacker খুব সম্ভবত internet থেকে এটি exploit করতে পারবে।", prio_P2: "High — শীঘ্রই ঠিক করুন। attacker-এর পক্ষে exploit করা বাস্তবসম্মত।", prio_P3: "Medium — ঠিক করার পরিকল্পনা করুন। নির্দিষ্ট পরিস্থিতিতে exploitable।", prio_P4: "Low — সামান্য। রুটিন রক্ষণাবেক্ষণ হিসেবে দেখুন।", wv_h: "একটি full browser-এ খুলুন।", wv_b: "আপনি এটি একটি app-এর ভেতরের viewer-এ দেখছেন, যা live scan block করে। menu (⋮) থেকে এই file যেকোনো full browser-এ খুলুন — Chrome, Firefox, Edge, Samsung Internet বা Brave সবই চলে।", x_brand_ph: "যেমন bKash", x_dev_ph: "যেমন bKash Limited", x_dev_hint: "app-এর store page-এ দেখানো publisher-এর নাম। শুধু brand দিয়ে মেলাতে চাইলে খালি রাখুন।", x_cc_ph: "us, gb, bd, jp", x_cc_hint: "2-অক্ষরের App Store code — us, gb (UK), bd, jp, in।", ag_h: "Attack graph", ag_sub: "বাইরের attacker ধাপে ধাপে কীভাবে আপনার network-এ পৌঁছাতে পারে। প্রতিটি তীর ঐ step-এর probability; path-এর likelihood = সব step-এর গুণফল।", ag_lh: "path likelihood", ag_attacker: "Internet attacker", ag_impact: "আপনার network ও data", ag_note: "Passive, outside-in data থেকে তৈরি — অগ্রাধিকার ঠিক করার জন্য relative likelihood, ভবিষ্যদ্বাণী নয়।", at_h: "Active threat signals (outside-in)", at_ransom: "{g} ransomware leak site-এ তালিকাভুক্ত", at_ransom_w: "Leak-site-এ থাকা সাধারণত মানে প্রতিষ্ঠান ইতিমধ্যে compromised ও extortion-এর শিকার।", at_phish: "নাম ব্যবহার করে {n}টি active phishing site", at_phish_w: "Live phishing page মানে চলমান একটি campaign।", at_look: "email পাঠাতে সক্ষম {n}টি look-alike domain", at_look_w: "Mail-সক্ষম look-alike এখনই phishing চালাতে ব্যবহার হয়।", at_inf: "{n}টি employee computer-এ infostealer infection", at_inf_w: "Infostealer log হলো initial access-এর প্রধান জ্বালানি; সাম্প্রতিক হলে live, ব্যবহারযোগ্য credential।", at_combo: "combo list-এ password সহ {n}টি employee ঠিকানা", at_combo_w: "ফাঁস হওয়া credential দিয়ে account takeover হয় এবং এগুলো সক্রিয়ভাবে বিক্রি হয়।", at_otx: "{n}টি threat-intel pulse এই domain-কে নাম ধরে উল্লেখ করেছে", at_otx_w: "সাম্প্রতিক threat-intel উল্লেখ active targeting নির্দেশ করতে পারে।", at_ddos: "Denial-of-service indicator রয়েছে", at_ddos_w: "internet-facing service-এর বিরুদ্ধে সম্ভাব্য DDoS কার্যকলাপ।", at_lvl_crit: "CRITICAL", at_lvl_high: "ELEVATED", at_lvl_med: "WATCH", at_lvl_low: "LOW", at_lvl_none: "কিছু দেখা যায়নি", at_none_note: "এই মুহূর্তে active attack-এর কোনো outside-in চিহ্ন নেই।", at_scope: "শুধু outside-in indicator — public data থেকে দৃশ্যমান। network-এর ভেতরের intrusion (lateral movement, C2, data theft) ধরতে internal telemetry লাগে: PROVEN Enterprise/Server + EDR/XDR ও log ingestion।", diag_h: "Troubleshooting", diag_p: "কিছু কাজ না করলে error log download করে বিশ্লেষণের জন্য পাঠান। এতে শুধু browser তথ্য, scan-step status ও error message থাকে — কোনো password, email বা finding data নয়।", diag_dl: "Error log download", dl_log_done: "Error log download হয়েছে",
+dw_k_combo: "কম্বো তালিকায় কর্মীর ঠিকানা", combo_title: "কম্বো তালিকায় (COMB) পাসওয়ার্ডসহ {n}টি কর্মীর ঠিকানা", combo_note: "লুকানো; কিছু সংরক্ষণের আগেই পাসওয়ার্ড সরিয়ে ফেলা হয়েছে।", combo_unmask: "Username unmask করুন (SOC validation)", combo_hide: "Username লুকান", combo_csv: "CSV download", combo_full_h: "{n}টি exposed কর্মীর ঠিকানা (password কখনো store হয়নি)", combo_unmask_note: "পুরো corporate ঠিকানা — domain owner/SOC-এর validate ও reset করার জন্য দেখানো হচ্ছে। Password store বা দেখানো হয় না।", combo_csv_done: "CSV download হয়েছে", gr_A: "খুব কম exposure", gr_B: "কম exposure", gr_C: "মাঝারি exposure", gr_D: "বেশি exposure", gr_E: "অনেক বেশি exposure", gr_F: "critical exposure", risk_h: "ঝুঁকি", prio_P1: "Critical — এখনই ঠিক করুন। attacker খুব সম্ভবত internet থেকে এটি exploit করতে পারবে।", prio_P2: "High — শীঘ্রই ঠিক করুন। attacker-এর পক্ষে exploit করা বাস্তবসম্মত।", prio_P3: "Medium — ঠিক করার পরিকল্পনা করুন। নির্দিষ্ট পরিস্থিতিতে exploitable।", prio_P4: "Low — সামান্য। রুটিন রক্ষণাবেক্ষণ হিসেবে দেখুন।", wv_h: "একটি full browser-এ খুলুন।", wv_b: "আপনি এটি একটি app-এর ভেতরের viewer-এ দেখছেন, যা live scan block করে। menu (⋮) থেকে এই file যেকোনো full browser-এ খুলুন — Chrome, Firefox, Edge, Samsung Internet বা Brave সবই চলে।", x_brand_ph: "যেমন bKash", x_dev_ph: "যেমন bKash Limited", x_dev_hint: "official link না থাকলে আসল app-কে নকল থেকে আলাদা করতে ব্যবহার হয়।", x_links_ph: "https://apps.apple.com/app/id123…  https://play.google.com/store/apps/details?id=com.company.app", x_links_hint: "আসল App Store / Play / website link এক লাইনে একটা paste করুন। PROVEN এগুলো থেকে official app ID ও publisher পড়ে নেয়, আর না মিললে সম্ভাব্য নকল হিসেবে ফ্ল্যাগ করে।", x_cc_ph: "us, gb, bd, jp", x_cc_hint: "2-অক্ষরের App Store code, কমা দিয়ে — gb = UK।", ag_h: "Attack graph", ag_sub: "বাইরের attacker ধাপে ধাপে কীভাবে আপনার network-এ পৌঁছাতে পারে। প্রতিটি তীর ঐ step-এর probability; path-এর likelihood = সব step-এর গুণফল।", ag_lh: "path likelihood", ag_attacker: "Internet attacker", ag_impact: "আপনার network ও data", ag_note: "Passive, outside-in data থেকে তৈরি — অগ্রাধিকার ঠিক করার জন্য relative likelihood, ভবিষ্যদ্বাণী নয়।", at_h: "Active threat signals (outside-in)", at_ransom: "{g} ransomware leak site-এ তালিকাভুক্ত", at_ransom_w: "Leak-site-এ থাকা সাধারণত মানে প্রতিষ্ঠান ইতিমধ্যে compromised ও extortion-এর শিকার।", at_phish: "নাম ব্যবহার করে {n}টি active phishing site", at_phish_w: "Live phishing page মানে চলমান একটি campaign।", at_look: "email পাঠাতে সক্ষম {n}টি look-alike domain", at_look_w: "Mail-সক্ষম look-alike এখনই phishing চালাতে ব্যবহার হয়।", at_inf: "{n}টি employee computer-এ infostealer infection", at_inf_w: "Infostealer log হলো initial access-এর প্রধান জ্বালানি; সাম্প্রতিক হলে live, ব্যবহারযোগ্য credential।", at_combo: "combo list-এ password সহ {n}টি employee ঠিকানা", at_combo_w: "ফাঁস হওয়া credential দিয়ে account takeover হয় এবং এগুলো সক্রিয়ভাবে বিক্রি হয়।", at_otx: "{n}টি threat-intel pulse এই domain-কে নাম ধরে উল্লেখ করেছে", at_otx_w: "সাম্প্রতিক threat-intel উল্লেখ active targeting নির্দেশ করতে পারে।", at_ddos: "Denial-of-service indicator রয়েছে", at_ddos_w: "internet-facing service-এর বিরুদ্ধে সম্ভাব্য DDoS কার্যকলাপ।", at_lvl_crit: "CRITICAL", at_lvl_high: "ELEVATED", at_lvl_med: "WATCH", at_lvl_low: "LOW", at_lvl_none: "কিছু দেখা যায়নি", at_none_note: "এই মুহূর্তে active attack-এর কোনো outside-in চিহ্ন নেই।", at_scope: "শুধু outside-in indicator — public data থেকে দৃশ্যমান। network-এর ভেতরের intrusion (lateral movement, C2, data theft) ধরতে internal telemetry লাগে: PROVEN Enterprise/Server + EDR/XDR ও log ingestion।", diag_h: "Troubleshooting", diag_p: "কিছু কাজ না করলে error log download করে বিশ্লেষণের জন্য পাঠান। এতে শুধু browser তথ্য, scan-step status ও error message থাকে — কোনো password, email বা finding data নয়।", diag_dl: "Error log download", dl_log_done: "Error log download হয়েছে",
 rec_combo: "এই অ্যাকাউন্টগুলোর পাসওয়ার্ড রিসেট বাধ্যতামূলক করুন, ফাঁস হওয়া পাসওয়ার্ড পুনর্ব্যবহার বন্ধ করুন এবং MFA চালু করুন।",
 ddos_h: "DDoS প্রস্তুতি", ddos_p: "ডিনায়াল-অব-সার্ভিস আক্রমণের আগে আক্রমণকারী যা দেখে: সাইট CDN বা স্ক্রাবিং সেবার পেছনে আছে কি না, সেটি এড়িয়ে যাওয়া অরিজিন, অ্যামপ্লিফিকেশনে অপব্যবহারযোগ্য UDP সেবা, DNS সহনশীলতা এবং ব্লকলিস্টে থাকা ঠিকানা। সরাসরি আক্রমণ শনাক্তকরণের জন্য আপনার ফ্লো, ফায়ারওয়াল, WAF বা CDN ডেটা লাগে এবং তা PROVEN সার্ভারে চলে।",
 dd_check: "পরীক্ষা", dd_detail: "বিস্তারিত", dd_passed: "পরীক্ষায় পাস", ddos_prot: "দেখা DDoS সুরক্ষা", ddos_none: "শনাক্ত হয়নি",
@@ -3567,7 +3580,7 @@ const G = {
 "x_t_social": "Social and deepfakes",
 "x_t_media": "Check an image or video",
 "x_t_plat": "Platforms",
-"x_brand": "Brand or organisation name",
+"x_brand": "App or brand name",
 "x_vips": "Executives to protect (comma separated)",
 "x_search": "Search public posts",
 "x_social_note": "Searches Mastodon, Hacker News and Bluesky (public APIs) for the name, then flags possible deepfakes and scams. Each request is listed with its SHA-256 below the results.",
@@ -3598,9 +3611,9 @@ const G = {
 "x_paste": "or paste it",
 "x_review": "Review",
 "x_sample_api": "Load a sample definition",
-"x_dev": "Official developer name in the store",
-"x_cc": "Country",
-"x_store_go": "Search the App Store",
+"x_dev": "Official publisher — optional",
+"x_cc": "Countries",
+"x_store_go": "Search app stores", "x_links": "Official app link(s) — optional", "x_country": "Country", "x_gt": "Official app identity (from your links)", "x_manual_h": "Check these stores manually", "x_manual_p": "A browser cannot search these stores automatically (no public API / CORS). Open each and compare against the official identity above. Automated multi-store search is available in PROVEN Enterprise.",
 "x_k_plat": "free and open-source platforms",
 "x_k_browser": "usable from this browser",
 "x_k_deep": "possible deepfakes",
@@ -3689,7 +3702,7 @@ const G = {
 "x_t_social": "সোশ্যাল ও ডিপফেক",
 "x_t_media": "ছবি বা ভিডিও যাচাই",
 "x_t_plat": "প্ল্যাটফর্ম",
-"x_brand": "ব্র্যান্ড বা প্রতিষ্ঠানের নাম",
+"x_brand": "App বা brand-এর নাম",
 "x_vips": "যে নির্বাহীদের সুরক্ষা দরকার (কমা দিয়ে আলাদা)",
 "x_search": "পাবলিক পোস্ট খুঁজুন",
 "x_social_note": "Mastodon, Hacker News ও Bluesky-তে (পাবলিক API) নামটি খোঁজে, তারপর সম্ভাব্য ডিপফেক ও প্রতারণা চিহ্নিত করে। প্রতিটি অনুরোধ তার SHA-256 সহ ফলাফলের নিচে তালিকাভুক্ত থাকে।",
@@ -3720,9 +3733,9 @@ const G = {
 "x_paste": "অথবা এখানে পেস্ট করুন",
 "x_review": "পর্যালোচনা",
 "x_sample_api": "নমুনা সংজ্ঞা লোড করুন",
-"x_dev": "স্টোরে অফিসিয়াল ডেভেলপারের নাম",
-"x_cc": "দেশ",
-"x_store_go": "App Store-এ খুঁজুন",
+"x_dev": "Official publisher — optional",
+"x_cc": "Countries (দেশ)",
+"x_store_go": "App store-গুলোতে খুঁজুন", "x_links": "Official app link(s) — optional", "x_country": "দেশ", "x_gt": "Official app identity (আপনার link থেকে)", "x_manual_h": "এই store-গুলো manually দেখুন", "x_manual_p": "browser এই store-গুলো auto search করতে পারে না (public API/CORS নেই)। প্রতিটা খুলে উপরের official identity-র সাথে মিলিয়ে দেখুন। সব store-এ auto search PROVEN Enterprise-এ আছে।",
 "x_k_plat": "বিনামূল্যের ও ওপেন-সোর্স প্ল্যাটফর্ম",
 "x_k_browser": "এই ব্রাউজার থেকে ব্যবহারযোগ্য",
 "x_k_deep": "সম্ভাব্য ডিপফেক",
@@ -11765,13 +11778,46 @@ $('xa-review').addEventListener('click', () => {
   renderX();
 });
 $('xa-store').addEventListener('click', async () => {
-  const brand = $('xa-brand').value.trim(); if (brand.length < 3) { toast(t('x_need_brand')); return; }
+  const brand = $('xa-brand').value.trim(); if (brand.length < 2) { toast(t('x_need_brand')); return; }
+  const n = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''), b = n(brand);
+  const ccs = $('xa-cc').value.split(/[^a-z]+/i).map(s => s.trim().toLowerCase()).filter(s => /^[a-z]{2}$/.test(s));
+  const countries = ccs.length ? [...new Set(ccs)].slice(0, 8) : ['us'];
   const from = XL.items.length; xBusy('xa-store-o', t('x_searching'));
-  const r = await ledgerJson('Apple App Store (iTunes Search API)', `https://itunes.apple.com/search?entity=software&limit=50&country=${encodeURIComponent($('xa-cc').value.trim() || 'us')}&term=${encodeURIComponent(brand)}`);
-  const n = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''), b = n(brand), off = n($('xa-dev').value);
-  const apps = (r.data?.results || []).filter(a => n(a.trackName).includes(b) || n(a.artistName).includes(b)).map(a => ({ name: a.trackName, developer: a.artistName, bundle: a.bundleId, updated: String(a.currentVersionReleaseDate || '').slice(0, 10), url: a.trackViewUrl, suspicious: !!off && !n(a.artistName).includes(off) }));
-  XR.store = { apps, suspicious: apps.filter(a => a.suspicious).length };
-  $('xa-store-o').innerHTML = (r.data ? (apps.length ? `<div class="card"><div class="scroll"><table><thead><tr><th>App</th><th>${esc(t('x_dev'))}</th><th></th></tr></thead><tbody>${apps.map(a => `<tr><td><a href="${esc(a.url)}" target="_blank" rel="noopener">${bdi(esc(a.name))}</a><div class="mute mono" style="font-size:11px">${esc(a.bundle)} · ${esc(a.updated)}</div></td><td>${bdi(esc(a.developer))}</td><td>${a.suspicious ? `<span class="sev high">${esc(t('x_check'))}</span>` : off ? `<span class="tag on">${esc(t('x_official'))}</span>` : ''}</td></tr>`).join('')}</tbody></table></div></div>` : `<div class="empty">${esc(t('x_no_apps'))}</div>`) : `<div class="empty">${esc(t('x_unreach'))}</div>`) + xEvidence(from);
+  // Parse official link(s) into ground truth (authoritative identifiers)
+  const gt = { appleIds: [], playPkgs: [], domains: [] };
+  ($('xa-links').value || '').split(/\s+/).map(s => s.trim()).filter(Boolean).forEach(u => {
+    let m;
+    if ((m = u.match(/apps\.apple\.com\/[^\s]*?\/id(\d+)/i))) gt.appleIds.push(m[1]);
+    else if ((m = u.match(/play\.google\.com\/store\/apps\/details\?[^\s]*\bid=([\w.]+)/i))) gt.playPkgs.push(m[1]);
+    else { try { gt.domains.push(new URL(/^https?:/i.test(u) ? u : 'https://' + u).host.replace(/^www\./, '')); } catch (e) {} }
+  });
+  const offBundles = new Set(); let offDev = n($('xa-dev').value);
+  for (const id of gt.appleIds.slice(0, 5)) {
+    const lr = await ledgerJson('Apple App Store (iTunes Lookup)', `https://itunes.apple.com/lookup?id=${encodeURIComponent(id)}`);
+    const a = (lr.data && lr.data.results || [])[0]; if (a) { if (a.bundleId) offBundles.add(a.bundleId); if (!offDev && a.artistName) offDev = n(a.artistName); }
+  }
+  // Apple App Store search across countries
+  const seen = new Set(); const apps = []; let reached = false;
+  for (const cc of countries) {
+    const r = await ledgerJson(`Apple App Store (iTunes Search, ${cc.toUpperCase()})`, `https://itunes.apple.com/search?entity=software&limit=50&country=${encodeURIComponent(cc)}&term=${encodeURIComponent(brand)}`);
+    if (r.data) reached = true;
+    for (const a of (r.data && r.data.results || [])) {
+      if (!(n(a.trackName).includes(b) || n(a.artistName).includes(b))) continue;
+      const key = a.bundleId || a.trackId; if (seen.has(key)) continue; seen.add(key);
+      const official = (offBundles.size > 0 && a.bundleId && offBundles.has(a.bundleId)) || (!!offDev && n(a.artistName).includes(offDev));
+      const suspicious = (offBundles.size > 0 || offDev) ? !official : false;
+      apps.push({ country: cc, name: a.trackName, developer: a.artistName, bundle: a.bundleId, updated: String(a.currentVersionReleaseDate || '').slice(0, 10), url: a.trackViewUrl, official, suspicious });
+    }
+  }
+  apps.sort((x, y) => (y.suspicious - x.suspicious) || String(x.name).localeCompare(String(y.name)));
+  XR.store = { apps, suspicious: apps.filter(a => a.suspicious).length, groundTruth: { bundles: [...offBundles], playPkgs: gt.playPkgs, domains: gt.domains } };
+  const gtParts = [...offBundles].map(x => 'iOS ' + esc(x)).concat(gt.playPkgs.map(x => 'Android ' + esc(x))).concat(gt.domains.map(x => esc(x)));
+  const gtNote = (gtParts.length || offDev) ? `<div class="banner" style="margin-bottom:10px;font-size:13px"><b>${esc(t('x_gt'))}:</b> ${gtParts.join(' · ') || esc($('xa-dev').value)}</div>` : '';
+  const appleCard = reached ? (apps.length ? `<div class="card"><div class="scroll"><table><thead><tr><th>App (Apple App Store)</th><th>${esc(t('x_dev'))}</th><th>${esc(t('x_country'))}</th><th></th></tr></thead><tbody>${apps.map(a => `<tr><td><a href="${esc(a.url)}" target="_blank" rel="noopener">${bdi(esc(a.name))}</a><div class="mute mono" style="font-size:11px">${esc(a.bundle || '')} · ${esc(a.updated)}</div></td><td>${bdi(esc(a.developer))}</td><td class="mono">${esc(a.country.toUpperCase())}</td><td>${a.suspicious ? `<span class="sev high">${esc(t('x_check'))}</span>` : a.official ? `<span class="tag on">${esc(t('x_official'))}</span>` : ''}</td></tr>`).join('')}</tbody></table></div></div>` : `<div class="empty">${esc(t('x_no_apps'))}</div>`) : `<div class="empty">${esc(t('x_unreach'))}</div>`;
+  const q = encodeURIComponent(brand);
+  const manual = [['Google Play', `https://play.google.com/store/search?q=${q}&c=apps`], ['F-Droid', `https://search.f-droid.org/?q=${q}`], ['Galaxy Store', `https://galaxystore.samsung.com/search/${q}`], ['APKPure', `https://apkpure.com/search?q=${q}`], ['Aptoide', `https://en.aptoide.com/search?query=${q}`]];
+  const manualCard = `<div class="card" style="margin-top:10px"><b>${esc(t('x_manual_h'))}</b><div class="mute" style="font-size:13px;margin:4px 0 8px">${esc(t('x_manual_p'))}</div><div class="row" style="flex-wrap:wrap;gap:8px">${manual.map(m => `<a class="tag" href="${esc(m[1])}" target="_blank" rel="noopener">${esc(m[0])} \u2197</a>`).join('')}</div></div>`;
+  $('xa-store-o').innerHTML = gtNote + appleCard + manualCard + xEvidence(from);
   renderX();
 });
 xTabs();
