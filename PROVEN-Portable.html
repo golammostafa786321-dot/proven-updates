@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="copyright" content="© 2026 S. M. Naymul Alam Azad, Security Researcher. All rights reserved. Proprietary and confidential.">
 <!-- PROVEN — Copyright (c) 2026 S. M. Naymul Alam Azad, Security Researcher. All rights reserved. Proprietary; unauthorized copying or distribution prohibited. See LICENSE. -->
-<meta name="proven-version" content="2.3.3">
+<meta name="proven-version" content="2.3.4">
 <script>/* PROVEN Portable bootstrap: runs first, before anything else on the page.
    1. If this device already holds a newer verified build, it runs that build instead of the embedded one.
    2. It asks the update address(es) whether a newer build exists (a few seconds at most). A new build is accepted only if
@@ -13,7 +13,7 @@
    3. Then the app starts. Offline, or if anything fails verification, the last verified build (or the embedded one) runs. */
 (function () {
   'use strict';
-  var EMBED = {"version": "2.3.3", "built": "2026-12-30T15:06:52+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
+  var EMBED = {"version": "2.3.4", "built": "2026-12-31T04:08:07+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
   var BOOT = window.PROVEN_BOOT = { apply: function (x) { var b = x || BOOT.pending; if (!b) return false; try { sessionStorage.setItem('proven-boot-why', 'update applied'); } catch (e) {} run(b); return true; }, version: EMBED.version, built: EMBED.built, source: 'built-in', status: 'starting', log: [], urls: EMBED.urls, key: !!EMBED.key };
   var log = function (m) { BOOT.log.push(new Date().toISOString().slice(11, 19) + ' ' + m); };
   var cmp = function (a, b) { var x = String(a).split(/[.-]/).map(Number), y = String(b).split(/[.-]/).map(Number); for (var i = 0; i < 4; i++) { var d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0 ? 1 : -1; } return 0; };
@@ -2848,7 +2848,7 @@ sla_P1: "dalam 72 jam", sla_P2: "dalam 14 hari", sla_P3: "dalam 30 hari", sla_P4
 const D = {};
 D.en = {
 nav_ddos: "DDoS", nav_int: "Integrations", cat_ddos: "DDoS", s_ddos: "DDoS readiness", k_ddos: "DDoS readiness grade",
-dw_k_combo: "employee addresses in combo lists", combo_title: "{n} employee addresses with passwords in combo lists (COMB)", combo_note: "Masked; passwords were removed before anything was stored.",
+dw_k_combo: "employee addresses in combo lists", combo_title: "{n} employee addresses with passwords in combo lists (COMB)", combo_note: "Masked; passwords were removed before anything was stored.", combo_unmask: "Unmask usernames (SOC validation)", combo_hide: "Hide usernames", combo_csv: "Download CSV", combo_full_h: "{n} exposed employee addresses (passwords never stored)", combo_unmask_note: "Full corporate addresses, shown for the domain owner/SOC to validate and reset. Passwords are not stored or shown.", combo_csv_done: "CSV downloaded",
 rec_combo: "force password resets for these accounts, block reuse of breached passwords and turn on MFA.",
 ddos_h: "DDoS readiness", ddos_p: "What an attacker sees before a denial-of-service attack: whether the site is behind a CDN or scrubbing service, origins that bypass it, UDP services that can be abused for amplification, DNS resilience and blocklisted addresses. Live attack detection needs your flow, firewall, WAF or CDN data and runs in PROVEN Enterprise.",
 dd_check: "Check", dd_detail: "Detail", dd_passed: "checks passed", ddos_prot: "DDoS protection seen", ddos_none: "none detected",
@@ -2883,7 +2883,7 @@ cors_hint: "the receiver blocked the browser request (CORS) or is unreachable"
 };
 D.bn = {
 nav_ddos: "DDoS", nav_int: "ইন্টিগ্রেশন", cat_ddos: "DDoS", s_ddos: "DDoS প্রস্তুতি", k_ddos: "DDoS প্রস্তুতির গ্রেড",
-dw_k_combo: "কম্বো তালিকায় কর্মীর ঠিকানা", combo_title: "কম্বো তালিকায় (COMB) পাসওয়ার্ডসহ {n}টি কর্মীর ঠিকানা", combo_note: "লুকানো; কিছু সংরক্ষণের আগেই পাসওয়ার্ড সরিয়ে ফেলা হয়েছে।",
+dw_k_combo: "কম্বো তালিকায় কর্মীর ঠিকানা", combo_title: "কম্বো তালিকায় (COMB) পাসওয়ার্ডসহ {n}টি কর্মীর ঠিকানা", combo_note: "লুকানো; কিছু সংরক্ষণের আগেই পাসওয়ার্ড সরিয়ে ফেলা হয়েছে।", combo_unmask: "Username unmask করুন (SOC validation)", combo_hide: "Username লুকান", combo_csv: "CSV download", combo_full_h: "{n}টি exposed কর্মীর ঠিকানা (password কখনো store হয়নি)", combo_unmask_note: "পুরো corporate ঠিকানা — domain owner/SOC-এর validate ও reset করার জন্য দেখানো হচ্ছে। Password store বা দেখানো হয় না।", combo_csv_done: "CSV download হয়েছে",
 rec_combo: "এই অ্যাকাউন্টগুলোর পাসওয়ার্ড রিসেট বাধ্যতামূলক করুন, ফাঁস হওয়া পাসওয়ার্ড পুনর্ব্যবহার বন্ধ করুন এবং MFA চালু করুন।",
 ddos_h: "DDoS প্রস্তুতি", ddos_p: "ডিনায়াল-অব-সার্ভিস আক্রমণের আগে আক্রমণকারী যা দেখে: সাইট CDN বা স্ক্রাবিং সেবার পেছনে আছে কি না, সেটি এড়িয়ে যাওয়া অরিজিন, অ্যামপ্লিফিকেশনে অপব্যবহারযোগ্য UDP সেবা, DNS সহনশীলতা এবং ব্লকলিস্টে থাকা ঠিকানা। সরাসরি আক্রমণ শনাক্তকরণের জন্য আপনার ফ্লো, ফায়ারওয়াল, WAF বা CDN ডেটা লাগে এবং তা PROVEN সার্ভারে চলে।",
 dd_check: "পরীক্ষা", dd_detail: "বিস্তারিত", dd_passed: "পরীক্ষায় পাস", ddos_prot: "দেখা DDoS সুরক্ষা", ddos_none: "শনাক্ত হয়নি",
@@ -2918,7 +2918,7 @@ cors_hint: "গ্রাহক ব্রাউজারের অনুরোধ
 };
 D.hi = {
 nav_ddos: "DDoS", nav_int: "इंटीग्रेशन", cat_ddos: "DDoS", s_ddos: "DDoS तैयारी", k_ddos: "DDoS तैयारी ग्रेड",
-dw_k_combo: "कॉम्बो सूचियों में कर्मचारी पते", combo_title: "कॉम्बो सूचियों (COMB) में पासवर्ड सहित {n} कर्मचारी पते", combo_note: "छिपाए गए; कुछ भी सहेजने से पहले पासवर्ड हटा दिए गए।",
+dw_k_combo: "कॉम्बो सूचियों में कर्मचारी पते", combo_title: "कॉम्बो सूचियों (COMB) में पासवर्ड सहित {n} कर्मचारी पते", combo_note: "छिपाए गए; कुछ भी सहेजने से पहले पासवर्ड हटा दिए गए।", combo_unmask: "Username अनमास्क करें (SOC validation)", combo_hide: "Username छिपाएँ", combo_csv: "CSV download", combo_full_h: "{n} उजागर कर्मचारी पते (password कभी store नहीं हुआ)", combo_unmask_note: "पूरे corporate पते — domain owner/SOC के validate और reset के लिए दिखाए गए। Password store या प्रदर्शित नहीं होते।", combo_csv_done: "CSV download हुआ",
 rec_combo: "इन खातों के पासवर्ड रीसेट अनिवार्य करें, लीक हुए पासवर्ड का दोबारा उपयोग रोकें और MFA चालू करें।",
 ddos_h: "DDoS तैयारी", ddos_p: "डिनायल-ऑफ-सर्विस हमले से पहले हमलावर क्या देखता है: साइट CDN या स्क्रबिंग सेवा के पीछे है या नहीं, उसे बायपास करने वाले ओरिजिन, एम्प्लिफिकेशन में दुरुपयोग होने वाली UDP सेवाएँ, DNS लचीलापन और ब्लॉकलिस्ट वाले पते। लाइव हमले की पहचान के लिए आपका फ़्लो, फ़ायरवॉल, WAF या CDN डेटा चाहिए और यह PROVEN सर्वर में चलती है।",
 dd_check: "जाँच", dd_detail: "विवरण", dd_passed: "जाँच पास", ddos_prot: "दिखी DDoS सुरक्षा", ddos_none: "नहीं मिली",
@@ -2953,7 +2953,7 @@ cors_hint: "रिसीवर ने ब्राउज़र अनुरो�
 };
 D.ur = {
 nav_ddos: "DDoS", nav_int: "انٹیگریشن", cat_ddos: "DDoS", s_ddos: "DDoS تیاری", k_ddos: "DDoS تیاری کا گریڈ",
-dw_k_combo: "کومبو فہرستوں میں ملازمین کے پتے", combo_title: "کومبو فہرستوں (COMB) میں پاس ورڈ کے ساتھ {n} ملازمین کے پتے", combo_note: "چھپائے گئے؛ کچھ محفوظ کرنے سے پہلے پاس ورڈ ہٹا دیے گئے۔",
+dw_k_combo: "کومبو فہرستوں میں ملازمین کے پتے", combo_title: "کومبو فہرستوں (COMB) میں پاس ورڈ کے ساتھ {n} ملازمین کے پتے", combo_note: "چھپائے گئے؛ کچھ محفوظ کرنے سے پہلے پاس ورڈ ہٹا دیے گئے۔", combo_unmask: "Username غیر ماسک کریں (SOC validation)", combo_hide: "Username چھپائیں", combo_csv: "CSV download", combo_full_h: "{n} بے نقاب ملازم پتے (password کبھی store نہیں ہوا)", combo_unmask_note: "مکمل corporate پتے — domain owner/SOC کے validate اور reset کے لیے دکھائے گئے۔ Password store یا ظاہر نہیں ہوتے۔", combo_csv_done: "CSV download ہو گیا",
 rec_combo: "ان اکاؤنٹس کے پاس ورڈ ری سیٹ لازمی کریں، لیک شدہ پاس ورڈ کا دوبارہ استعمال روکیں اور MFA آن کریں۔",
 ddos_h: "DDoS تیاری", ddos_p: "ڈینائل آف سروس حملے سے پہلے حملہ آور کیا دیکھتا ہے: سائٹ CDN یا اسکربنگ سروس کے پیچھے ہے یا نہیں، اسے بائی پاس کرنے والے اوریجن، ایمپلیفیکیشن میں غلط استعمال ہونے والی UDP خدمات، DNS کی مضبوطی اور بلاک لسٹ والے پتے۔ براہِ راست حملے کی شناخت کے لیے آپ کا فلو، فائر وال، WAF یا CDN ڈیٹا درکار ہے اور یہ PROVEN سرور میں چلتی ہے۔",
 dd_check: "جانچ", dd_detail: "تفصیل", dd_passed: "جانچیں پاس", ddos_prot: "نظر آنے والا DDoS تحفظ", ddos_none: "نہیں ملا",
@@ -6276,7 +6276,9 @@ const ENGINE = (() => {
         const lines = (r.data.lines || []).map(String);
         const ids = [...new Set(lines.map(l => l.split(':')[0].toLowerCase()).filter(i => i.endsWith('@' + domain)))];
         const mask = i => i[0] + '***@' + domain;
-        out.combo = { total: Number(r.data.count || 0), matched: ids.length, capped: Number(r.data.count) >= 10000, sample: ids.slice(0, 5).map(mask),
+        // Full usernames kept for owner/SOC validation (unmask on demand, CSV export).
+        // Passwords are never stored — only the address appeared with a password in the combo list.
+        out.combo = { total: Number(r.data.count || 0), matched: ids.length, capped: Number(r.data.count) >= 10000, sample: ids.slice(0, 5).map(mask), addresses: ids,
           cite: cite(r.rec, { count: r.data.count, matched_addresses: ids.length, sample: ids.slice(0, 5).map(mask) }, 'COMB search result (passwords removed)') };
       }
     })());
@@ -11298,7 +11300,9 @@ function renderDW() {
   if (d.ransomware_source && !d.ransomware.length) C.push(card('ok', esc(t('rl_none')), `<div class="mute" style="font-size:14px">${esc(t('rl_searched', { n: nf(d.ransomware_source.entries), s: d.ransomware_source.name }))}</div>`, [{ e: d.ransomware_source.e }]));
   for (const v of d.suppliers) C.push(card('high', esc(t('sup_title', { s: v.supplier, g: v.group })), `<div class="mute" style="font-size:14px">${bdi(esc(v.victim))} · ${esc(v.date)}</div>`, [v.cite], t('rec_sup')));
   for (const b of d.breaches) C.push(card(b.passwords ? 'high' : 'medium', esc(t('breach_title', { t: b.title, d: b.date })), `<div class="mute" style="font-size:14px">${esc(t('accounts', { n: nf(b.count) }))} · ${bdi(esc(b.classes.slice(0, 6).join(', ')))}${b.verified ? ' · ' + esc(t('verified')) : ''} · ${bdi(esc(b.source + (b.confirmed_by ? ' + ' + b.confirmed_by : '')))}</div>`, [b.cite, b.cite2], t('rec_breach')));
-  if (d.combo) C.push(card(d.combo.matched ? 'high' : 'ok', esc(t('combo_title', { n: nf(d.combo.matched) })), `<div class="mute" style="font-size:14px">${d.combo.sample.map(x => M(x)).join(', ')}${d.combo.sample.length ? ' · ' : ''}${esc(t('combo_note'))}</div>`, [d.combo.cite], d.combo.matched ? t('rec_combo') : ''));
+  if (d.combo) { const cb = d.combo; const comboBody = `<div class="mute" style="font-size:14px">${cb.sample.map(x => M(x)).join(', ')}${cb.sample.length ? ' · ' : ''}${esc(t('combo_note'))}</div>`
+    + (cb.matched && (cb.addresses || []).length ? `<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button type="button" data-combo="unmask" class="sm">${esc(t('combo_unmask'))}</button><button type="button" data-combo="csv" class="sm">${esc(t('combo_csv'))}</button></div><div id="combo-full" hidden style="margin-top:8px"></div>` : '');
+    C.push(card(cb.matched ? 'high' : 'ok', esc(t('combo_title', { n: nf(cb.matched) })), comboBody, [cb.cite], cb.matched ? t('rec_combo') : '')); }
   if (d.lookalikes.length || d.lookalike_checked) C.push(card(d.lookalikes.length ? 'high' : 'ok', esc(t('look_title', { n: d.lookalikes.length, c: d.lookalike_checked || 0 })),
     d.lookalikes.length ? `<ul class="dr mono" style="font-size:13px">${d.lookalikes.slice(0, 12).map(x => `<li>${esc(x.domain)}${x.mail ? ' \u2709' : ''} ${chips([x.cite, x.cite2])}</li>`).join('')}</ul><div class="mute" style="font-size:13px">\u2709 ${esc(t('look_mail'))}</div>` : '', [], d.lookalikes.length ? t('rec_look') : ''));
   if (d.phishing.length) C.push(card('critical', esc(t('phish_title', { n: d.phishing.length })), `<ul class="dr mono" style="font-size:13px">${d.phishing.slice(0, 12).map(x => `<li>${esc(x.domain)} ${chips([x.cite])}</li>`).join('')}</ul>`, [], t('rec_phish')));
@@ -11344,6 +11348,24 @@ document.addEventListener('click', e => {
   const c = e.target.closest('.evc[data-ev]'); if (c) { showEvidence(c.dataset.ev, c.dataset.x, c.dataset.n); return; }
   const o = e.target.closest('[data-open]'); if (o) { SEL = o.dataset.open; location.hash = 'exposures'; renderList(); renderDetail(); return; }
   const it = e.target.closest('.item[data-f]'); if (it) { SEL = it.dataset.f; if (location.hash !== '#exposures') location.hash = 'exposures'; renderList(); renderDetail(); }
+});
+// Combo-list (COMB) username unmask for SOC validation + CSV export. Passwords are never stored.
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-combo]'); if (!b) return;
+  const cb = RUN && RUN.darkweb && RUN.darkweb.combo; const list = (cb && cb.addresses) || []; if (!list.length) return;
+  if (b.dataset.combo === 'unmask') {
+    const box = $('combo-full'); if (!box) return;
+    if (box.hidden) {
+      box.innerHTML = `<div style="font-size:13px"><b>${esc(t('combo_full_h', { n: nf(list.length) }))}</b><ul class="dr mono" style="max-height:220px;overflow:auto">${list.map(a => `<li>${esc(a)}</li>`).join('')}</ul><div class="mute">${esc(t('combo_unmask_note'))}</div></div>`;
+      box.hidden = false; b.textContent = t('combo_hide');
+    } else { box.hidden = true; b.textContent = t('combo_unmask'); }
+  } else if (b.dataset.combo === 'csv') {
+    const when = (RUN.finished_at || RUN.started_at || '').slice(0, 10);
+    const rows = [['email', 'domain', 'source', 'seen', 'note']].concat(list.map(a => [a, RUN.target, 'ProxyNova COMB', when, 'Appeared with a password in a public combo list (COMB); password not stored']));
+    const csv = '\uFEFF' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+    download(`proven-combo-${RUN.target}-${when}.csv`, csv, 'text/csv;charset=utf-8');
+    toast(t('combo_csv_done'));
+  }
 });
 $('dlg-x').addEventListener('click', () => $('dlg').close());
 
