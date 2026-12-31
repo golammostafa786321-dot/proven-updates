@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="copyright" content="© 2026 S. M. Naymul Alam Azad, Security Researcher. All rights reserved. Proprietary and confidential.">
 <!-- PROVEN — Copyright (c) 2026 S. M. Naymul Alam Azad, Security Researcher. All rights reserved. Proprietary; unauthorized copying or distribution prohibited. See LICENSE. -->
-<meta name="proven-version" content="2.3.4">
+<meta name="proven-version" content="2.3.5">
 <script>/* PROVEN Portable bootstrap: runs first, before anything else on the page.
    1. If this device already holds a newer verified build, it runs that build instead of the embedded one.
    2. It asks the update address(es) whether a newer build exists (a few seconds at most). A new build is accepted only if
@@ -13,7 +13,7 @@
    3. Then the app starts. Offline, or if anything fails verification, the last verified build (or the embedded one) runs. */
 (function () {
   'use strict';
-  var EMBED = {"version": "2.3.4", "built": "2026-12-31T04:08:07+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
+  var EMBED = {"version": "2.3.5", "built": "2026-12-31T05:35:54+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
   var BOOT = window.PROVEN_BOOT = { apply: function (x) { var b = x || BOOT.pending; if (!b) return false; try { sessionStorage.setItem('proven-boot-why', 'update applied'); } catch (e) {} run(b); return true; }, version: EMBED.version, built: EMBED.built, source: 'built-in', status: 'starting', log: [], urls: EMBED.urls, key: !!EMBED.key };
   var log = function (m) { BOOT.log.push(new Date().toISOString().slice(11, 19) + ' ' + m); };
   var cmp = function (a, b) { var x = String(a).split(/[.-]/).map(Number), y = String(b).split(/[.-]/).map(Number); for (var i = 0; i < 4; i++) { var d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0 ? 1 : -1; } return 0; };
@@ -138,13 +138,14 @@ button:hover{background:var(--mist)}button:disabled{opacity:.55;cursor:not-allow
 input,select{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .wrap{max-width:1200px;margin:0 auto;padding-inline:clamp(14px,3vw,28px)}
-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;padding-block:10px}
 .logo{font-weight:800;letter-spacing:.06em;font-size:20px;font-family:system-ui,sans-serif}.logo span{color:var(--green)}
 .tag{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--mute);white-space:nowrap}
 nav{display:flex;gap:2px;flex-wrap:wrap;margin-inline-start:auto}
 nav a{text-decoration:none;padding:8px 10px;border-radius:8px;color:var(--mute);font-weight:600;font-size:15px}
 nav a[aria-current=page]{color:var(--ink);background:var(--mist)}
+@media(max-width:900px){nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-inline-start:0;width:100%;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap;flex:0 0 auto}}
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;width:100%;justify-content:flex-end}
 .tools button,.tools select{min-height:36px;font-size:14px;padding:0 12px}
 .switch{display:inline-flex;gap:8px;align-items:center;font-size:14px}.switch input{min-height:auto;width:18px;height:18px;accent-color:var(--green)}
@@ -202,9 +203,10 @@ section.view{padding-bottom:48px}
 .item[aria-selected=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .item .sc{font-size:26px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
 .item .t{font-weight:650;overflow-wrap:anywhere}.item .s{color:var(--mute);font-size:14px;overflow-wrap:anywhere}
-#detail{position:sticky;top:120px}
-@media(max-width:900px){#detail{position:static}}
+#detail{position:sticky;top:120px;max-height:calc(100vh - 140px);overflow:auto}
+@media(max-width:900px){#detail{position:static;max-height:none;overflow:visible}}
 .brk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
+@media(max-width:560px){.brk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .brk div{padding:10px;border-inline-end:1px solid var(--line)}.brk b{display:block;font-variant-numeric:tabular-nums}.brk span{font-size:12px;color:var(--mute)}
 .dr{margin:6px 0;padding-inline-start:20px}.dr li{margin:3px 0}
 .evb{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;background:var(--mist);font-size:14px}
@@ -230,6 +232,14 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 td.u{max-width:420px;overflow-wrap:anywhere}
 .okc{color:var(--ok);font-weight:700}.badc{color:var(--bad);font-weight:700}
 .banner{border:1px solid var(--line);background:var(--mist);border-radius:12px;padding:10px 14px;font-size:15px;margin-top:14px}
+.agnode{display:inline-flex;flex-direction:column;gap:1px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card);font-size:12.5px;font-weight:600;max-width:240px;line-height:1.25}
+.agnode small{font-weight:600;color:var(--mute);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px}
+.agnode.agatk,.agnode.agimp{background:var(--mist);font-weight:700}
+.aglane{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
+.aglane:first-of-type{border-top:0}
+.agarr{color:var(--mute);font-weight:800;display:inline-flex;align-items:center;gap:4px;font-size:15px}
+.agp{font-size:11px;font-weight:800;padding:1px 6px;border-radius:6px;font-variant-numeric:tabular-nums}
+.aghead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;width:100%;margin-bottom:4px}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);width:min(820px,94vw);max-height:88vh;padding:0}
 dialog::backdrop{background:rgba(0,0,0,.45)}
@@ -646,6 +656,7 @@ th,td{border-color:var(--line)!important}
 </div></header>
 
 <main>
+<div class="wrap"><div id="wv-banner" class="banner" hidden style="border-color:var(--p2);display:flex;gap:10px;align-items:flex-start;justify-content:space-between"><span><b data-i18n="wv_h">Open in a full browser.</b> <span data-i18n="wv_b">You're viewing this inside an app's built-in viewer, which blocks the live scan. Use the menu (⋮) to open this file in any full browser — Chrome, Firefox, Edge, Samsung Internet or Brave all work.</span></span><button type="button" id="wv-x" aria-label="Dismiss" style="min-height:28px;padding:0 10px;flex:0 0 auto">✕</button></div></div>
 <section class="view" id="v-assess">
   <div class="wrap"><div class="tabsx as-tabs" role="tablist" aria-label="Assessment">
     <button role="tab" aria-selected="true" data-xtab="as" data-p="new" data-i18n="as_t_new">New assessment</button>
@@ -682,6 +693,7 @@ th,td{border-color:var(--line)!important}
 
 <section class="view" id="v-overview" hidden><div class="wrap">
   <div class="intro"><h2 id="ov-h" data-i18n="nav_overview">Overview</h2><p id="ov-p" data-i18n="ov_empty">Run an assessment to see results here.</p></div>
+  <div id="ov-threat"></div>
   <div id="ov-ai"></div>
   <div id="ov-drift"></div>
   <div id="ov-posture"></div>
@@ -700,6 +712,7 @@ th,td{border-color:var(--line)!important}
 
 <section class="view" id="v-paths" hidden><div class="wrap">
   <div class="intro"><h2 data-i18n="nav_paths">Attack paths</h2><p data-i18n="paths_p">How an attacker, increasingly helped by AI tooling, could chain these findings. Paths are ordered by relative likelihood × impact from passive data; use them to decide what to fix first, not as forecasts.</p></div>
+  <div id="paths-graph"></div>
   <div id="paths"></div>
 </div></section>
 
@@ -1859,9 +1872,9 @@ th,td{border-color:var(--line)!important}
       <label for="xa-spec" data-i18n="x_paste">or paste it</label><textarea id="xa-spec" rows="6" style="width:100%;font-family:monospace;font-size:13px"></textarea>
       <div class="row" style="margin-top:8px;flex-wrap:wrap;gap:8px"><button class="go" id="xa-review" data-i18n="x_review">Review</button><button id="xa-sample" data-i18n="x_sample_api">Load a sample definition</button></div></div><div id="xa-api" aria-live="polite"></div></div>
   <div id="xa-p-store" hidden><div class="card"><div class="row" style="flex-wrap:wrap;gap:10px;align-items:flex-end">
-      <div style="flex:1 1 180px"><label for="xa-brand" data-i18n="x_brand">Brand or organisation name</label><input id="xa-brand" style="width:100%"></div>
-      <div style="flex:1 1 180px"><label for="xa-dev" data-i18n="x_dev">Official developer name in the store</label><input id="xa-dev" style="width:100%"></div>
-      <div style="flex:0 1 90px"><label for="xa-cc" data-i18n="x_cc">Country</label><input id="xa-cc" value="us" maxlength="2" style="width:100%"></div>
+      <div style="flex:1 1 180px"><label for="xa-brand" data-i18n="x_brand">Brand or organisation name</label><input id="xa-brand" style="width:100%" data-i18n-ph="x_brand_ph" placeholder="e.g. bKash"></div>
+      <div style="flex:1 1 180px"><label for="xa-dev" data-i18n="x_dev">Official developer name in the store</label><input id="xa-dev" style="width:100%" data-i18n-ph="x_dev_ph" placeholder="e.g. bKash Limited"><span class="mute" data-i18n="x_dev_hint" style="display:block;font-size:12px;margin-top:4px">The publisher name shown on the app's store page. Leave empty to match by brand only.</span></div>
+      <div style="flex:1 1 140px"><label for="xa-cc" data-i18n="x_cc">Country</label><input id="xa-cc" value="us" maxlength="2" style="width:100%" data-i18n-ph="x_cc_ph" placeholder="us, gb, bd, jp"><span class="mute" data-i18n="x_cc_hint" style="display:block;font-size:12px;margin-top:4px">2-letter App Store code — us, gb (UK), bd, jp, in.</span></div>
       <button class="go" id="xa-store" data-i18n="x_store_go">Search the App Store</button></div></div><div id="xa-store-o" aria-live="polite"></div></div>
 </div></section>
 
@@ -2848,7 +2861,7 @@ sla_P1: "dalam 72 jam", sla_P2: "dalam 14 hari", sla_P3: "dalam 30 hari", sla_P4
 const D = {};
 D.en = {
 nav_ddos: "DDoS", nav_int: "Integrations", cat_ddos: "DDoS", s_ddos: "DDoS readiness", k_ddos: "DDoS readiness grade",
-dw_k_combo: "employee addresses in combo lists", combo_title: "{n} employee addresses with passwords in combo lists (COMB)", combo_note: "Masked; passwords were removed before anything was stored.", combo_unmask: "Unmask usernames (SOC validation)", combo_hide: "Hide usernames", combo_csv: "Download CSV", combo_full_h: "{n} exposed employee addresses (passwords never stored)", combo_unmask_note: "Full corporate addresses, shown for the domain owner/SOC to validate and reset. Passwords are not stored or shown.", combo_csv_done: "CSV downloaded",
+dw_k_combo: "employee addresses in combo lists", combo_title: "{n} employee addresses with passwords in combo lists (COMB)", combo_note: "Masked; passwords were removed before anything was stored.", combo_unmask: "Unmask usernames (SOC validation)", combo_hide: "Hide usernames", combo_csv: "Download CSV", combo_full_h: "{n} exposed employee addresses (passwords never stored)", combo_unmask_note: "Full corporate addresses, shown for the domain owner/SOC to validate and reset. Passwords are not stored or shown.", combo_csv_done: "CSV downloaded", gr_A: "very low exposure", gr_B: "low exposure", gr_C: "moderate exposure", gr_D: "high exposure", gr_E: "very high exposure", gr_F: "critical exposure", risk_h: "Risk", prio_P1: "Critical — fix now. An attacker can very likely reach and exploit this from the internet.", prio_P2: "High — fix soon. It is realistic for an attacker to exploit this.", prio_P3: "Medium — plan a fix. Exploitable under some conditions.", prio_P4: "Low — minor. Handle as routine maintenance.", wv_h: "Open in a full browser.", wv_b: "You're viewing this inside an app's built-in viewer, which blocks the live scan. Use the menu (⋮) to open this file in any full browser — Chrome, Firefox, Edge, Samsung Internet or Brave all work.", x_brand_ph: "e.g. bKash", x_dev_ph: "e.g. bKash Limited", x_dev_hint: "The publisher name shown on the app's store page. Leave empty to match by brand only.", x_cc_ph: "us, gb, bd, jp", x_cc_hint: "2-letter App Store code — us, gb (UK), bd, jp, in.", ag_h: "Attack graph", ag_sub: "How an external attacker could reach your network, step by step. Each arrow is that step's probability; a path's likelihood is the product of its steps.", ag_lh: "path likelihood", ag_attacker: "Internet attacker", ag_impact: "Your network & data", ag_note: "Built from passive, outside-in data — relative likelihoods to prioritise, not forecasts.", at_h: "Active threat signals (outside-in)", at_ransom: "Listed on {g} ransomware leak site", at_ransom_w: "A leak-site listing usually means the organisation is already compromised and being extorted.", at_phish: "{n} active phishing site(s) using the name", at_phish_w: "Live phishing pages indicate an in-progress campaign.", at_look: "{n} look-alike domain(s) able to send email", at_look_w: "Mail-capable look-alikes are commonly used to launch phishing now.", at_inf: "{n} employee computer(s) with infostealer infections", at_inf_w: "Infostealer logs are the main fuel for initial access; recent ones mean live, usable credentials.", at_combo: "{n} employee address(es) with passwords in combo lists", at_combo_w: "Exposed credentials enable account takeover and are actively traded.", at_otx: "{n} threat-intel pulse(s) name this domain", at_otx_w: "Recent threat-intel mentions can indicate active targeting.", at_ddos: "Denial-of-service indicators present", at_ddos_w: "Possible DDoS activity against internet-facing services.", at_lvl_crit: "CRITICAL", at_lvl_high: "ELEVATED", at_lvl_med: "WATCH", at_lvl_low: "LOW", at_lvl_none: "NONE SEEN", at_none_note: "No outside-in signs of an active attack right now.", at_scope: "Outside-in indicators only — visible from public data. Detecting an intrusion inside the network (lateral movement, C2, data theft) needs internal telemetry: PROVEN Enterprise/Server with EDR/XDR and log ingestion.",
 rec_combo: "force password resets for these accounts, block reuse of breached passwords and turn on MFA.",
 ddos_h: "DDoS readiness", ddos_p: "What an attacker sees before a denial-of-service attack: whether the site is behind a CDN or scrubbing service, origins that bypass it, UDP services that can be abused for amplification, DNS resilience and blocklisted addresses. Live attack detection needs your flow, firewall, WAF or CDN data and runs in PROVEN Enterprise.",
 dd_check: "Check", dd_detail: "Detail", dd_passed: "checks passed", ddos_prot: "DDoS protection seen", ddos_none: "none detected",
@@ -2883,7 +2896,7 @@ cors_hint: "the receiver blocked the browser request (CORS) or is unreachable"
 };
 D.bn = {
 nav_ddos: "DDoS", nav_int: "ইন্টিগ্রেশন", cat_ddos: "DDoS", s_ddos: "DDoS প্রস্তুতি", k_ddos: "DDoS প্রস্তুতির গ্রেড",
-dw_k_combo: "কম্বো তালিকায় কর্মীর ঠিকানা", combo_title: "কম্বো তালিকায় (COMB) পাসওয়ার্ডসহ {n}টি কর্মীর ঠিকানা", combo_note: "লুকানো; কিছু সংরক্ষণের আগেই পাসওয়ার্ড সরিয়ে ফেলা হয়েছে।", combo_unmask: "Username unmask করুন (SOC validation)", combo_hide: "Username লুকান", combo_csv: "CSV download", combo_full_h: "{n}টি exposed কর্মীর ঠিকানা (password কখনো store হয়নি)", combo_unmask_note: "পুরো corporate ঠিকানা — domain owner/SOC-এর validate ও reset করার জন্য দেখানো হচ্ছে। Password store বা দেখানো হয় না।", combo_csv_done: "CSV download হয়েছে",
+dw_k_combo: "কম্বো তালিকায় কর্মীর ঠিকানা", combo_title: "কম্বো তালিকায় (COMB) পাসওয়ার্ডসহ {n}টি কর্মীর ঠিকানা", combo_note: "লুকানো; কিছু সংরক্ষণের আগেই পাসওয়ার্ড সরিয়ে ফেলা হয়েছে।", combo_unmask: "Username unmask করুন (SOC validation)", combo_hide: "Username লুকান", combo_csv: "CSV download", combo_full_h: "{n}টি exposed কর্মীর ঠিকানা (password কখনো store হয়নি)", combo_unmask_note: "পুরো corporate ঠিকানা — domain owner/SOC-এর validate ও reset করার জন্য দেখানো হচ্ছে। Password store বা দেখানো হয় না।", combo_csv_done: "CSV download হয়েছে", gr_A: "খুব কম exposure", gr_B: "কম exposure", gr_C: "মাঝারি exposure", gr_D: "বেশি exposure", gr_E: "অনেক বেশি exposure", gr_F: "critical exposure", risk_h: "ঝুঁকি", prio_P1: "Critical — এখনই ঠিক করুন। attacker খুব সম্ভবত internet থেকে এটি exploit করতে পারবে।", prio_P2: "High — শীঘ্রই ঠিক করুন। attacker-এর পক্ষে exploit করা বাস্তবসম্মত।", prio_P3: "Medium — ঠিক করার পরিকল্পনা করুন। নির্দিষ্ট পরিস্থিতিতে exploitable।", prio_P4: "Low — সামান্য। রুটিন রক্ষণাবেক্ষণ হিসেবে দেখুন।", wv_h: "একটি full browser-এ খুলুন।", wv_b: "আপনি এটি একটি app-এর ভেতরের viewer-এ দেখছেন, যা live scan block করে। menu (⋮) থেকে এই file যেকোনো full browser-এ খুলুন — Chrome, Firefox, Edge, Samsung Internet বা Brave সবই চলে।", x_brand_ph: "যেমন bKash", x_dev_ph: "যেমন bKash Limited", x_dev_hint: "app-এর store page-এ দেখানো publisher-এর নাম। শুধু brand দিয়ে মেলাতে চাইলে খালি রাখুন।", x_cc_ph: "us, gb, bd, jp", x_cc_hint: "2-অক্ষরের App Store code — us, gb (UK), bd, jp, in।", ag_h: "Attack graph", ag_sub: "বাইরের attacker ধাপে ধাপে কীভাবে আপনার network-এ পৌঁছাতে পারে। প্রতিটি তীর ঐ step-এর probability; path-এর likelihood = সব step-এর গুণফল।", ag_lh: "path likelihood", ag_attacker: "Internet attacker", ag_impact: "আপনার network ও data", ag_note: "Passive, outside-in data থেকে তৈরি — অগ্রাধিকার ঠিক করার জন্য relative likelihood, ভবিষ্যদ্বাণী নয়।", at_h: "Active threat signals (outside-in)", at_ransom: "{g} ransomware leak site-এ তালিকাভুক্ত", at_ransom_w: "Leak-site-এ থাকা সাধারণত মানে প্রতিষ্ঠান ইতিমধ্যে compromised ও extortion-এর শিকার।", at_phish: "নাম ব্যবহার করে {n}টি active phishing site", at_phish_w: "Live phishing page মানে চলমান একটি campaign।", at_look: "email পাঠাতে সক্ষম {n}টি look-alike domain", at_look_w: "Mail-সক্ষম look-alike এখনই phishing চালাতে ব্যবহার হয়।", at_inf: "{n}টি employee computer-এ infostealer infection", at_inf_w: "Infostealer log হলো initial access-এর প্রধান জ্বালানি; সাম্প্রতিক হলে live, ব্যবহারযোগ্য credential।", at_combo: "combo list-এ password সহ {n}টি employee ঠিকানা", at_combo_w: "ফাঁস হওয়া credential দিয়ে account takeover হয় এবং এগুলো সক্রিয়ভাবে বিক্রি হয়।", at_otx: "{n}টি threat-intel pulse এই domain-কে নাম ধরে উল্লেখ করেছে", at_otx_w: "সাম্প্রতিক threat-intel উল্লেখ active targeting নির্দেশ করতে পারে।", at_ddos: "Denial-of-service indicator রয়েছে", at_ddos_w: "internet-facing service-এর বিরুদ্ধে সম্ভাব্য DDoS কার্যকলাপ।", at_lvl_crit: "CRITICAL", at_lvl_high: "ELEVATED", at_lvl_med: "WATCH", at_lvl_low: "LOW", at_lvl_none: "কিছু দেখা যায়নি", at_none_note: "এই মুহূর্তে active attack-এর কোনো outside-in চিহ্ন নেই।", at_scope: "শুধু outside-in indicator — public data থেকে দৃশ্যমান। network-এর ভেতরের intrusion (lateral movement, C2, data theft) ধরতে internal telemetry লাগে: PROVEN Enterprise/Server + EDR/XDR ও log ingestion।",
 rec_combo: "এই অ্যাকাউন্টগুলোর পাসওয়ার্ড রিসেট বাধ্যতামূলক করুন, ফাঁস হওয়া পাসওয়ার্ড পুনর্ব্যবহার বন্ধ করুন এবং MFA চালু করুন।",
 ddos_h: "DDoS প্রস্তুতি", ddos_p: "ডিনায়াল-অব-সার্ভিস আক্রমণের আগে আক্রমণকারী যা দেখে: সাইট CDN বা স্ক্রাবিং সেবার পেছনে আছে কি না, সেটি এড়িয়ে যাওয়া অরিজিন, অ্যামপ্লিফিকেশনে অপব্যবহারযোগ্য UDP সেবা, DNS সহনশীলতা এবং ব্লকলিস্টে থাকা ঠিকানা। সরাসরি আক্রমণ শনাক্তকরণের জন্য আপনার ফ্লো, ফায়ারওয়াল, WAF বা CDN ডেটা লাগে এবং তা PROVEN সার্ভারে চলে।",
 dd_check: "পরীক্ষা", dd_detail: "বিস্তারিত", dd_passed: "পরীক্ষায় পাস", ddos_prot: "দেখা DDoS সুরক্ষা", ddos_none: "শনাক্ত হয়নি",
@@ -5396,7 +5409,7 @@ const ENGINE = (() => {
     const dnsTypes = [['A', domain], ['AAAA', domain], ['MX', domain], ['NS', domain], ['TXT', domain], ['TXT', '_dmarc.' + domain], ['CAA', domain]];
     const dnsRes = await pool(dnsTypes, 4, ([t, n]) => doh(L, n, t, `${t} records for ${n}`));
     const dns = {}; dnsTypes.forEach(([t, n], i) => { dns[n === domain ? t : 'DMARC'] = dnsRes[i]; });
-    if (!dnsRes.some(x => x.ok)) { step('dns', 'failed', 'No public DNS-over-HTTPS resolver could be reached from this browser'); throw Object.assign(new Error('Could not reach any public DNS-over-HTTPS resolver (Google, Cloudflare, AdGuard). This is almost always a VPN or ad-blocker blocking DNS-over-HTTPS, or the file opened in an in-app viewer instead of a real browser. Turn off any VPN or ad-blocker, open this file in Chrome, and check the internet connection — then try again.'), { ledger: L }); }
+    if (!dnsRes.some(x => x.ok)) { step('dns', 'failed', 'No public DNS-over-HTTPS resolver could be reached from this browser'); throw Object.assign(new Error('Could not reach any public DNS-over-HTTPS resolver (Google, Cloudflare, AdGuard). This is almost always a VPN or ad-blocker blocking DNS-over-HTTPS, or the file opened in an in-app viewer instead of a real browser. Turn off any VPN or ad-blocker, open this file in any full browser (Chrome, Firefox, Edge, Samsung Internet or Brave), and check the internet connection — then try again.'), { ledger: L }); }
     if (!(dns.A.ans.length || dns.AAAA.ans.length || dns.MX.ans.length || dns.NS.ans.length)) { step('dns', 'failed', `No public DNS records for ${domain}`); throw Object.assign(new Error(`No public DNS records found for ${domain}.`), { ledger: L }); }
     cover('DNS-over-HTTPS', dns.A.rec, 'DNS records', true);
     step('dns', 'done', `${dns.A.ans.length} IPv4, ${dns.MX.ans.length} mail servers, ${dns.NS.ans.length} name servers`);
@@ -11134,6 +11147,7 @@ function applyLang(l) {
   if (location.protocol === 'file:') $('netnote').textContent = t('netnote') + ' ' + t('netnote_file');
   store.set('proven-lang', LANG);
   renderSteps(); if (RUN) renderAll(); else { renderList(); renderDetail(); }
+  try { showWvBanner(); } catch (e) {}
   if (typeof renderX === 'function') { renderX(); $('xi-plat').innerHTML = APPSEC.viewPlatforms(XD.platforms, LX); $('yk-out').innerHTML = ''; renderY(); }
 }
 $('lang').innerHTML = Object.entries(I18N).map(([k, v]) => `<option value="${k}">${esc(v._name)}</option>`).join('');
@@ -11206,7 +11220,7 @@ function renderSummary() {
 
 /* ------------------------------------------------------------------ views */
 function renderAll() {
-  const steps = [['summary', renderSummary], ['overview', renderOverview], ['paths', renderPaths], ['list', renderList], ['detail', renderDetail], ['ai', renderAI], ['dw', renderDW], ['ddos', renderDDoS], ['pqc', renderPQC], ['int', renderInt], ['comp', renderComp], ['evidence', renderEvidence], ['x', renderX], ['posture', renderPosture], ['y', renderY], ['aianalyst', () => window.renderAIAnalyst && window.renderAIAnalyst()]];
+  const steps = [['summary', renderSummary], ['overview', renderOverview], ['threat', renderThreat], ['paths', renderPaths], ['pathsgraph', renderPathsGraph], ['list', renderList], ['detail', renderDetail], ['ai', renderAI], ['dw', renderDW], ['ddos', renderDDoS], ['pqc', renderPQC], ['int', renderInt], ['comp', renderComp], ['evidence', renderEvidence], ['x', renderX], ['posture', renderPosture], ['y', renderY], ['aianalyst', () => window.renderAIAnalyst && window.renderAIAnalyst()]];
   for (const [name, fn] of steps) { try { fn(); } catch (e) { try { console.error('[PROVEN] render ' + name + ' failed:', e); } catch (_) { } } }
 }
 function findingTitle(id) { const f = RUN.findings.find(x => x.id === id); return f ? f.title : id; }
@@ -11215,7 +11229,7 @@ function renderOverview() {
   const s = RUN.summary, F = RUN.findings, pr = s.by_priority || {}, ix = RUN.index, P = RUN.paths;
   $('ov-h').textContent = t('ov_title', { t: RUN.target });
   $('ov-p').textContent = t('ov_sub', { s: s.subdomains, h: s.hosts, i: s.ips });
-  $('ov-grade').innerHTML = ix ? `<h3>${esc(t('index_h'))}</h3><div class="grade"><div class="g ${esc(ix.grade)}" aria-label="${esc(t('grade'))} ${esc(ix.grade)}">${esc(ix.grade)}</div>
+  $('ov-grade').innerHTML = ix ? `<h3>${esc(t('index_h'))}</h3><div class="grade"><div class="g ${esc(ix.grade)}" style="cursor:help" title="${esc(t('grade') + ' ' + ix.grade + ' — ' + t('gr_' + ix.grade))}" aria-label="${esc(t('grade') + ' ' + ix.grade + ' — ' + t('gr_' + ix.grade))}">${esc(ix.grade)}</div>
       <div><b style="font-size:28px">${ix.value}</b><span class="mute"> / 100</span><div class="mute" style="font-size:13px">${esc(t('index_formula'))}</div></div></div>
       <ul class="dr" style="font-size:14px;margin-top:10px">${ix.top.map(x => `<li>${M(x.title)} <span class="mute">(${x.contribution})</span> <button class="evc" data-open="${esc(x.finding)}">${esc(t('open_f'))}</button></li>`).join('')}</ul>` : '';
   $('ov-choke').innerHTML = P?.choke?.length ? `<ol class="dr">${P.choke.map(c => `<li><button class="evc" data-open="${esc(c.finding)}">${esc(t('open_f'))}</button> ${M(c.title)} <span class="mute">· ${esc(t('breaks', { n: c.paths, p: Math.round(100 * c.share) }))}</span></li>`).join('')}</ol>` : `<div class="mute">${esc(t('no_paths'))}</div>`;
@@ -11270,6 +11284,7 @@ function renderDetail() {
   if (!f) { $('detail').innerHTML = `<div class="empty">${esc(t('sel_exp'))}</div>`; return; }
   const b = f.score;
   $('detail').innerHTML = `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="chip ${esc(b.priority)}">${esc(b.priority)} · ${b.exposure_score.toFixed(1)}</span><span class="tag">${esc(catL(f.category))}</span>${f.kev ? `<span class="kev">${esc(t('kev_badge'))}</span>` : ''} ${tags(f.techniques)}</div>
+    <div class="banner" style="margin-top:10px"><b>${esc(t('risk_h'))}:</b> ${esc(t('prio_' + b.priority))}</div>
     <h3 style="margin-top:10px;font-size:20px;overflow-wrap:anywhere">${bdi(esc(f.cve ? f.cve + ' · ' : '') + M(f.asset.hostname))}</h3><div class="mute" style="overflow-wrap:anywhere">${bdi(M(f.title))}</div>
     <div class="brk"><div><b>${b.likelihood.toFixed(3)}</b><span>${esc(t('likelihood'))}</span></div><div><b>${b.reachability.toFixed(2)}</b><span>${esc(t('reach'))}</span></div><div><b>${b.control_residual}</b><span>${esc(t('residual'))}</span></div><div><b>${b.impact.toFixed(2)}</b><span>${esc(t('impact'))}</span></div></div>
     ${fixBlock(f.fix)}
@@ -12312,6 +12327,70 @@ document.addEventListener('click', ev => {
 });
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && AD.name) { AD.name = null; adRender(); } });
 function techSeenUpdate(R) { const all = jget('proven-tech-seen', {}); for (const a of Object.values(R.assets || {})) for (const c of a.cpes || []) { all[c] = all[c] || { first: R.finished_at }; all[c].last = R.finished_at; } store.set('proven-tech-seen', JSON.stringify(all)); }
+
+/* ---------- in-app viewer (restricted WebView) banner ---------- */
+function isRestrictedWebView() {
+  try {
+    const ua = navigator.userAgent || '';
+    if (/\bFBAN|\bFBAV|FB_IAB|Instagram|\bLine\/|WhatsApp|Snapchat|MicroMessenger|GSA\/|TikTok|Pinterest|DuckDuckGo\/.*Mobile/i.test(ua)) return true;
+    if (/Android/i.test(ua) && /;\s*wv\)/.test(ua)) return true;
+    return false;
+  } catch (e) { return false; }
+}
+function showWvBanner() {
+  const el = $('wv-banner'); if (!el) return;
+  let dismissed = false; try { dismissed = sessionStorage.getItem('proven-wv') === 'x'; } catch (e) {}
+  if (isRestrictedWebView() && !dismissed) el.hidden = false;
+  const x = $('wv-x');
+  if (x && !x._wired) { x._wired = 1; x.addEventListener('click', () => { el.hidden = true; try { sessionStorage.setItem('proven-wv', 'x'); } catch (e) {} }); }
+}
+
+/* ---------- active threat / under-attack signals (outside-in) ---------- */
+function renderThreat() {
+  const box = $('ov-threat'); if (!box) return;
+  if (!RUN) { box.innerHTML = ''; return; }
+  const d = RUN.darkweb || {};
+  const ago = s => { const tt = Date.parse(s); return isFinite(tt) ? Math.floor((Date.now() - tt) / 864e5) : null; };
+  const sig = [];
+  for (const v of (d.ransomware || [])) { const a = ago(v.date); sig.push({ lv: (a != null && a <= 30) ? 'critical' : 'high', t: t('at_ransom', { g: M(v.group) }) + (v.date ? ' · ' + esc(v.date) : ''), why: t('at_ransom_w') }); }
+  if ((d.phishing || []).length) sig.push({ lv: 'high', t: t('at_phish', { n: d.phishing.length }), why: t('at_phish_w') });
+  const mailLk = (d.lookalikes || []).filter(x => x.mail).length;
+  if (mailLk) sig.push({ lv: 'medium', t: t('at_look', { n: mailLk }), why: t('at_look_w') });
+  if (d.infostealers && d.infostealers.employees > 0) { const a = ago(d.infostealers.last_employee); sig.push({ lv: (a != null && a <= 60) ? 'high' : 'medium', t: t('at_inf', { n: d.infostealers.employees }) + (d.infostealers.last_employee ? ' · ' + esc(d.infostealers.last_employee) : ''), why: t('at_inf_w') }); }
+  if (d.combo && d.combo.matched) sig.push({ lv: 'medium', t: t('at_combo', { n: d.combo.matched }), why: t('at_combo_w') });
+  if (d.otx && d.otx.pulses) sig.push({ lv: 'medium', t: t('at_otx', { n: d.otx.pulses }), why: t('at_otx_w') });
+  if (RUN.ddos && (RUN.ddos.findings || []).length) sig.push({ lv: 'high', t: t('at_ddos'), why: t('at_ddos_w') });
+  const WT = { critical: 4, high: 3, medium: 2, low: 1 }, top = sig.reduce((m, s) => Math.max(m, WT[s.lv] || 0), 0);
+  const lvl = top >= 4 ? 'critical' : top >= 3 ? 'high' : top >= 2 ? 'medium' : sig.length ? 'low' : 'none';
+  const head = { critical: t('at_lvl_crit'), high: t('at_lvl_high'), medium: t('at_lvl_med'), low: t('at_lvl_low'), none: t('at_lvl_none') }[lvl];
+  const cls = lvl === 'none' ? 'ok' : lvl;
+  box.innerHTML = `<div class="card ${cls}" style="margin-bottom:12px"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="sev ${cls}">${esc(head)}</span><h3 style="margin:0">${esc(t('at_h'))}</h3></div>`
+    + (sig.length ? `<ul class="dr" style="font-size:14px;margin-top:10px">${sig.map(s => `<li><b>${bdi(s.t)}</b> — <span class="mute">${bdi(esc(s.why))}</span></li>`).join('')}</ul>` : `<p class="mute" style="font-size:14px;margin-top:8px">${esc(t('at_none_note'))}</p>`)
+    + `<p class="mute" style="font-size:13px;margin-top:10px">${esc(t('at_scope'))}</p></div>`;
+}
+
+/* ---------- probabilistic attack graph (from the existing attackPaths engine) ---------- */
+function renderPathsGraph() {
+  const box = $('paths-graph'); if (!box) return;
+  if (!RUN || !RUN.paths || !(RUN.paths.list || []).length) { box.innerHTML = ''; return; }
+  const paths = RUN.paths.list.slice().sort((a, b) => b.score - a.score).slice(0, 6);
+  const pc = p => Math.round(p * 100) + '%';
+  const col = p => p >= 0.5 ? '#ff5b5b' : p >= 0.2 ? '#ff9f43' : p >= 0.08 ? '#e0a800' : '#2fae77';
+  const clip = (s, n) => { s = String(s); return s.length > n ? s.slice(0, n - 1) + '\u2026' : s; };
+  const arr = p => `<span class="agarr"><span class="agp" style="background:${col(p)}22;color:${col(p)}">${pc(p)}</span>\u2192</span>`;
+  const node = (txt, tech, cls, p) => `<span class="agnode ${cls || ''}"${p != null ? ` style="border-color:${col(p)}"` : ''}>${tech ? `<small>${esc(tech)}</small>` : ''}<span>${bdi(M(String(txt)))}</span></span>`;
+  const lanes = paths.map(p => {
+    const steps = (p.steps || []).slice(0, 5);
+    let h = `<div class="aglane"><div class="aghead"><b>${bdi(M(clip(p.name, 72)))}</b><span class="mute">${esc(t('ag_lh'))} ${pc(p.likelihood)} \u00b7 ${esc(t('rel_risk'))} ${p.score.toFixed(3)}</span></div>`;
+    h += node('\uD83C\uDF10 ' + t('ag_attacker'), '', 'agatk', null);
+    h += arr(steps[0] ? steps[0].p : p.likelihood);
+    steps.forEach((st, j) => { h += node(clip(st.t, 72), st.technique, '', st.p); if (j < steps.length - 1) h += arr(steps[j + 1].p); });
+    h += arr(p.likelihood);
+    h += node('\uD83C\uDFE2 ' + t('ag_impact'), '', 'agimp', null);
+    return h + '</div>';
+  }).join('');
+  box.innerHTML = `<div class="card"><h3 style="margin:0 0 4px">${esc(t('ag_h'))}</h3><p class="mute" style="font-size:13px;margin:0 0 8px">${esc(t('ag_sub'))}</p>${lanes}<p class="mute" style="font-size:12.5px;margin-top:8px">${esc(t('ag_note'))}</p></div>`;
+}
 
 route();
 (() => { const h = document.querySelector('header .wrap'); if (h) { const c = document.createElement('a'); c.id = 'zu-chip'; c.href = '#ops'; c.className = 'tag'; c.title = t('u_tab'); c.addEventListener('click', () => setTimeout(() => document.querySelector('[data-xtab=zo][data-p=up]')?.click(), 50)); h.appendChild(c); } renderU(); })();
