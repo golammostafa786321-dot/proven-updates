@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="copyright" content="© 2026 S. M. Naymul Alam Azad, Security Researcher. All rights reserved. Proprietary and confidential.">
 <!-- PROVEN — Copyright (c) 2026 S. M. Naymul Alam Azad, Security Researcher. All rights reserved. Proprietary; unauthorized copying or distribution prohibited. See LICENSE. -->
-<meta name="proven-version" content="2.3.9">
+<meta name="proven-version" content="2.3.10">
 <script>/* PROVEN Portable bootstrap: runs first, before anything else on the page.
    1. If this device already holds a newer verified build, it runs that build instead of the embedded one.
    2. It asks the update address(es) whether a newer build exists (a few seconds at most). A new build is accepted only if
@@ -13,7 +13,7 @@
    3. Then the app starts. Offline, or if anything fails verification, the last verified build (or the embedded one) runs. */
 (function () {
   'use strict';
-  var EMBED = {"version": "2.3.9", "built": "2026-12-31T12:16:21+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
+  var EMBED = {"version": "2.3.10", "built": "2026-12-31T12:43:53+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
   var BOOT = window.PROVEN_BOOT = { apply: function (x) { var b = x || BOOT.pending; if (!b) return false; try { sessionStorage.setItem('proven-boot-why', 'update applied'); } catch (e) {} run(b); return true; }, version: EMBED.version, built: EMBED.built, source: 'built-in', status: 'starting', log: [], urls: EMBED.urls, key: !!EMBED.key };
   var log = function (m) { BOOT.log.push(new Date().toISOString().slice(11, 19) + ' ' + m); };
   BOOT.errlog = [];
@@ -12118,7 +12118,7 @@ function renderPosture() {
     ['x_r_pqc', a ? a.score : null, a?.grade, '#pqc'], ['x_r_sup', XR.sup ? (s => s.length ? Math.round(s.reduce((x, y) => x + y.score, 0) / s.length) : null)(XR.sup.suppliers.filter(x => x.score != null)) : null, null, '#supply'],
     ['x_r_api', XR.api?.score ?? null, XR.api?.grade, '#appsec'], ['x_r_app', XR.mob?.score ?? null, XR.mob?.grade, '#appsec']];
   const g = v => v == null ? '\u2013' : v >= 85 ? 'A' : v >= 70 ? 'B' : v >= 55 ? 'C' : v >= 40 ? 'D' : 'F';
-  el.innerHTML = `<h3 style="margin:18px 0 10px">${esc(t('x_ov_h'))}</h3><div class="rcard"><div class="px-rings">${rings.map(([k, v, gr, h]) => `<figure><a href="${h}" style="color:inherit;text-decoration:none">${APPSEC.ring(v, v == null ? '\u2013' : (gr || g(v)), t(k))}</a><figcaption>${esc(t(k))}${v == null ? '<br>' + esc(t('x_notyet')) : ''}</figcaption></figure>`).join('')}</div>
+  el.innerHTML = `<h3 style="margin:18px 0 10px">${esc(t('x_ov_h'))}</h3><div class="rcard"><div class="px-rings">${rings.map(([k, v, gr, h]) => { const L = v == null ? null : (gr || g(v)); const tip = (L && t('gr_' + L)) ? `${t(k)} — ${t('grade')} ${L}: ${t('gr_' + L)}` : t(k); return `<figure title="${esc(tip)}" style="cursor:help"><a href="${h}" style="color:inherit;text-decoration:none" title="${esc(tip)}">${APPSEC.ring(v, v == null ? '\u2013' : L, t(k))}</a><figcaption>${esc(t(k))}${v == null ? '<br>' + esc(t('x_notyet')) : ''}</figcaption></figure>`; }).join('')}</div>
     <p class="mute" style="font-size:12px;margin:8px 0 0">${esc(t('x_ov_note'))}</p></div>`;
 }
 /* ------------------------------------------------------------------ routing */
