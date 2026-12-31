@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="copyright" content="© 2026 S. M. Naymul Alam Azad, Security Researcher. All rights reserved. Proprietary and confidential.">
 <!-- PROVEN — Copyright (c) 2026 S. M. Naymul Alam Azad, Security Researcher. All rights reserved. Proprietary; unauthorized copying or distribution prohibited. See LICENSE. -->
-<meta name="proven-version" content="2.3.5">
+<meta name="proven-version" content="2.3.6">
 <script>/* PROVEN Portable bootstrap: runs first, before anything else on the page.
    1. If this device already holds a newer verified build, it runs that build instead of the embedded one.
    2. It asks the update address(es) whether a newer build exists (a few seconds at most). A new build is accepted only if
@@ -13,9 +13,15 @@
    3. Then the app starts. Offline, or if anything fails verification, the last verified build (or the embedded one) runs. */
 (function () {
   'use strict';
-  var EMBED = {"version": "2.3.5", "built": "2026-12-31T05:35:54+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
+  var EMBED = {"version": "2.3.6", "built": "2026-12-31T09:38:58+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
   var BOOT = window.PROVEN_BOOT = { apply: function (x) { var b = x || BOOT.pending; if (!b) return false; try { sessionStorage.setItem('proven-boot-why', 'update applied'); } catch (e) {} run(b); return true; }, version: EMBED.version, built: EMBED.built, source: 'built-in', status: 'starting', log: [], urls: EMBED.urls, key: !!EMBED.key };
   var log = function (m) { BOOT.log.push(new Date().toISOString().slice(11, 19) + ' ' + m); };
+  BOOT.errlog = [];
+  var pushErr = function (o) { try { o.ts = new Date().toISOString(); BOOT.errlog.push(o); if (BOOT.errlog.length > 100) BOOT.errlog.shift(); } catch (e) {} };
+  try {
+    window.addEventListener('error', function (e) { pushErr({ k: 'error', m: ((e && e.message) || 'error') + ' @' + (((e && e.filename) || '').split('/').pop()) + ':' + ((e && e.lineno) || ''), s: ((e && e.error && e.error.stack) || '').slice(0, 600) }); });
+    window.addEventListener('unhandledrejection', function (e) { var r = (e && e.reason) || {}; pushErr({ k: 'promise', m: String((r && r.message) || r).slice(0, 300), s: ((r && r.stack) || '').slice(0, 600) }); });
+  } catch (e) {}
   var cmp = function (a, b) { var x = String(a).split(/[.-]/).map(Number), y = String(b).split(/[.-]/).map(Number); for (var i = 0; i < 4; i++) { var d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0 ? 1 : -1; } return 0; };
   var ls = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   var resolveReady; BOOT.ready = new Promise(function (r) { resolveReady = r; });
@@ -1906,6 +1912,7 @@ th,td{border-color:var(--line)!important}
 
 <section class="view" id="v-ops" hidden><div class="wrap">
   <div class="intro"><h2 data-i18n="z_h">Operations</h2><p data-i18n="z_p">Everything a monitoring server would do, done inside this file: scheduled re-assessment with change alerts, alerts to chat and email, log and stealer-log analysis, investigations, encrypted workspaces for many organisations and a national view. Nothing to install, no server.</p></div>
+  <div class="card" style="margin-bottom:12px"><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div><b data-i18n="diag_h">Troubleshooting</b><div class="mute" style="font-size:13px;margin-top:2px" data-i18n="diag_p">If something doesn't work, download the error log and send it for analysis. It holds browser info, scan-step status and error messages only — no passwords, emails or finding data.</div></div><button type="button" data-diag="log" style="flex:0 0 auto" data-i18n="diag_dl">Download error log</button></div></div>
   <div class="kpis" id="zo-k"></div>
   <div class="tabsx" role="tablist">
     <button role="tab" aria-selected="true" data-xtab="zo" data-p="mon" data-i18n="z_t_mon">Monitoring and alerts</button>
@@ -2861,7 +2868,7 @@ sla_P1: "dalam 72 jam", sla_P2: "dalam 14 hari", sla_P3: "dalam 30 hari", sla_P4
 const D = {};
 D.en = {
 nav_ddos: "DDoS", nav_int: "Integrations", cat_ddos: "DDoS", s_ddos: "DDoS readiness", k_ddos: "DDoS readiness grade",
-dw_k_combo: "employee addresses in combo lists", combo_title: "{n} employee addresses with passwords in combo lists (COMB)", combo_note: "Masked; passwords were removed before anything was stored.", combo_unmask: "Unmask usernames (SOC validation)", combo_hide: "Hide usernames", combo_csv: "Download CSV", combo_full_h: "{n} exposed employee addresses (passwords never stored)", combo_unmask_note: "Full corporate addresses, shown for the domain owner/SOC to validate and reset. Passwords are not stored or shown.", combo_csv_done: "CSV downloaded", gr_A: "very low exposure", gr_B: "low exposure", gr_C: "moderate exposure", gr_D: "high exposure", gr_E: "very high exposure", gr_F: "critical exposure", risk_h: "Risk", prio_P1: "Critical — fix now. An attacker can very likely reach and exploit this from the internet.", prio_P2: "High — fix soon. It is realistic for an attacker to exploit this.", prio_P3: "Medium — plan a fix. Exploitable under some conditions.", prio_P4: "Low — minor. Handle as routine maintenance.", wv_h: "Open in a full browser.", wv_b: "You're viewing this inside an app's built-in viewer, which blocks the live scan. Use the menu (⋮) to open this file in any full browser — Chrome, Firefox, Edge, Samsung Internet or Brave all work.", x_brand_ph: "e.g. bKash", x_dev_ph: "e.g. bKash Limited", x_dev_hint: "The publisher name shown on the app's store page. Leave empty to match by brand only.", x_cc_ph: "us, gb, bd, jp", x_cc_hint: "2-letter App Store code — us, gb (UK), bd, jp, in.", ag_h: "Attack graph", ag_sub: "How an external attacker could reach your network, step by step. Each arrow is that step's probability; a path's likelihood is the product of its steps.", ag_lh: "path likelihood", ag_attacker: "Internet attacker", ag_impact: "Your network & data", ag_note: "Built from passive, outside-in data — relative likelihoods to prioritise, not forecasts.", at_h: "Active threat signals (outside-in)", at_ransom: "Listed on {g} ransomware leak site", at_ransom_w: "A leak-site listing usually means the organisation is already compromised and being extorted.", at_phish: "{n} active phishing site(s) using the name", at_phish_w: "Live phishing pages indicate an in-progress campaign.", at_look: "{n} look-alike domain(s) able to send email", at_look_w: "Mail-capable look-alikes are commonly used to launch phishing now.", at_inf: "{n} employee computer(s) with infostealer infections", at_inf_w: "Infostealer logs are the main fuel for initial access; recent ones mean live, usable credentials.", at_combo: "{n} employee address(es) with passwords in combo lists", at_combo_w: "Exposed credentials enable account takeover and are actively traded.", at_otx: "{n} threat-intel pulse(s) name this domain", at_otx_w: "Recent threat-intel mentions can indicate active targeting.", at_ddos: "Denial-of-service indicators present", at_ddos_w: "Possible DDoS activity against internet-facing services.", at_lvl_crit: "CRITICAL", at_lvl_high: "ELEVATED", at_lvl_med: "WATCH", at_lvl_low: "LOW", at_lvl_none: "NONE SEEN", at_none_note: "No outside-in signs of an active attack right now.", at_scope: "Outside-in indicators only — visible from public data. Detecting an intrusion inside the network (lateral movement, C2, data theft) needs internal telemetry: PROVEN Enterprise/Server with EDR/XDR and log ingestion.",
+dw_k_combo: "employee addresses in combo lists", combo_title: "{n} employee addresses with passwords in combo lists (COMB)", combo_note: "Masked; passwords were removed before anything was stored.", combo_unmask: "Unmask usernames (SOC validation)", combo_hide: "Hide usernames", combo_csv: "Download CSV", combo_full_h: "{n} exposed employee addresses (passwords never stored)", combo_unmask_note: "Full corporate addresses, shown for the domain owner/SOC to validate and reset. Passwords are not stored or shown.", combo_csv_done: "CSV downloaded", gr_A: "very low exposure", gr_B: "low exposure", gr_C: "moderate exposure", gr_D: "high exposure", gr_E: "very high exposure", gr_F: "critical exposure", risk_h: "Risk", prio_P1: "Critical — fix now. An attacker can very likely reach and exploit this from the internet.", prio_P2: "High — fix soon. It is realistic for an attacker to exploit this.", prio_P3: "Medium — plan a fix. Exploitable under some conditions.", prio_P4: "Low — minor. Handle as routine maintenance.", wv_h: "Open in a full browser.", wv_b: "You're viewing this inside an app's built-in viewer, which blocks the live scan. Use the menu (⋮) to open this file in any full browser — Chrome, Firefox, Edge, Samsung Internet or Brave all work.", x_brand_ph: "e.g. bKash", x_dev_ph: "e.g. bKash Limited", x_dev_hint: "The publisher name shown on the app's store page. Leave empty to match by brand only.", x_cc_ph: "us, gb, bd, jp", x_cc_hint: "2-letter App Store code — us, gb (UK), bd, jp, in.", ag_h: "Attack graph", ag_sub: "How an external attacker could reach your network, step by step. Each arrow is that step's probability; a path's likelihood is the product of its steps.", ag_lh: "path likelihood", ag_attacker: "Internet attacker", ag_impact: "Your network & data", ag_note: "Built from passive, outside-in data — relative likelihoods to prioritise, not forecasts.", at_h: "Active threat signals (outside-in)", at_ransom: "Listed on {g} ransomware leak site", at_ransom_w: "A leak-site listing usually means the organisation is already compromised and being extorted.", at_phish: "{n} active phishing site(s) using the name", at_phish_w: "Live phishing pages indicate an in-progress campaign.", at_look: "{n} look-alike domain(s) able to send email", at_look_w: "Mail-capable look-alikes are commonly used to launch phishing now.", at_inf: "{n} employee computer(s) with infostealer infections", at_inf_w: "Infostealer logs are the main fuel for initial access; recent ones mean live, usable credentials.", at_combo: "{n} employee address(es) with passwords in combo lists", at_combo_w: "Exposed credentials enable account takeover and are actively traded.", at_otx: "{n} threat-intel pulse(s) name this domain", at_otx_w: "Recent threat-intel mentions can indicate active targeting.", at_ddos: "Denial-of-service indicators present", at_ddos_w: "Possible DDoS activity against internet-facing services.", at_lvl_crit: "CRITICAL", at_lvl_high: "ELEVATED", at_lvl_med: "WATCH", at_lvl_low: "LOW", at_lvl_none: "NONE SEEN", at_none_note: "No outside-in signs of an active attack right now.", at_scope: "Outside-in indicators only — visible from public data. Detecting an intrusion inside the network (lateral movement, C2, data theft) needs internal telemetry: PROVEN Enterprise/Server with EDR/XDR and log ingestion.", diag_h: "Troubleshooting", diag_p: "If something doesn't work, download the error log and send it for analysis. It holds browser info, scan-step status and error messages only — no passwords, emails or finding data.", diag_dl: "Download error log", dl_log_done: "Error log downloaded",
 rec_combo: "force password resets for these accounts, block reuse of breached passwords and turn on MFA.",
 ddos_h: "DDoS readiness", ddos_p: "What an attacker sees before a denial-of-service attack: whether the site is behind a CDN or scrubbing service, origins that bypass it, UDP services that can be abused for amplification, DNS resilience and blocklisted addresses. Live attack detection needs your flow, firewall, WAF or CDN data and runs in PROVEN Enterprise.",
 dd_check: "Check", dd_detail: "Detail", dd_passed: "checks passed", ddos_prot: "DDoS protection seen", ddos_none: "none detected",
@@ -2896,7 +2903,7 @@ cors_hint: "the receiver blocked the browser request (CORS) or is unreachable"
 };
 D.bn = {
 nav_ddos: "DDoS", nav_int: "ইন্টিগ্রেশন", cat_ddos: "DDoS", s_ddos: "DDoS প্রস্তুতি", k_ddos: "DDoS প্রস্তুতির গ্রেড",
-dw_k_combo: "কম্বো তালিকায় কর্মীর ঠিকানা", combo_title: "কম্বো তালিকায় (COMB) পাসওয়ার্ডসহ {n}টি কর্মীর ঠিকানা", combo_note: "লুকানো; কিছু সংরক্ষণের আগেই পাসওয়ার্ড সরিয়ে ফেলা হয়েছে।", combo_unmask: "Username unmask করুন (SOC validation)", combo_hide: "Username লুকান", combo_csv: "CSV download", combo_full_h: "{n}টি exposed কর্মীর ঠিকানা (password কখনো store হয়নি)", combo_unmask_note: "পুরো corporate ঠিকানা — domain owner/SOC-এর validate ও reset করার জন্য দেখানো হচ্ছে। Password store বা দেখানো হয় না।", combo_csv_done: "CSV download হয়েছে", gr_A: "খুব কম exposure", gr_B: "কম exposure", gr_C: "মাঝারি exposure", gr_D: "বেশি exposure", gr_E: "অনেক বেশি exposure", gr_F: "critical exposure", risk_h: "ঝুঁকি", prio_P1: "Critical — এখনই ঠিক করুন। attacker খুব সম্ভবত internet থেকে এটি exploit করতে পারবে।", prio_P2: "High — শীঘ্রই ঠিক করুন। attacker-এর পক্ষে exploit করা বাস্তবসম্মত।", prio_P3: "Medium — ঠিক করার পরিকল্পনা করুন। নির্দিষ্ট পরিস্থিতিতে exploitable।", prio_P4: "Low — সামান্য। রুটিন রক্ষণাবেক্ষণ হিসেবে দেখুন।", wv_h: "একটি full browser-এ খুলুন।", wv_b: "আপনি এটি একটি app-এর ভেতরের viewer-এ দেখছেন, যা live scan block করে। menu (⋮) থেকে এই file যেকোনো full browser-এ খুলুন — Chrome, Firefox, Edge, Samsung Internet বা Brave সবই চলে।", x_brand_ph: "যেমন bKash", x_dev_ph: "যেমন bKash Limited", x_dev_hint: "app-এর store page-এ দেখানো publisher-এর নাম। শুধু brand দিয়ে মেলাতে চাইলে খালি রাখুন।", x_cc_ph: "us, gb, bd, jp", x_cc_hint: "2-অক্ষরের App Store code — us, gb (UK), bd, jp, in।", ag_h: "Attack graph", ag_sub: "বাইরের attacker ধাপে ধাপে কীভাবে আপনার network-এ পৌঁছাতে পারে। প্রতিটি তীর ঐ step-এর probability; path-এর likelihood = সব step-এর গুণফল।", ag_lh: "path likelihood", ag_attacker: "Internet attacker", ag_impact: "আপনার network ও data", ag_note: "Passive, outside-in data থেকে তৈরি — অগ্রাধিকার ঠিক করার জন্য relative likelihood, ভবিষ্যদ্বাণী নয়।", at_h: "Active threat signals (outside-in)", at_ransom: "{g} ransomware leak site-এ তালিকাভুক্ত", at_ransom_w: "Leak-site-এ থাকা সাধারণত মানে প্রতিষ্ঠান ইতিমধ্যে compromised ও extortion-এর শিকার।", at_phish: "নাম ব্যবহার করে {n}টি active phishing site", at_phish_w: "Live phishing page মানে চলমান একটি campaign।", at_look: "email পাঠাতে সক্ষম {n}টি look-alike domain", at_look_w: "Mail-সক্ষম look-alike এখনই phishing চালাতে ব্যবহার হয়।", at_inf: "{n}টি employee computer-এ infostealer infection", at_inf_w: "Infostealer log হলো initial access-এর প্রধান জ্বালানি; সাম্প্রতিক হলে live, ব্যবহারযোগ্য credential।", at_combo: "combo list-এ password সহ {n}টি employee ঠিকানা", at_combo_w: "ফাঁস হওয়া credential দিয়ে account takeover হয় এবং এগুলো সক্রিয়ভাবে বিক্রি হয়।", at_otx: "{n}টি threat-intel pulse এই domain-কে নাম ধরে উল্লেখ করেছে", at_otx_w: "সাম্প্রতিক threat-intel উল্লেখ active targeting নির্দেশ করতে পারে।", at_ddos: "Denial-of-service indicator রয়েছে", at_ddos_w: "internet-facing service-এর বিরুদ্ধে সম্ভাব্য DDoS কার্যকলাপ।", at_lvl_crit: "CRITICAL", at_lvl_high: "ELEVATED", at_lvl_med: "WATCH", at_lvl_low: "LOW", at_lvl_none: "কিছু দেখা যায়নি", at_none_note: "এই মুহূর্তে active attack-এর কোনো outside-in চিহ্ন নেই।", at_scope: "শুধু outside-in indicator — public data থেকে দৃশ্যমান। network-এর ভেতরের intrusion (lateral movement, C2, data theft) ধরতে internal telemetry লাগে: PROVEN Enterprise/Server + EDR/XDR ও log ingestion।",
+dw_k_combo: "কম্বো তালিকায় কর্মীর ঠিকানা", combo_title: "কম্বো তালিকায় (COMB) পাসওয়ার্ডসহ {n}টি কর্মীর ঠিকানা", combo_note: "লুকানো; কিছু সংরক্ষণের আগেই পাসওয়ার্ড সরিয়ে ফেলা হয়েছে।", combo_unmask: "Username unmask করুন (SOC validation)", combo_hide: "Username লুকান", combo_csv: "CSV download", combo_full_h: "{n}টি exposed কর্মীর ঠিকানা (password কখনো store হয়নি)", combo_unmask_note: "পুরো corporate ঠিকানা — domain owner/SOC-এর validate ও reset করার জন্য দেখানো হচ্ছে। Password store বা দেখানো হয় না।", combo_csv_done: "CSV download হয়েছে", gr_A: "খুব কম exposure", gr_B: "কম exposure", gr_C: "মাঝারি exposure", gr_D: "বেশি exposure", gr_E: "অনেক বেশি exposure", gr_F: "critical exposure", risk_h: "ঝুঁকি", prio_P1: "Critical — এখনই ঠিক করুন। attacker খুব সম্ভবত internet থেকে এটি exploit করতে পারবে।", prio_P2: "High — শীঘ্রই ঠিক করুন। attacker-এর পক্ষে exploit করা বাস্তবসম্মত।", prio_P3: "Medium — ঠিক করার পরিকল্পনা করুন। নির্দিষ্ট পরিস্থিতিতে exploitable।", prio_P4: "Low — সামান্য। রুটিন রক্ষণাবেক্ষণ হিসেবে দেখুন।", wv_h: "একটি full browser-এ খুলুন।", wv_b: "আপনি এটি একটি app-এর ভেতরের viewer-এ দেখছেন, যা live scan block করে। menu (⋮) থেকে এই file যেকোনো full browser-এ খুলুন — Chrome, Firefox, Edge, Samsung Internet বা Brave সবই চলে।", x_brand_ph: "যেমন bKash", x_dev_ph: "যেমন bKash Limited", x_dev_hint: "app-এর store page-এ দেখানো publisher-এর নাম। শুধু brand দিয়ে মেলাতে চাইলে খালি রাখুন।", x_cc_ph: "us, gb, bd, jp", x_cc_hint: "2-অক্ষরের App Store code — us, gb (UK), bd, jp, in।", ag_h: "Attack graph", ag_sub: "বাইরের attacker ধাপে ধাপে কীভাবে আপনার network-এ পৌঁছাতে পারে। প্রতিটি তীর ঐ step-এর probability; path-এর likelihood = সব step-এর গুণফল।", ag_lh: "path likelihood", ag_attacker: "Internet attacker", ag_impact: "আপনার network ও data", ag_note: "Passive, outside-in data থেকে তৈরি — অগ্রাধিকার ঠিক করার জন্য relative likelihood, ভবিষ্যদ্বাণী নয়।", at_h: "Active threat signals (outside-in)", at_ransom: "{g} ransomware leak site-এ তালিকাভুক্ত", at_ransom_w: "Leak-site-এ থাকা সাধারণত মানে প্রতিষ্ঠান ইতিমধ্যে compromised ও extortion-এর শিকার।", at_phish: "নাম ব্যবহার করে {n}টি active phishing site", at_phish_w: "Live phishing page মানে চলমান একটি campaign।", at_look: "email পাঠাতে সক্ষম {n}টি look-alike domain", at_look_w: "Mail-সক্ষম look-alike এখনই phishing চালাতে ব্যবহার হয়।", at_inf: "{n}টি employee computer-এ infostealer infection", at_inf_w: "Infostealer log হলো initial access-এর প্রধান জ্বালানি; সাম্প্রতিক হলে live, ব্যবহারযোগ্য credential।", at_combo: "combo list-এ password সহ {n}টি employee ঠিকানা", at_combo_w: "ফাঁস হওয়া credential দিয়ে account takeover হয় এবং এগুলো সক্রিয়ভাবে বিক্রি হয়।", at_otx: "{n}টি threat-intel pulse এই domain-কে নাম ধরে উল্লেখ করেছে", at_otx_w: "সাম্প্রতিক threat-intel উল্লেখ active targeting নির্দেশ করতে পারে।", at_ddos: "Denial-of-service indicator রয়েছে", at_ddos_w: "internet-facing service-এর বিরুদ্ধে সম্ভাব্য DDoS কার্যকলাপ।", at_lvl_crit: "CRITICAL", at_lvl_high: "ELEVATED", at_lvl_med: "WATCH", at_lvl_low: "LOW", at_lvl_none: "কিছু দেখা যায়নি", at_none_note: "এই মুহূর্তে active attack-এর কোনো outside-in চিহ্ন নেই।", at_scope: "শুধু outside-in indicator — public data থেকে দৃশ্যমান। network-এর ভেতরের intrusion (lateral movement, C2, data theft) ধরতে internal telemetry লাগে: PROVEN Enterprise/Server + EDR/XDR ও log ingestion।", diag_h: "Troubleshooting", diag_p: "কিছু কাজ না করলে error log download করে বিশ্লেষণের জন্য পাঠান। এতে শুধু browser তথ্য, scan-step status ও error message থাকে — কোনো password, email বা finding data নয়।", diag_dl: "Error log download", dl_log_done: "Error log download হয়েছে",
 rec_combo: "এই অ্যাকাউন্টগুলোর পাসওয়ার্ড রিসেট বাধ্যতামূলক করুন, ফাঁস হওয়া পাসওয়ার্ড পুনর্ব্যবহার বন্ধ করুন এবং MFA চালু করুন।",
 ddos_h: "DDoS প্রস্তুতি", ddos_p: "ডিনায়াল-অব-সার্ভিস আক্রমণের আগে আক্রমণকারী যা দেখে: সাইট CDN বা স্ক্রাবিং সেবার পেছনে আছে কি না, সেটি এড়িয়ে যাওয়া অরিজিন, অ্যামপ্লিফিকেশনে অপব্যবহারযোগ্য UDP সেবা, DNS সহনশীলতা এবং ব্লকলিস্টে থাকা ঠিকানা। সরাসরি আক্রমণ শনাক্তকরণের জন্য আপনার ফ্লো, ফায়ারওয়াল, WAF বা CDN ডেটা লাগে এবং তা PROVEN সার্ভারে চলে।",
 dd_check: "পরীক্ষা", dd_detail: "বিস্তারিত", dd_passed: "পরীক্ষায় পাস", ddos_prot: "দেখা DDoS সুরক্ষা", ddos_none: "শনাক্ত হয়নি",
@@ -11148,12 +11155,14 @@ function applyLang(l) {
   store.set('proven-lang', LANG);
   renderSteps(); if (RUN) renderAll(); else { renderList(); renderDetail(); }
   try { showWvBanner(); } catch (e) {}
+  try { setFieldExamples(); } catch (e) {}
   if (typeof renderX === 'function') { renderX(); $('xi-plat').innerHTML = APPSEC.viewPlatforms(XD.platforms, LX); $('yk-out').innerHTML = ''; renderY(); }
 }
 $('lang').innerHTML = Object.entries(I18N).map(([k, v]) => `<option value="${k}">${esc(v._name)}</option>`).join('');
 $('lang').addEventListener('change', () => applyLang($('lang').value));
 
 const STEPS = ['dns', 'ct', 'resolve', 'internetdb', 'web', 'intel', 'ddos', 'pqc', 'leaks'];
+let LASTERR = null;
 let RUN = null, STEP = {}, SEL = null, DRIFT = null, SEALOK = null;
 
 function toast(m) { document.querySelectorAll('.toast').forEach(x => x.remove()); const el = document.createElement('div'); el.className = 'toast'; el.role = 'status'; el.textContent = m; document.body.appendChild(el); setTimeout(() => el.remove(), 4500); }
@@ -11196,7 +11205,8 @@ async function start(ev) {
     toast(t('done_toast', { n: R.summary.exposures, t: R.target, e: R.summary.evidence }));
     if (typeof asDone === 'function') asDone(R);
   } catch (e) {
-    $('asum').innerHTML = `<div class="banner"><b>${esc(t('stopped'))}</b> ${esc(e.message)}</div>`;
+    try { LASTERR = { message: e.message, stack: (e.stack || '').slice(0, 800), target: target, when: new Date().toISOString(), ledger: ledgerSummary(e.ledger) }; } catch (_) {}
+    $('asum').innerHTML = `<div class="banner"><b>${esc(t('stopped'))}</b> ${esc(e.message)}<div style="margin-top:8px"><button type="button" data-diag="log">${esc(t('diag_dl'))}</button></div></div>`;
     if (typeof asFailed === 'function') asFailed(e);
     Object.values(STEP).forEach(s => { if (s.status === 'running') s.status = 'failed'; }); renderSteps();
   } finally { $('go').disabled = false; window.PROVEN_BUSY = false; if (window.PROVEN_BOOT && PROVEN_BOOT.pending) toast(t('z_upd_ready', { v: PROVEN_BOOT.pending.version })); }
@@ -12327,6 +12337,60 @@ document.addEventListener('click', ev => {
 });
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && AD.name) { AD.name = null; adRender(); } });
 function techSeenUpdate(R) { const all = jget('proven-tech-seen', {}); for (const a of Object.values(R.assets || {})) for (const c of a.cpes || []) { all[c] = all[c] || { first: R.finished_at }; all[c].last = R.finished_at; } store.set('proven-tech-seen', JSON.stringify(all)); }
+
+/* ---------- example placeholders for customer input fields ---------- */
+function setFieldExamples() {
+  const EX = {
+    'xs-sup': 'e.g. aws.amazon.com, cloudflare.com', 'in-crown': 'e.g. core banking, payment switch, customer database',
+    'xi-brand': 'e.g. Acme Bank', 'xi-vip': 'e.g. CEO, CFO, Head of IT',
+    'st-dom': 'e.g. example.com, example.net', 'st-em': 'e.g. ceo@example.com, admin@example.com', 'st-un': 'e.g. jdoe, admin',
+    'zs-dom': 'e.g. example.com, example.net',
+    'gp-dom': 'e.g. mof.gov.bd, cabinet.gov.bd', 'gp-br': 'e.g. Ministry of Finance, Bangladesh Bank', 'gp-vip': 'e.g. Minister, Secretary names',
+    'gp-ch': 'e.g. @MoFBangladesh, t.me/example', 'gp-paste': 'e.g. paste suspicious posts or messages here',
+    'zw-cc': 'e.g. bd, us, gb', 'rp-org': 'e.g. Acme Security Ltd', 'rp-title': 'e.g. External Exposure Assessment',
+    'rp-cls': 'e.g. Confidential', 'zi-title': 'e.g. Investigation 2026-001'
+  };
+  for (const id in EX) { const el = $(id); if (el && !el.getAttribute('placeholder')) el.setAttribute('placeholder', EX[id]); }
+}
+
+/* ---------- diagnostics / error log (privacy-safe) ---------- */
+function ledgerSummary(L) {
+  try {
+    const items = (L && L.items) || [];
+    return items.slice(-40).map(r => {
+      let host = ''; try { host = new URL(r.url).host; } catch (e) { host = String(r.url || '').slice(0, 60); }
+      return { source: r.source || '', host: host, ok: r.ok === undefined ? null : !!r.ok, status: r.status || null, error: r.error ? String(r.error).slice(0, 120) : null };
+    });
+  } catch (e) { return []; }
+}
+function diagnostics() {
+  const meta = document.querySelector('meta[name=proven-version]');
+  const d = {
+    product: 'PROVEN Portable', version: meta ? meta.content : '', generated: new Date().toISOString(),
+    env: {
+      userAgent: navigator.userAgent, languages: (navigator.languages || [navigator.language]).join(','), appLang: (typeof LANG !== 'undefined' ? LANG : ''),
+      online: navigator.onLine, viewport: window.innerWidth + 'x' + window.innerHeight, devicePixelRatio: window.devicePixelRatio,
+      theme: document.documentElement.getAttribute('data-theme') || 'auto',
+      inAppViewer: (typeof isRestrictedWebView === 'function' ? isRestrictedWebView() : null),
+      timezone: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return ''; } })()
+    },
+    scanSteps: STEPS.map(k => ({ step: k, status: (STEP[k] || {}).status || '(not run)', detail: (STEP[k] || {}).detail || '', seconds: (STEP[k] || {}).t != null ? (STEP[k]).t : null })),
+    lastError: LASTERR || null,
+    lastRun: RUN ? { target: RUN.target, startedAt: RUN.started_at || null, finishedAt: RUN.finished_at || null, findingCount: (RUN.findings || []).length } : null,
+    bootLog: (window.PROVEN_BOOT && PROVEN_BOOT.log) ? PROVEN_BOOT.log.slice(-40) : [],
+    jsErrors: (window.PROVEN_BOOT && PROVEN_BOOT.errlog) ? PROVEN_BOOT.errlog.slice(-60) : []
+  };
+  return d;
+}
+function downloadDiagnostics() {
+  try {
+    const d = diagnostics();
+    const name = 'proven-error-log-' + ((d.lastRun && d.lastRun.target) || 'portable').replace(/[^a-z0-9.-]/gi, '_') + '-' + new Date().toISOString().slice(0, 10) + '.json';
+    download(name, JSON.stringify(d, null, 2), 'application/json');
+    toast(t('dl_log_done'));
+  } catch (e) { try { toast('could not build log: ' + e.message); } catch (_) {} }
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-diag="log"]'); if (b) downloadDiagnostics(); });
 
 /* ---------- in-app viewer (restricted WebView) banner ---------- */
 function isRestrictedWebView() {
