@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="copyright" content="© 2026 S. M. Naymul Alam Azad, Security Researcher. All rights reserved. Proprietary and confidential.">
 <!-- PROVEN — Copyright (c) 2026 S. M. Naymul Alam Azad, Security Researcher. All rights reserved. Proprietary; unauthorized copying or distribution prohibited. See LICENSE. -->
-<meta name="proven-version" content="2.3.10">
+<meta name="proven-version" content="2.3.11">
 <script>/* PROVEN Portable bootstrap: runs first, before anything else on the page.
    1. If this device already holds a newer verified build, it runs that build instead of the embedded one.
    2. It asks the update address(es) whether a newer build exists (a few seconds at most). A new build is accepted only if
@@ -13,7 +13,7 @@
    3. Then the app starts. Offline, or if anything fails verification, the last verified build (or the embedded one) runs. */
 (function () {
   'use strict';
-  var EMBED = {"version": "2.3.10", "built": "2026-12-31T12:43:53+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
+  var EMBED = {"version": "2.3.11", "built": "2026-12-31T13:12:32+00:00", "key": {"kty": "EC", "crv": "P-256", "x": "MC_XFIB7ob35WmNQZzDrsSQE-laE9jSMcP9O44rTR9c", "y": "SvcSoq8Fv2C86m_pzslAqCU-aAHU_yXeH2xT_3kJYC0", "ext": true}, "urls": ["https://raw.githubusercontent.com/golammostafa786321-dot/proven-updates/main/latest.json"]};   // {version, built, key: JWK, urls: [...]}
   var BOOT = window.PROVEN_BOOT = { apply: function (x) { var b = x || BOOT.pending; if (!b) return false; try { sessionStorage.setItem('proven-boot-why', 'update applied'); } catch (e) {} run(b); return true; }, version: EMBED.version, built: EMBED.built, source: 'built-in', status: 'starting', log: [], urls: EMBED.urls, key: !!EMBED.key };
   var log = function (m) { BOOT.log.push(new Date().toISOString().slice(11, 19) + ' ' + m); };
   BOOT.errlog = [];
@@ -650,13 +650,21 @@ th,td{border-color:var(--line)!important}
 @media(max-width:560px){.vbanner{height:80px}.vbanner .vb-tag{font-size:11px;letter-spacing:.16em}}
 @media(prefers-reduced-motion:reduce){.vbanner::after,.vb-sweep,.vb-blip,.vb-slider circle{animation:none}}
 :root[data-theme=light] .vbanner{background:linear-gradient(120deg,color-mix(in srgb,var(--vb,#047857) 14%,transparent),transparent 62%),#eef6f1}
+/* AI Analyst chat bubbles */
+.aimsg{margin:10px 0;max-width:92%}
+.aimsg.you{margin-inline-start:auto;text-align:end}
+.aimsg .aiwho{font-size:11px;letter-spacing:.04em;opacity:.6;margin-bottom:3px}
+.aimsg .aibody{display:inline-block;text-align:start;padding:9px 12px;border-radius:12px;background:var(--mist,rgba(52,211,153,.10));border:1px solid var(--line,rgba(94,234,160,.16));line-height:1.5}
+.aimsg.you .aibody{background:color-mix(in srgb,var(--accent,#16a34a) 16%,transparent)}
+.aimsg .aibody ol,.aimsg .aibody ul{margin:6px 0 2px;padding-inline-start:20px}
+.aimsg .aibody a{color:var(--accent,#16a34a)}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <div class="logo">PROVE<span>N</span></div><span class="tag" data-i18n="tag">Portable · runs in your browser</span>
   <nav id="nav" aria-label="Views">
-    <a href="#assess" data-i18n="nav_assess">Assess</a><a href="#dash" data-i18n="nav_dash">Dashboard</a><a href="#overview" data-i18n="nav_overview">Overview</a><a href="#paths" data-i18n="nav_paths">Attack paths</a><a href="#surface" data-i18n="nav_surface">Attack surface</a><a href="#internal" data-i18n="nav_internal">Internal exposure</a><a href="#exposures" data-i18n="nav_exposures">Exposures</a><a href="#ai" data-i18n="nav_ai">AI threats</a><a href="#darkweb" data-i18n="nav_darkweb">Dark web</a><a href="#intel" data-i18n="nav_intel">Intelligence</a><a href="#drp" data-i18n="nav_drp">Brand protection</a><a href="#kb" data-i18n="nav_kb">Threat knowledge</a><a href="#recovery" data-i18n="nav_recovery">Account recovery</a><a href="#ddos" data-i18n="nav_ddos">DDoS</a><a href="#pqc" data-i18n="nav_pqc">Post-quantum</a><a href="#supply" data-i18n="nav_supply">Supply chain</a><a href="#appsec" data-i18n="nav_appsec">App security</a><a href="#ops" data-i18n="nav_ops">Operations</a><a href="#int" data-i18n="nav_int">Integrations</a><a href="#comp" data-i18n="nav_comp">Compliance</a><a href="#audit" data-i18n="nav_audit">Audit</a><a href="#guide" data-i18n="nav_guide">Guide</a><a href="#evidence" data-i18n="nav_evidence">Evidence</a>
+    <a href="#assess" data-i18n="nav_assess">Assess</a><a href="#dash" data-i18n="nav_dash">Dashboard</a><a href="#overview" data-i18n="nav_overview">Overview</a><a href="#aianalyst" data-i18n="nav_aianalyst">AI Analyst</a><a href="#paths" data-i18n="nav_paths">Attack paths</a><a href="#surface" data-i18n="nav_surface">Attack surface</a><a href="#internal" data-i18n="nav_internal">Internal exposure</a><a href="#exposures" data-i18n="nav_exposures">Exposures</a><a href="#ai" data-i18n="nav_ai">AI threats</a><a href="#darkweb" data-i18n="nav_darkweb">Dark web</a><a href="#intel" data-i18n="nav_intel">Intelligence</a><a href="#drp" data-i18n="nav_drp">Brand protection</a><a href="#kb" data-i18n="nav_kb">Threat knowledge</a><a href="#recovery" data-i18n="nav_recovery">Account recovery</a><a href="#ddos" data-i18n="nav_ddos">DDoS</a><a href="#pqc" data-i18n="nav_pqc">Post-quantum</a><a href="#supply" data-i18n="nav_supply">Supply chain</a><a href="#appsec" data-i18n="nav_appsec">App security</a><a href="#ops" data-i18n="nav_ops">Operations</a><a href="#int" data-i18n="nav_int">Integrations</a><a href="#comp" data-i18n="nav_comp">Compliance</a><a href="#audit" data-i18n="nav_audit">Audit</a><a href="#guide" data-i18n="nav_guide">Guide</a><a href="#evidence" data-i18n="nav_evidence">Evidence</a>
   </nav>
   <div class="tools">
     <label class="switch"><span data-i18n="lang">Language</span> <select id="lang" aria-label="Language"></select></label>
@@ -723,6 +731,30 @@ th,td{border-color:var(--line)!important}
   </div>
   <div class="card" style="margin-top:16px"><h3 data-i18n="post_h">Email, web and domain posture</h3><ul class="posture" id="ov-post"></ul></div>
   <div class="banner" id="ov-note"></div>
+</div></section>
+
+<section class="view" id="v-aianalyst" hidden><div class="wrap">
+  <div class="intro"><h2 data-i18n="nav_aianalyst">AI Analyst</h2><p data-i18n="ai_page_p">Ask about this assessment in plain language and get a prioritised, evidence-backed answer. Runs offline on this device — nothing leaves the browser.</p></div>
+  <div id="ai-brief"></div>
+  <div class="card" style="margin-top:12px">
+    <div id="ai-chips" class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:10px">
+      <button type="button" class="sm" data-aiq="What should I fix first?" data-i18n="ai_c_first">What to fix first</button>
+      <button type="button" class="sm" data-aiq="Any leaked credentials?" data-i18n="ai_c_cred">Leaked credentials</button>
+      <button type="button" class="sm" data-aiq="Which known-exploited vulnerabilities?" data-i18n="ai_c_kev">Known-exploited</button>
+      <button type="button" class="sm" data-aiq="How would an attacker get in?" data-i18n="ai_c_path">Attack paths</button>
+      <button type="button" class="sm" data-aiq="What is my security grade?" data-i18n="ai_c_grade">Security grade</button>
+      <button type="button" class="sm" data-aiq="Are we ready for DDoS?" data-i18n="ai_c_ddos">DDoS readiness</button>
+      <button type="button" class="sm" data-aiq="Any phishing or lookalike domains?" data-i18n="ai_c_brand">Brand abuse</button>
+      <button type="button" class="sm" data-aiq="Give me a remediation plan" data-i18n="ai_c_fix">Remediation plan</button>
+    </div>
+    <div id="ai-log" style="max-height:420px;overflow:auto;border:1px solid var(--line,#e5e7eb);border-radius:10px;padding:12px;margin-bottom:10px"></div>
+    <div class="row" style="gap:8px">
+      <input id="ai-q" type="text" data-i18n-ph="ai_ph" placeholder="Ask, e.g. &quot;what should I fix first?&quot;" style="flex:1;min-width:0;padding:9px 12px;border:1px solid var(--line,#e5e7eb);border-radius:10px;background:var(--bg,#fff);color:inherit">
+      <button type="button" class="pri" data-aiask="1" data-i18n="ai_ask">Ask</button>
+      <button type="button" class="sm" data-aiclear="1" data-i18n="ai_clear">Clear</button>
+    </div>
+    <p class="mute" style="font-size:12px;margin-top:10px" data-i18n="ai_note">Runs in your browser; no data leaves this device. On PROVEN Enterprise/Government a local LLM adds narrative reasoning on top of this ranking.</p>
+  </div>
 </div></section>
 
 <section class="view" id="v-paths" hidden><div class="wrap">
@@ -5211,6 +5243,8 @@ Object.assign(Z.en, { x_dl_cdx: "Download CycloneDX", x_dl_spdx: "Download SPDX"
 Object.assign(Z.bn, { x_dl_cdx: "CycloneDX ডাউনলোড", x_dl_spdx: "SPDX ডাউনলোড", x_dl_csv: "CSV ডাউনলোড", x_sbom_h: "Software bill of materials (SBOM)", x_sbom_gen: "generated", x_sbom_binnote: "App binary থেকে তৈরি: component আসে embedded framework আর SDK থেকে, তাই version best-effort। সঠিক version-এর জন্য SBOM tab-এ একটি build lockfile (gradle.lockfile, Podfile.lock, Package.resolved) upload করুন।", x_no_purl: "কোনো component পাওয়া যায়নি। একটি CycloneDX/SPDX SBOM, একটি dependency lockfile (package-lock.json, requirements.txt, pom.xml, gradle.lockfile, go.sum, Gemfile.lock, Cargo.lock, composer.lock, Podfile.lock, Package.resolved), অথবা প্রতি লাইনে একটি package URL (purl) দিন।", x_drop_sbom: "SBOM, lockfile বা package তালিকা এখানে দিন", x_sbom_note: "CycloneDX/SPDX JSON, একটি dependency lockfile (npm, pip, Maven, Gradle, Go, Ruby, Cargo, Composer, CocoaPods, SwiftPM), অথবা প্রতি লাইনে একটি package URL। শুধু এই browser-এ পড়া হয়; PROVEN SBOM তৈরি করে আর component গুলো OSV-তে মিলিয়ে দেখে।" });
 Object.assign(Z.en, { ai_h: "AI Analyst — what to do first", ai_note: "Runs in your browser; no data leaves this device. On PROVEN Enterprise/Government a local LLM adds narrative reasoning on top of this ranking.", ai_a_rw: "Treat as possible ransomware targeting", ai_w_rw: "Signs of ransomware / leak-site activity — prepare incident response.", ai_u_now: "now", ai_u_week: "this week", ai_u_triage: "triage", ai_u_routine: "routine", ai_a_kev: "Patch the {n} known-exploited vulnerability first", ai_w_kev: "On CISA KEV — exploited in the wild, so likelihood is highest.", ai_a_p1: "Remediate {n} Priority-1 exposure(s)", ai_w_p1: "Highest likelihood × impact in the ranking.", ai_a_cred: "Reset {n} leaked credential set(s)", ai_w_cred: "Exposed valid-looking credentials are reused first.", ai_a_rev: "Review:", ai_a_mon: "Maintain monitoring", ai_w_mon: "No high-severity exposures in this result.", ai_hl_critical: "Critical exposure — act immediately.", ai_hl_high: "High exposure — act within days.", ai_hl_elevated: "Elevated exposure — plan remediation this week.", ai_hl_moderate: "Moderate exposure — steady remediation.", ai_hl_low: "Low exposure — maintain monitoring." });
 Object.assign(Z.bn, { ai_h: "AI Analyst — আগে কী করবেন", ai_note: "আপনার browser-এ চলে; কোনো data এই device ছাড়ে না। PROVEN Enterprise/Government-এ একটা local LLM এই ranking-এর উপরে narrative reasoning যোগ করে।", ai_a_rw: "সম্ভাব্য ransomware targeting হিসেবে ধরুন", ai_w_rw: "Ransomware / leak-site-এর লক্ষণ — incident response প্রস্তুত করুন।", ai_u_now: "এখন", ai_u_week: "এই সপ্তাহে", ai_u_triage: "triage", ai_u_routine: "routine", ai_a_kev: "{n}টি known-exploited vulnerability আগে patch করুন", ai_w_kev: "CISA KEV-তে — বাস্তবে exploit হচ্ছে, তাই সম্ভাবনা সর্বোচ্চ।", ai_a_p1: "{n}টি Priority-1 exposure ঠিক করুন", ai_w_p1: "ranking-এ সর্বোচ্চ likelihood × impact।", ai_a_cred: "{n}টি leaked credential reset করুন", ai_w_cred: "প্রকাশিত valid credential আগে reuse হয়।", ai_a_rev: "দেখুন:", ai_a_mon: "monitoring চালু রাখুন", ai_w_mon: "এই ফলাফলে high-severity exposure নেই।", ai_hl_critical: "Critical exposure — এখনই ব্যবস্থা নিন।", ai_hl_high: "High exposure — কয়েক দিনের মধ্যে ব্যবস্থা নিন।", ai_hl_elevated: "Elevated exposure — এই সপ্তাহে remediation plan করুন।", ai_hl_moderate: "Moderate exposure — ধারাবাহিক remediation।", ai_hl_low: "Low exposure — monitoring চালু রাখুন।" });
+Object.assign(Z.en, { nav_aianalyst: "AI Analyst", ai_page_p: "Ask about this assessment in plain language and get a prioritised, evidence-backed answer. Runs offline on this device — nothing leaves the browser.", ai_page_hint: "Pick a question above or type your own — for example “what should I fix first?”", ai_ask: "Ask", ai_clear: "Clear", ai_ph: "Ask, e.g. \"what should I fix first?\"", ai_you: "You", ai_me: "AI Analyst", ai_exp_plan: "Export action plan", ai_run_needed: "Run an assessment first, then ask here.", ai_c_first: "What to fix first", ai_c_cred: "Leaked credentials", ai_c_kev: "Known-exploited", ai_c_path: "Attack paths", ai_c_grade: "Security grade", ai_c_ddos: "DDoS readiness", ai_c_brand: "Brand abuse", ai_c_fix: "Remediation plan", ai_q_help: "Ask me about this result — for example: what to fix first, leaked credentials, known-exploited (KEV) vulnerabilities, attack paths, your security grade, DDoS readiness, phishing/lookalike domains, or a remediation plan. I answer only from this assessment, offline.", ai_q_cred: "{n} leaked credential set(s) matched your domains. Usernames are shown for SOC validation; passwords are never shown or stored. Reset them and revoke sessions.", ai_q_cred0: "No leaked credentials matched your domains in this assessment.", ai_q_rw_yes: "Yes — this result shows ransomware / leak-site signals. Prepare incident response and check backups and exposed remote access now.", ai_q_rw_no: "No ransomware or leak-site signals in this assessment.", ai_q_kev: "{n} finding(s) are on the CISA Known-Exploited Vulnerabilities list — patch these first:", ai_q_kev0: "No known-exploited (KEV) vulnerabilities in this result.", ai_q_ddos: "DDoS readiness: {p}% of checks passed (grade {g}).", ai_q_ddos0: "No DDoS readiness data in this assessment.", ai_q_grade: "Overall exposure grade is {g} (index {v}/100). Higher index means more exposure.", ai_q_grade0: "No overall grade yet — run an assessment.", ai_q_path: "{n} attack path(s) were modelled. Top ones by likelihood × impact:", ai_q_path0: "No attack paths modelled in this result.", ai_q_plan: "Prioritised remediation plan from this assessment:", ai_q_brand: "{l} lookalike domain(s) and {p} active phishing domain(s) seen for your brand.", ai_q_surface: "{n} exposure(s) found across your external attack surface.", ai_q_found: "{n} matching finding(s):", ai_q_none: "I couldn't match that to this assessment. Try the quick questions above, or ask about credentials, KEV, attack paths, grade, DDoS or brand abuse." });
+Object.assign(Z.bn, { nav_aianalyst: "AI Analyst", ai_page_p: "এই assessment নিয়ে সহজ ভাষায় জিজ্ঞাসা করুন, prioritised আর evidence-ভিত্তিক উত্তর পান। এই device-এ offline চলে — কোনো data browser ছাড়ে না।", ai_page_hint: "উপরের একটা প্রশ্ন বাছুন বা নিজে লিখুন — যেমন “আগে কী ঠিক করব?”", ai_ask: "জিজ্ঞাসা", ai_clear: "মুছুন", ai_ph: "যেমন: \"আগে কী ঠিক করব?\"", ai_you: "আপনি", ai_me: "AI Analyst", ai_exp_plan: "Action plan ডাউনলোড", ai_run_needed: "আগে একটা assessment চালান, তারপর এখানে জিজ্ঞাসা করুন।", ai_c_first: "আগে কী ঠিক করব", ai_c_cred: "ফাঁস হওয়া credential", ai_c_kev: "Known-exploited", ai_c_path: "Attack path", ai_c_grade: "Security grade", ai_c_ddos: "DDoS প্রস্তুতি", ai_c_brand: "Brand অপব্যবহার", ai_c_fix: "Remediation plan", ai_q_help: "এই ফলাফল নিয়ে আমাকে জিজ্ঞাসা করুন — যেমন: আগে কী ঠিক করবেন, ফাঁস হওয়া credential, known-exploited (KEV) vulnerability, attack path, security grade, DDoS প্রস্তুতি, phishing/lookalike domain, বা remediation plan। আমি শুধু এই assessment থেকে, offline-এ উত্তর দিই।", ai_q_cred: "{n}টি ফাঁস credential আপনার domain-এর সাথে মিলেছে। SOC যাচাইয়ের জন্য username দেখানো হয়; password কখনো দেখানো বা জমা হয় না। এগুলো reset করুন আর session বাতিল করুন।", ai_q_cred0: "এই assessment-এ আপনার domain-এর সাথে কোনো ফাঁস credential মেলেনি।", ai_q_rw_yes: "হ্যাঁ — এই ফলাফলে ransomware / leak-site-এর লক্ষণ আছে। এখনই incident response প্রস্তুত করুন, backup আর exposed remote access দেখুন।", ai_q_rw_no: "এই assessment-এ ransomware বা leak-site-এর লক্ষণ নেই।", ai_q_kev: "{n}টি finding CISA Known-Exploited Vulnerabilities তালিকায় আছে — এগুলো আগে patch করুন:", ai_q_kev0: "এই ফলাফলে কোনো known-exploited (KEV) vulnerability নেই।", ai_q_ddos: "DDoS প্রস্তুতি: {p}% check পাস করেছে (grade {g})।", ai_q_ddos0: "এই assessment-এ DDoS প্রস্তুতির data নেই।", ai_q_grade: "সার্বিক exposure grade {g} (index {v}/100)। index যত বেশি, exposure তত বেশি।", ai_q_grade0: "এখনও কোনো grade নেই — একটা assessment চালান।", ai_q_path: "{n}টি attack path মডেল করা হয়েছে। likelihood × impact অনুযায়ী উপরেরগুলো:", ai_q_path0: "এই ফলাফলে কোনো attack path মডেল হয়নি।", ai_q_plan: "এই assessment থেকে prioritised remediation plan:", ai_q_brand: "আপনার brand-এর জন্য {l}টি lookalike domain আর {p}টি সক্রিয় phishing domain দেখা গেছে।", ai_q_surface: "আপনার external attack surface-এ {n}টি exposure পাওয়া গেছে।", ai_q_found: "{n}টি মিলে যাওয়া finding:", ai_q_none: "এটা এই assessment-এর সাথে মেলাতে পারিনি। উপরের quick প্রশ্নগুলো দেখুন, অথবা credential, KEV, attack path, grade, DDoS বা brand অপব্যবহার নিয়ে জিজ্ঞাসা করুন।" });
 for (const [l, o] of Object.entries(Z)) if (I18N[l]) Object.assign(I18N[l], o);
 })();
 </script>
@@ -12122,7 +12156,7 @@ function renderPosture() {
     <p class="mute" style="font-size:12px;margin:8px 0 0">${esc(t('x_ov_note'))}</p></div>`;
 }
 /* ------------------------------------------------------------------ routing */
-const VIEWS = ['assess', 'dash', 'overview', 'surface', 'paths', 'exposures', 'ai', 'darkweb', 'intel', 'drp', 'kb', 'recovery', 'ddos', 'pqc', 'supply', 'appsec', 'ops', 'int', 'comp', 'guide', 'evidence'];
+const VIEWS = ['assess', 'dash', 'overview', 'aianalyst', 'surface', 'paths', 'exposures', 'ai', 'darkweb', 'intel', 'drp', 'kb', 'recovery', 'ddos', 'pqc', 'supply', 'appsec', 'ops', 'int', 'comp', 'guide', 'evidence'];
 function route() {
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'assess';
   VIEWS.forEach(n => $('v-' + n).hidden = n !== v);
@@ -12130,6 +12164,7 @@ function route() {
   if (['intel', 'supply', 'appsec'].includes(v)) renderX();
   if (['surface', 'drp', 'kb'].includes(v)) renderY();
   if (v === 'recovery') renderRecovery();
+  if (v === 'aianalyst' && window.renderAIAnalystPage) window.renderAIAnalystPage();
   if (v === 'ops') renderZ();
   if (v === 'dash' && window.renderDashSafe) window.renderDashSafe();
   if (v === 'surface' && window.renderAsm) window.renderAsm();
@@ -13432,6 +13467,68 @@ if (typeof opsAfterRun === 'function') { const _ops = opsAfterRun; opsAfterRun =
   window.renderAIAnalyst = aiRender;
   addEventListener('hashchange', () => { if (location.hash.slice(1) === 'overview') setTimeout(aiRender, 0); });
   setTimeout(aiRender, 400);
+
+  /* ---------- Interactive AI Analyst page (offline, deterministic, no data leaves the device) ---------- */
+  const AI_CHAT = [];
+  function aiDL(name, text) { const u = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' })); const a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(u); a.remove(); }, 2000); }
+  function aiCreds() { try { return (RUN && RUN.darkweb && RUN.darkweb.combo && RUN.darkweb.combo.matched) || 0; } catch (e) { return 0; } }
+  function aiGoView(hash, label) { return `<a href="#${esc(hash)}">${esc(label)}</a>`; }
+  function aiFindLink(f) { return `<a href="#exposures" data-open="${esc(f.id)}">${esc(String(f.title || '').slice(0, 90))}</a>`; }
+  function aiAnswer(qRaw) {
+    const q = (qRaw || '').toLowerCase().trim(); if (!q) return null;
+    if (typeof RUN === 'undefined' || !RUN) return { html: esc(t('ai_run_needed')) };
+    const F = RUN.findings || []; const has = (...k) => k.some(x => q.includes(x));
+    if (has('help', 'what can you', 'ki korte', 'ki jigg', 'ki jijnas', 'kon kon', 'কী জিজ্ঞ', 'সাহায্য', 'ki jante')) return { html: t('ai_q_help') };
+    if (has('first', 'priorit', 'start', 'age ki', 'koi theke', 'sobar age', 'where do i', 'আগে', 'কোথা')) { const b = aiBriefing(), a = aiAnalyse(b); return { html: `<b>${esc(a.headline)}</b><ol class="dr">${a.actions.map(x => `<li><b>${esc(x.a)}</b> <span class="mute">— ${esc(x.w)} · ${esc(x.u)}</span></li>`).join('')}</ol>`, exp: true }; }
+    if (has('credential', 'password', 'leak', 'comb', 'dark', 'breach', 'ফাঁস', 'পাসওয়')) { const n = aiCreds(); return { html: n ? esc(t('ai_q_cred', { n: nf(n) })) + ' ' + aiGoView('darkweb', t('nav_darkweb')) : esc(t('ai_q_cred0')) }; }
+    if (has('ransom', 'র‍্যানসম', 'ryansom')) { const rw = F.some(f => /ransomware/i.test(f.title || '')) || !!(RUN.darkweb && RUN.darkweb.ransomware); return { html: rw ? esc(t('ai_q_rw_yes')) + ' ' + aiGoView('darkweb', t('nav_darkweb')) : esc(t('ai_q_rw_no')) }; }
+    if (has('kev', 'exploit', 'exploited', 'known expl')) { const kf = F.filter(f => f.kev); return { html: kf.length ? esc(t('ai_q_kev', { n: nf(kf.length) })) + '<ul class="dr">' + kf.slice(0, 8).map(f => `<li>${aiFindLink(f)}${f.cve ? ' · ' + esc(f.cve) : ''}</li>`).join('') + '</ul>' : esc(t('ai_q_kev0')) }; }
+    if (has('ddos', 'flood', 'availab', 'offline', 'uptime', 'down ')) { const d = RUN.ddos; return { html: d ? esc(t('ai_q_ddos', { p: Math.round(100 * (d.passed || 0) / Math.max(1, d.total || 1)), g: d.grade || '-' })) + ' ' + aiGoView('ddos', t('nav_ddos')) : esc(t('ai_q_ddos0')) }; }
+    if (has('grade', 'score', 'posture', 'rating', 'overall', 'obostha', 'স্কোর', 'গ্রেড', 'koto kharap')) { const ix = RUN.index; return { html: ix ? esc(t('ai_q_grade', { g: ix.grade, v: Math.round(ix.value) })) : esc(t('ai_q_grade0')) }; }
+    if (has('path', 'get in', 'dhukbe', 'ingress', 'how would', 'kivabe dhuk', 'পথ', 'kivabe ')) { const ps = (RUN.paths && RUN.paths.list) || []; return { html: ps.length ? esc(t('ai_q_path', { n: nf(ps.length) })) + '<ol class="dr">' + ps.slice(0, 4).map(p => `<li>${esc(String(p.name || 'path'))} <span class="mute">— ${Math.round((p.likelihood || 0) * 100)}%</span></li>`).join('') + '</ol> ' + aiGoView('paths', t('nav_paths')) : esc(t('ai_q_path0')) }; }
+    if (has('fix', 'remediat', 'plan', 'korbo', 'mitigat', 'solution', 'ki korbo', 'সমাধান', 'ঠিক কর')) { const b = aiBriefing(), a = aiAnalyse(b); return { html: esc(t('ai_q_plan')) + `<ol class="dr">${a.actions.map(x => `<li><b>${esc(x.a)}</b> <span class="mute">· ${esc(x.u)}</span></li>`).join('')}</ol>`, exp: true }; }
+    if (has('phish', 'lookalike', 'impersonat', 'brand', 'typosquat', 'domain', 'ব্র্যান্ড', 'ফিশ')) { const dw = RUN.darkweb || {}; const l = (dw.lookalikes || []).length, p = (dw.phishing || []).length; return { html: esc(t('ai_q_brand', { l: nf(l), p: nf(p) })) + ' ' + aiGoView('drp', t('nav_drp')) }; }
+    if (has('surface', 'port', 'open ', 'exposed', 'exposure', 'kotota')) { return { html: esc(t('ai_q_surface', { n: nf(F.length) })) + ' ' + aiGoView('exposures', t('nav_exposures')) }; }
+    const hits = F.filter(f => (String(f.title || '') + ' ' + String(f.cve || '')).toLowerCase().includes(q)).slice(0, 8);
+    if (hits.length) return { html: esc(t('ai_q_found', { n: nf(hits.length) })) + '<ul class="dr">' + hits.map(f => `<li>${aiFindLink(f)}</li>`).join('') + '</ul>' };
+    return { html: esc(t('ai_q_none')) };
+  }
+  function aiPlanText() {
+    const b = aiBriefing(); if (!b) return ''; const a = aiAnalyse(b);
+    const lines = ['PROVEN — AI Analyst action plan', 'Subject: ' + (b.subject || ''), 'Grade: ' + (b.grade || '-') + '   Risk: ' + a.risk, a.headline, ''];
+    a.actions.forEach((x, i) => { lines.push(`${i + 1}. [${x.u}] ${x.a}`); lines.push(`   why: ${x.w}`); });
+    lines.push('', 'Generated offline by PROVEN Portable — no data left this device.');
+    return lines.join('\n');
+  }
+  function aiRenderBrief(el) {
+    const b = aiBriefing(); if (!b) { el.innerHTML = `<p class="mute">${esc(t('ai_run_needed'))}</p>`; return; }
+    const a = aiAnalyse(b);
+    el.innerHTML = `<div class="card" style="border-left:4px solid var(--accent,#16a34a)"><h3 style="margin-top:0">${esc(t('ai_h'))} <span class="tag ${esc(a.risk)}">${esc(a.risk)}</span></h3><p><b>${esc(a.headline)}</b></p><ol class="dr">${a.actions.map(x => `<li><b>${esc(x.a)}</b> <span class="mute">— ${esc(x.w)} · ${esc(x.u)}</span></li>`).join('')}</ol></div>`;
+  }
+  function aiBubble(m) { return `<div class="aimsg ${m.who === 'you' ? 'you' : 'bot'}"><div class="aiwho">${esc(m.who === 'you' ? t('ai_you') : t('ai_me'))}</div><div class="aibody">${m.html}</div></div>`; }
+  function aiRenderPage() {
+    const brief = document.getElementById('ai-brief'); if (brief) aiRenderBrief(brief);
+    const log = document.getElementById('ai-log'); if (!log) return;
+    log.innerHTML = AI_CHAT.length ? AI_CHAT.map(aiBubble).join('') : `<p class="mute">${esc(t('ai_page_hint'))}</p>`;
+    log.scrollTop = log.scrollHeight;
+  }
+  function aiAsk(qRaw) {
+    const q = (qRaw || '').trim(); if (!q) return;
+    AI_CHAT.push({ who: 'you', html: esc(q) });
+    const ans = aiAnswer(q) || { html: esc(t('ai_q_none')) };
+    let h = ans.html;
+    if (ans.exp) h += `<div class="row" style="margin-top:8px"><button type="button" class="sm" data-aiexport="1">${esc(t('ai_exp_plan'))}</button></div>`;
+    AI_CHAT.push({ who: 'bot', html: h });
+    aiRenderPage();
+  }
+  document.addEventListener('click', e => {
+    const chip = e.target.closest('#v-aianalyst [data-aiq]'); if (chip) { aiAsk(chip.getAttribute('data-aiq')); return; }
+    if (e.target.closest('#v-aianalyst [data-aiask]')) { const i = document.getElementById('ai-q'); if (i) { aiAsk(i.value); i.value = ''; } return; }
+    if (e.target.closest('#v-aianalyst [data-aiclear]')) { AI_CHAT.length = 0; aiRenderPage(); return; }
+    if (e.target.closest('#v-aianalyst [data-aiexport]')) { const txt = aiPlanText(); if (txt) aiDL(`PROVEN-action-plan-${(typeof RUN !== 'undefined' && RUN && RUN.target) || 'result'}.txt`, txt); return; }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'ai-q') { e.preventDefault(); aiAsk(e.target.value); e.target.value = ''; } });
+  window.renderAIAnalystPage = aiRenderPage;
 
   /* ---------- License (offline-verified, ECDSA P-256) ---------- */
   const LIC_JWK = { kty: 'EC', crv: 'P-256', x: 'uhrid4_TwjSGHDLzBmUbAodwWycHKasp-xI8ELy81Lw', y: 'VfWx_TMcCTUgXFAWqVlvxNBQjwQ4MB6vnzD1oOUreEA' };
